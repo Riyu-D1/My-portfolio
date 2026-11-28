@@ -305,13 +305,21 @@ function RigUpdater({ modelRef, screen }) {
     const px = canPointer.current ? state.pointer.x * 0.12 : 0
     const py = canPointer.current ? state.pointer.y * 0.06 : 0
 
-    cam.position.x += (rig.px + px - cam.position.x) * 0.12
-    cam.position.y += (rig.py + py - cam.position.y) * 0.12
-    cam.position.z += (rig.pz * zoom - cam.position.z) * 0.12
-    cam.lookAt(rig.tx + px * 0.4, rig.ty + py * 0.25, rig.tz)
+    const intro = THREE.MathUtils.smoothstep(rig.intro, 0, 1)
+    const targetX = THREE.MathUtils.lerp(0, rig.px, intro) + px
+    const targetY = THREE.MathUtils.lerp(0.59, rig.py, intro) + py
+    const targetZ = THREE.MathUtils.lerp(1.78, rig.pz, intro) * zoom
+    const lookX = THREE.MathUtils.lerp(0, rig.tx, intro) + px * 0.4
+    const lookY = THREE.MathUtils.lerp(0.59, rig.ty, intro) + py * 0.25
+    const lookZ = THREE.MathUtils.lerp(0.76, rig.tz, intro)
+
+    cam.position.x += (targetX - cam.position.x) * 0.12
+    cam.position.y += (targetY - cam.position.y) * 0.12
+    cam.position.z += (targetZ - cam.position.z) * 0.12
+    cam.lookAt(lookX, lookY, lookZ)
 
     if (modelRef.current) {
-      modelRef.current.rotation.y = rig.rotY + Math.sin(t * 0.3) * 0.018
+      modelRef.current.rotation.y = rig.rotY * intro + Math.sin(t * 0.3) * 0.018
     }
 
     if (rig.screen !== lastScreen.current) {

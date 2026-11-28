@@ -57,6 +57,8 @@ const Home = () => {
 
   const handleBootComplete = () => {
     sessionStorage.setItem('unitBooted', '1');
+    rig.intro = 0;
+    gsap.to(rig, { intro: 1, duration: 1.9, ease: 'power3.inOut' });
     setBooted(true);
   };
 
@@ -119,12 +121,12 @@ const Home = () => {
 
       // MODULES — six measured pushes; close, offset, then enter glass phase.
       const pushes = [
-        { px: -1.8, py: 0.5, pz: 4.25, tx: -0.9, ty: 0.1, rotY: 0.45, matMode: 1 },
-        { px: -2.35, py: 0.48, pz: 3.85, tx: -1.0, ty: 0.05, rotY: 0.56, matMode: 1.15 },
-        { px: -1.55, py: 0.4, pz: 3.65, tx: -0.72, ty: 0.02, rotY: 0.38, matMode: 1.35 },
-        { px: -2.0, py: 0.36, pz: 3.45, tx: -0.85, ty: 0.0, rotY: 0.5, matMode: 1.62 },
-        { px: -1.3, py: 0.42, pz: 3.55, tx: -0.62, ty: 0.04, rotY: 0.32, matMode: 1.85 },
-        { px: -1.75, py: 0.38, pz: 3.8, tx: -0.78, ty: 0.0, rotY: 0.43, matMode: 2 },
+        { px: -1.8, py: 0.56, pz: 4.3, tx: -0.9, ty: 0.12, rotY: 0.42, matMode: 1 },
+        { px: -2.28, py: 0.24, pz: 3.9, tx: -1.0, ty: 0.03, rotY: 0.82, matMode: 1.12 },
+        { px: -1.36, py: 0.48, pz: 3.3, tx: -0.68, ty: 0.08, rotY: 0.18, matMode: 1.34 },
+        { px: -2.08, py: 0.72, pz: 3.72, tx: -0.88, ty: 0.0, rotY: 1.04, matMode: 1.62 },
+        { px: -1.18, py: 1.0, pz: 4.0, tx: -0.56, ty: -0.08, rotY: -0.12, matMode: 1.85 },
+        { px: -1.68, py: 0.38, pz: 3.45, tx: -0.76, ty: 0.02, rotY: 0.5, matMode: 2 },
       ];
       pushes.forEach((pose, i) => tl.to(rig, { ...pose, duration: 0.42 }, MODULE_SEGMENTS[i][0]));
 

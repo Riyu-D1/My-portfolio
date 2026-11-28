@@ -3,7 +3,7 @@
 // wireframe-monolith look; rig.matMode cross-fades wire/solid/glass.
 // All per-frame mutation goes through refs — render stays pure.
 
-import { useEffect, useRef, useLayoutEffect } from 'react'
+import { useEffect, useMemo, useRef, useLayoutEffect } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Edges, RoundedBox } from '@react-three/drei'
@@ -40,6 +40,24 @@ function Part({ size, pos, rot = [0, 0, 0], dark, accent, addMat, addEdge, addAc
       />
       <Edges threshold={12} color={EDGE} lineWidth={1.35} transparent depthTest={false} ref={addEdge} />
     </RoundedBox>
+  )
+}
+
+function Cable({ addMat }) {
+  const geometry = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.48, -0.48, 0.66),
+      new THREE.Vector3(0.68, -0.7, 0.98),
+      new THREE.Vector3(0.56, -0.94, 1.38),
+      new THREE.Vector3(0.46, -1.0, 1.58),
+    ])
+    return new THREE.TubeGeometry(curve, 32, 0.009, 6, false)
+  }, [])
+  useEffect(() => () => geometry.dispose(), [geometry])
+  return (
+    <mesh geometry={geometry}>
+      <meshPhysicalMaterial ref={addMat} color="#050505" roughness={0.46} metalness={0.12} transparent opacity={K_WIRE.op} />
+    </mesh>
   )
 }
 
@@ -193,6 +211,21 @@ export default function MacModel({ tex }) {
       <Part size={[0.4, 0.025, 0.09]} pos={[-0.48, 1.33, 0.28]} dark addMat={addMat} addEdge={addEdge} />
       <Part size={[0.4, 0.025, 0.09]} pos={[0,     1.345, 0.28]} dark addMat={addMat} addEdge={addEdge} />
       <Part size={[0.4, 0.025, 0.09]} pos={[0.48,  1.33, 0.28]} dark addMat={addMat} addEdge={addEdge} />
+
+      {/* recessed carry handle + finer top vent slits */}
+      <Part size={[0.58, 0.045, 0.12]} pos={[0, 1.43, -0.18]} dark addMat={addMat} addEdge={addEdge} />
+      {[-0.45, -0.15, 0.15, 0.45].map((x) => (
+        <Part key={x} size={[0.09, 0.018, 0.34]} pos={[x, 1.38, 0.02]} dark addMat={addMat} addEdge={addEdge} />
+      ))}
+
+      {/* inner CRT gasket — creates the deep recessed-glass read */}
+      <Part size={[1.28, 0.035, 0.035]} pos={[0, 1.085, 0.775]} dark addMat={addMat} addEdge={addEdge} />
+      <Part size={[1.28, 0.035, 0.035]} pos={[0, 0.095, 0.775]} dark addMat={addMat} addEdge={addEdge} />
+      <Part size={[0.035, 0.96, 0.035]} pos={[-0.622, 0.59, 0.775]} dark addMat={addMat} addEdge={addEdge} />
+      <Part size={[0.035, 0.96, 0.035]} pos={[0.622, 0.59, 0.775]} dark addMat={addMat} addEdge={addEdge} />
+
+      {/* keyboard cable disappearing into the lower case */}
+      <Cable addMat={addMat} />
 
       {/* ===== keyboard — flat slab + instanced keys, in front ===== */}
       <group position={[0, -1.02, 1.85]} rotation={[-0.06, 0, 0]}>

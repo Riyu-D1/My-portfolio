@@ -26,8 +26,6 @@ const T_LINE_STEP = 180; /* between log lines */
 const T_SEG_0 = 960;    /* bar starts filling */
 const T_SEG_STEP = 110; /* per chunk of 4 */
 const T_TITLE = 1540;   /* wordmark begins resolving */
-const T_FADE = 2260;    /* ~330ms hold after resolve → fade */
-const T_DONE = 2620;    /* fade (300ms) + buffer → onComplete */
 const FADE_MS = 300;
 const CH_STAGGER = 15;  /* per-letter resolve stagger */
 
@@ -131,6 +129,23 @@ const STYLES = `
   transform: translateY(0);
 }
 
+
+.unit-boot .unit-boot-command {
+  margin-top: 30px;
+  min-height: 22px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+.unit-boot .unit-boot-command.on { opacity: 1; }
+.unit-boot .unit-boot-command strong {
+  color: var(--text-display);
+  font-weight: 500;
+}
+.unit-boot .unit-boot-command .unit-boot-cursor { margin-left: 5px; }
+
 /* instrument chrome */
 .unit-boot .unit-boot-tl {
   position: absolute;
@@ -178,13 +193,17 @@ export default function Boot({ onComplete }) {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ); /* skip/reduced: no staggers */
   const [fading, setFading] = useState(false);
+  const [typed, setTyped] = useState('');
 
   const timersRef = useRef([]);
   const doneRef = useRef(false);
   const fadingRef = useRef(false);
   const skipRef = useRef(null);
   const onCompleteRef = useRef(onComplete);
+  const typedRef = useRef('');
+  const readyRef = useRef(false);
   useEffect(() => { onCompleteRef.current = onComplete; }, [onComplete]);
+  useEffect(() => { readyRef.current = titleOn; }, [titleOn]);
 
   useEffect(() => {
     const timers = timersRef.current;
@@ -226,11 +245,33 @@ export default function Boot({ onComplete }) {
       for (let s = 1; s <= steps; s += 1) {
         later(() => setSegs(s * SEG_CHUNK), T_SEG_0 + (s - 1) * T_SEG_STEP);
       }
-      /* 3 · wordmark resolves · 4 · hold → fade → onComplete */
+      /* 3 · wordmark resolves, then waits for the user to type GO + ENTER */
       later(() => setTitleOn(true), T_TITLE);
-      later(startFade, T_FADE);
-      later(finish, T_DONE);
     }
+
+
+    const keyHandler = (event) => {
+      if (!readyRef.current || doneRef.current || fadingRef.current) return;
+      if (event.key === 'Enter') {
+        if (typedRef.current.trim().toLowerCase() === 'go') {
+          startFade();
+          later(finish, FADE_MS + 40);
+        } else {
+          typedRef.current = '';
+          setTyped('');
+        }
+        return;
+      }
+      if (event.key === 'Backspace') {
+        typedRef.current = typedRef.current.slice(0, -1);
+      } else if (/^[a-z0-9]$/i.test(event.key) && typedRef.current.length < 12) {
+        typedRef.current += event.key;
+      } else {
+        return;
+      }
+      setTyped(typedRef.current);
+    };
+    window.addEventListener('keydown', keyHandler);
 
     /* tap anywhere → jump to end state, then fade out */
     skipRef.current = () => {
@@ -244,6 +285,7 @@ export default function Boot({ onComplete }) {
 
     return () => {
       clearAll();
+      window.removeEventListener('keydown', keyHandler);
       skipRef.current = null;
     };
   }, []);
@@ -287,6 +329,10 @@ export default function Boot({ onComplete }) {
               {ch === ' ' ? '\u00A0' : ch}
             </span>
           ))}
+        </div>
+        <div className={`mono-label unit-boot-command${titleOn ? ' on' : ''}`} aria-live="polite">
+          &gt; <strong>{typed}</strong><span className="unit-boot-cursor" />
+          {' '}// TYPE <strong>GO</strong> + ENTER
         </div>
       </div>
 

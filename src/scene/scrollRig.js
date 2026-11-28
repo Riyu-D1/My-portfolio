@@ -13,6 +13,8 @@ export const rig = {
   matMode: 0.28,
   // screen glow intensity multiplier
   glow: 1,
+  // terminal-to-device reveal: 0 = inside CRT, 1 = normal scroll rig
+  intro: 1,
   // scroll progress 0..1 (read by InstrumentChrome HUD)
   progress: 0,
   // current beat name (HUD readout) + CRT screen mode
