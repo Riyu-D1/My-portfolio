@@ -124,12 +124,12 @@ const Home = () => {
 
       // MODULES — six measured pushes; close, offset, then enter glass phase.
       const pushes = [
-        { px: -1.8, py: 0.56, pz: 4.3, tx: -0.9, ty: 0.12, rotY: 0.42, matMode: 1 },
-        { px: -2.28, py: 0.24, pz: 3.9, tx: -1.0, ty: 0.03, rotY: 0.82, matMode: 1.12 },
-        { px: -1.36, py: 0.48, pz: 3.3, tx: -0.68, ty: 0.08, rotY: 0.18, matMode: 1.34 },
-        { px: -2.08, py: 0.72, pz: 3.72, tx: -0.88, ty: 0.0, rotY: 1.04, matMode: 1.62 },
-        { px: -1.18, py: 1.0, pz: 4.0, tx: -0.56, ty: -0.08, rotY: -0.12, matMode: 1.85 },
-        { px: -1.68, py: 0.38, pz: 3.45, tx: -0.76, ty: 0.02, rotY: 0.5, matMode: 2 },
+        { px: -1.8, py: 0.56, pz: 4.3, tx: -0.9, ty: 0.12, rotY: 0.54, matMode: 1 },
+        { px: -2.2, py: 0.28, pz: 4.05, tx: -0.96, ty: 0.04, rotY: 0.38, matMode: 1.12 },
+        { px: -1.36, py: 0.48, pz: 3.3, tx: -0.68, ty: 0.08, rotY: 0.2, matMode: 1.34 },
+        { px: -2.02, py: 0.68, pz: 3.9, tx: -0.86, ty: 0.02, rotY: 0.02, matMode: 1.62 },
+        { px: -1.18, py: 1.0, pz: 4.0, tx: -0.56, ty: -0.08, rotY: -0.16, matMode: 1.85 },
+        { px: -1.68, py: 0.38, pz: 3.45, tx: -0.76, ty: 0.02, rotY: -0.32, matMode: 2 },
       ];
       pushes.forEach((pose, i) => tl.to(rig, { ...pose, duration: 0.42 }, MODULE_SEGMENTS[i][0]));
 

@@ -271,6 +271,10 @@ export default function Boot({ onComplete }) {
 
 
     const keyHandler = (event) => {
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        return;
+      }
       if (!readyRef.current || doneRef.current || fadingRef.current) return;
       if (event.key === 'Enter') {
         if (typedRef.current.trim().toLowerCase() === 'go') {
@@ -279,6 +283,7 @@ export default function Boot({ onComplete }) {
         } else {
           typedRef.current = '';
           setTyped('');
+          rig.terminal = '';
         }
         return;
       }
@@ -357,6 +362,7 @@ export default function Boot({ onComplete }) {
         </div>
       </div>
 
+      <div className="sr-only" aria-live="polite">Type the letters G O, then press Enter to enter the portfolio.</div>
       <div className="corner-tag unit-boot-tl" aria-hidden="true">DIWAN.OS — BOOT.SEQ</div>
       <div className="corner-tag unit-boot-skip" aria-hidden="true">TAP TO SKIP</div>
     </div>
