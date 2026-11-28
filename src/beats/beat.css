@@ -85,6 +85,7 @@
 
 /* ------- static fallback: reduced motion or small screens ------- */
 @media (prefers-reduced-motion: reduce) {
+  .scroll-track { height: auto !important; }
   .overlay-stack { position: relative; inset: auto; }
   .beat {
     position: relative;

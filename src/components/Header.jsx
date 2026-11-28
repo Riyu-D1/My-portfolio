@@ -15,12 +15,14 @@ const BEATS = [
 export default function Header() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const onHome = pathname === '/';
   const onAbout = pathname === '/about';
+  const onWork = pathname.startsWith('/work');
 
   // Beats no-op off the home track; OVERVIEW routes back to '/'.
   const goBeat = (id) => {
-    if (onAbout) {
-      if (id === 'hero') navigate('/');
+    if (!onHome) {
+      navigate('/', { state: { beat: id } });
       return;
     }
     scrollToBeat(id);
@@ -49,6 +51,13 @@ export default function Header() {
             {b.label}
           </button>
         ))}
+        <button
+          type="button"
+          className={`hd-btn${onWork ? ' is-active' : ''}`}
+          onClick={() => navigate('/work')}
+        >
+          WORK INDEX
+        </button>
         <button
           type="button"
           className={`hd-btn${onAbout ? ' is-active' : ''}`}

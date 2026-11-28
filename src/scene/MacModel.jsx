@@ -6,35 +6,40 @@
 import { useEffect, useRef, useLayoutEffect } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
-import { Edges } from '@react-three/drei'
+import { Edges, RoundedBox } from '@react-three/drei'
 import { rig } from './scrollRig'
 
 const EDGE = '#e8e8e8'
 const { lerp, clamp } = THREE.MathUtils
 
 // material-mode keyframes — matMode lerps 0 -> 1 -> 2
-const K_WIRE  = { op: 0.04, met: 0.05, rgh: 0.95, edge: 1 }    // ghost body, full wireframe
-const K_SOLID = { op: 1.0,  met: 0.05, rgh: 0.95, edge: 0.55 } // solid monolith
-const K_GLASS = { op: 0.12, met: 0.9,  rgh: 0.1,  edge: 1 }    // tinted glass
+const K_WIRE  = { op: 0.035, met: 0.02, rgh: 0.82, edge: 1, trans: 0 }    // ghost body, full wireframe
+const K_SOLID = { op: 1.0,   met: 0.12, rgh: 0.68, edge: 0.5, trans: 0 } // ceramic-black monolith
+const K_GLASS = { op: 0.3,   met: 0.34, rgh: 0.12, edge: 1, trans: 0 } // low-alpha glass phase; transmission disabled for stability
 
 const KEY_ROWS = 4
 const KEY_COLS = 9
 
 // box part with shared material ref + hairline edges
 function Part({ size, pos, rot = [0, 0, 0], dark, accent, addMat, addEdge, addAccent }) {
+  const radius = Math.min(0.035, Math.min(...size) * 0.22)
   return (
-    <mesh position={pos} rotation={rot}>
-      <boxGeometry args={size} />
-      <meshStandardMaterial
+    <RoundedBox args={size} radius={radius} smoothness={5} position={pos} rotation={rot}>
+      <meshPhysicalMaterial
         ref={(m) => { addMat(m); if (accent) addAccent(m) }}
-        color={accent ? '#d71921' : dark ? '#010101' : '#060606'}
+        color={accent ? '#d71921' : dark ? '#010101' : '#111111'}
         metalness={0.05}
-        roughness={0.95}
+        roughness={0.82}
+        clearcoat={0.22}
+        clearcoatRoughness={0.55}
+        transmission={0}
+        thickness={0.18}
+        ior={1.45}
         transparent
         opacity={K_WIRE.op}
       />
       <Edges threshold={15} color={EDGE} lineWidth={1} ref={addEdge} />
-    </mesh>
+    </RoundedBox>
   )
 }
 
@@ -51,7 +56,7 @@ export default function MacModel({ tex }) {
   const screenMat = useRef(null)
   const glowMat = useRef(null)
   // damped material state — no allocation in the loop
-  const cur = useRef({ op: K_WIRE.op, met: K_WIRE.met, rgh: K_WIRE.rgh, edge: 1, glow: 1 })
+  const cur = useRef({ op: K_WIRE.op, met: K_WIRE.met, rgh: K_WIRE.rgh, edge: 1, glow: 1, trans: 0 })
   const accentCol = useRef(new THREE.Color(rig.accent))
   const accentTarget = useRef(new THREE.Color(rig.accent))
   const lastAccent = useRef(rig.accent)
@@ -107,6 +112,7 @@ export default function MacModel({ tex }) {
     c.met  += (lerp(A.met,  B.met,  f) - c.met) * k
     c.rgh  += (lerp(A.rgh,  B.rgh,  f) - c.rgh) * k
     c.edge += (lerp(A.edge, B.edge, f) - c.edge) * k
+    c.trans += (lerp(A.trans, B.trans, f) - c.trans) * k
     c.glow += (rig.glow - c.glow) * k
 
     const ms = mats.current
@@ -114,6 +120,10 @@ export default function MacModel({ tex }) {
       ms[i].opacity = c.op
       ms[i].metalness = c.met
       ms[i].roughness = c.rgh
+      if ('transmission' in ms[i]) {
+        ms[i].transmission = c.trans
+        ms[i].thickness = 0.12 + c.trans * 0.34
+      }
     }
     const em = edgeMats.current
     for (let i = 0; i < em.length; i++) em[i].opacity = c.edge
@@ -193,12 +203,12 @@ export default function MacModel({ tex }) {
           position={[0, 0.075, 0]}
         >
           <boxGeometry args={[0.13, 0.05, 0.11]} />
-          <meshStandardMaterial ref={addMat} color="#020202" transparent opacity={K_WIRE.op} />
+          <meshPhysicalMaterial ref={addMat} color="#020202" transparent opacity={K_WIRE.op} transmission={0} thickness={0.06} />
         </instancedMesh>
         {/* the accent key — top-left corner */}
         <mesh position={[-0.62, 0.075, -0.21]}>
           <boxGeometry args={[0.13, 0.05, 0.11]} />
-          <meshStandardMaterial ref={(m) => { addMat(m); addAccent(m) }} color="#d71921" transparent opacity={K_WIRE.op} />
+          <meshPhysicalMaterial ref={(m) => { addMat(m); addAccent(m) }} color="#d71921" transparent opacity={K_WIRE.op} transmission={0} thickness={0.06} />
         </mesh>
       </group>
 

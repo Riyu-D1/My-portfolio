@@ -1,6 +1,6 @@
 import { useRef, useEffect } from 'react';
 import gsap from 'gsap';
-import memojiImg from '../assets/memoji.png';
+import memojiImg from '../assets/memoji.webp';
 
 const specs = [
     { k: 'ROLE', v: 'CREATIVE ENGINEER' },
@@ -11,10 +11,9 @@ const specs = [
 ];
 
 const systemLog = [
-    { k: '[2023]', v: 'FIRST BUILD — WEB EXPERIMENTS' },
-    { k: '[2024]', v: 'AI PLATFORMS — SMARTCV, STUDY FLOW' },
-    { k: '[2024]', v: 'LAUNCH LAYER — CLIENT WORK' },
-    { k: '[2025]', v: 'UNIT_01 — THIS SITE' },
+    { k: '[P1]', v: 'FIRST BUILD — WEB EXPERIMENTS' },
+    { k: '[P2]', v: 'AI PLATFORMS — SMARTCV, STUDY FLOW' },
+    { k: '[P3]', v: 'SYSTEMS + PUBLIC HARDWARE REPOSITORIES' },
     { k: '[NOW]', v: 'EXPLORING — AGENTS + HARDWARE' },
 ];
 
@@ -41,7 +40,7 @@ const AboutPage = () => {
     }, []);
 
     return (
-        <main ref={containerRef} className="about-doc">
+        <div ref={containerRef} className="about-doc">
             <div className="about-watermark doto" aria-hidden="true">RD</div>
 
             <header className="about-head">
@@ -227,7 +226,7 @@ const AboutPage = () => {
                     }
                 }
             `}</style>
-        </main>
+        </div>
     );
 };
 

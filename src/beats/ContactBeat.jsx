@@ -1,20 +1,41 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 const SERVICES = ['WEB', 'DESIGN', 'BRAND', 'AI', 'OTHER'];
 
 export default function ContactBeat() {
   const [service, setService] = useState('WEB');
-  const [sent, setSent] = useState(false);
-  const timer = useRef(null);
+  const [state, setState] = useState('idle');
+  const [notice, setNotice] = useState('');
 
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (sent) return;
-    setSent(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setSent(false), 2500);
+    if (state === 'sending') return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.set('form-name', 'contact');
+
+    if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+      setState('local');
+      setNotice('LOCAL PREVIEW — NOT TRANSMITTED. USE EMAIL FALLBACK.');
+      return;
+    }
+
+    setState('sending');
+    setNotice('TRANSMITTING…');
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setState('sent');
+      setNotice('TRANSMITTED — NETLIFY ACK.');
+      form.reset();
+    } catch {
+      setState('error');
+      setNotice('TRANSMISSION FAILED — EMAIL FALLBACK BELOW.');
+    }
   };
 
   return (
@@ -239,7 +260,7 @@ export default function ContactBeat() {
           <h2 className="doto tx-headline rv">TRANSMIT</h2>
           <ul className="tx-lines rv rv-1">
             <li className="lit">CHANNEL: OPEN</li>
-            <li>{'RESPONSE < 24H'}</li>
+            <li>RESPONSE WINDOW: NOT SPECIFIED</li>
             <li>
               <a className="tx-mail" href="mailto:hello@riyansh.dev">
                 FREQ: HELLO@RIYANSH.DEV
@@ -252,7 +273,9 @@ export default function ContactBeat() {
           </div>
         </div>
 
-        <form id="contact" className="tx-panel frame-line rv rv-3" onSubmit={handleSubmit}>
+        <form id="contact" className="tx-panel frame-line rv rv-3" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" onSubmit={handleSubmit}>
+          <input type="hidden" name="form-name" value="contact" />
+          <p className="sr-only"><label>COMPANY <input name="company" tabIndex="-1" autoComplete="off" /></label></p>
           <div className="tx-panel-head">
             <span className="mono-label mono-label--bright">TX CONSOLE</span>
             <span className="seg-bar" aria-hidden="true">
@@ -299,11 +322,13 @@ export default function ContactBeat() {
 
           <button
             type="submit"
-            className={`tx-submit${sent ? ' is-sent' : ''}`}
-            disabled={sent}
+            className={`tx-submit${state === 'sent' ? ' is-sent' : ''}`}
+            disabled={state === 'sending'}
           >
-            {sent ? '[ SENT — ACK ]' : '[ TRANSMIT ]'}
+            {state === 'sending' ? '[ TX … ]' : state === 'sent' ? '[ SENT — ACK ]' : '[ TRANSMIT ]'}
           </button>
+          {notice && <p className="mono-label" role="status" style={{ color: state === 'error' || state === 'local' ? 'var(--accent)' : 'var(--success)' }}>{notice}</p>}
+          {(state === 'error' || state === 'local') && <a className="mono-label pressable" href="mailto:hello@riyansh.dev?subject=UNIT_01%20transmission">[ EMAIL HELLO@RIYANSH.DEV ]</a>}
         </form>
       </div>
 

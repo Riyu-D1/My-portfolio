@@ -1,7 +1,8 @@
 import { useRef, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import DeviceScene from '../scene/DeviceScene';
+import LazyScene from '../scene/LazyScene';
 import Boot from '../components/Boot';
 import InstrumentChrome from '../components/chrome/InstrumentChrome';
 import AccentPicker from '../components/AccentPicker';
@@ -11,34 +12,25 @@ import ProjectsBeat from '../beats/ProjectsBeat';
 import SkillsBeat from '../beats/SkillsBeat';
 import ContactBeat from '../beats/ContactBeat';
 import Marquee from '../components/Marquee';
-import { rig } from '../scene/scrollRig';
+import { rig, scrollToBeat } from '../scene/scrollRig';
+import { featuredProjects } from '../data/projects';
 import '../beats/beat.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* ------------------------------------------------------------------
-   DIWAN — UNIT 01 · scroll cinema orchestrator
-
-   One tall .scroll-track drives everything. A single master GSAP
-   timeline (scrubbed) writes plain numbers into `rig` — the R3F loop
-   reads them, zero React re-renders. Beat overlays are fixed layers
-   crossfaded by the same timeline; per-beat ScrollTriggers toggle
-   .is-live for inner stagger reveals + rig.mode/screen strings.
-   ------------------------------------------------------------------ */
-
-const TL_LEN = 6; // normalized timeline units
+const TL_LEN = 8;
+const MODULE_START = 2;
+const MODULE_STEP = 0.5;
+const moduleSeg = (i) => [MODULE_START + i * MODULE_STEP, MODULE_START + (i + 1) * MODULE_STEP];
+const MODULE_SEGMENTS = Array.from({ length: 6 }, (_, i) => moduleSeg(i));
 
 const SEGMENTS = {
-  hero:        [0.0, 1.0],
-  diagnostics: [1.0, 2.0],
-  mod1:        [2.0, 2.67],
-  mod2:        [2.67, 3.33],
-  mod3:        [3.33, 4.0],
-  telemetry:   [4.0, 5.0],
-  transmit:    [5.0, 6.0],
+  hero: [0, 1],
+  diagnostics: [1, 2],
+  modules: [MODULE_START, MODULE_START + 6 * MODULE_STEP],
+  telemetry: [5, 6.5],
+  transmit: [6.5, 8],
 };
-
-
 
 const reducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -46,11 +38,11 @@ const reducedMotion = () =>
 
 const Home = () => {
   const trackRef = useRef(null);
+  const location = useLocation();
   const [booted, setBooted] = useState(
     () => sessionStorage.getItem('unitBooted') === '1' || reducedMotion()
   );
 
-  // lock scroll during boot
   useEffect(() => {
     if (booted) return;
     const lenis = window.__unit?.lenis;
@@ -68,15 +60,19 @@ const Home = () => {
   };
 
   useEffect(() => {
+    if (!booted || !location.state?.beat) return undefined;
+    const id = window.setTimeout(() => scrollToBeat(location.state.beat), 120);
+    return () => window.clearTimeout(id);
+  }, [booted, location.state]);
+
+  useEffect(() => {
     const track = trackRef.current;
     if (!track || reducedMotion()) {
-      // static mode: settled device, all beats stacked by CSS fallback
       Object.assign(rig, { px: 0, py: 0.35, pz: 7, rotY: 0.15, matMode: 1, glow: 1, mode: 'UNIT_01', screen: 'RD', progress: 0 });
-      return;
+      return undefined;
     }
 
     const ctx = gsap.context(() => {
-      // ---------- master scrubbed timeline ----------
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -88,76 +84,71 @@ const Home = () => {
         },
       });
 
-      /* ----- camera journey (all rig numbers, no DOM) ----- */
+      // HERO — settle from wireframe ghost into the instrument.
+      tl.set('.beat--hero', { autoAlpha: 1 }, 0);
+      tl.to(rig, { pz: 6.6, matMode: 0.35, duration: 1.0 }, 0);
 
-      // HERO — slow push-in, screen boots RD → HELLO
-      tl.to(rig, { pz: 6.6, duration: 1.0 }, 0);
-
-      // DIAGNOSTICS — orbit left so device sits frame-right; material → solid
+      // DIAGNOSTICS — orbit left, device frame-right, material becomes solid.
       tl.to(rig, {
-        px: -2.6, py: 0.55, pz: 4.6, tx: -1.1, ty: 0.15,
-        rotY: 0.7, matMode: 1, duration: 0.55,
+        px: -2.55, py: 0.55, pz: 4.7, tx: -1.05, ty: 0.15,
+        rotY: 0.68, matMode: 1, duration: 0.58,
       }, 1.0);
 
-      // MODULES — three pushes; device drifts right, closes in, goes glass
-      tl.to(rig, { px: -1.8, pz: 4.2, tx: -0.9, ty: 0.1, rotY: 0.45, duration: 0.5 }, 2.0);
-      tl.to(rig, { px: -2.4, pz: 3.6, ty: 0.0, rotY: 0.55, matMode: 1.6, duration: 0.5 }, 2.67);
-      tl.to(rig, { px: -1.5, pz: 4.0, tx: -0.8, ty: -0.1, rotY: 0.4, matMode: 2, duration: 0.5 }, 3.33);
+      // MODULES — six measured pushes; close, offset, then enter glass phase.
+      const pushes = [
+        { px: -1.8, py: 0.5, pz: 4.25, tx: -0.9, ty: 0.1, rotY: 0.45, matMode: 1 },
+        { px: -2.35, py: 0.48, pz: 3.85, tx: -1.0, ty: 0.05, rotY: 0.56, matMode: 1.15 },
+        { px: -1.55, py: 0.4, pz: 3.65, tx: -0.72, ty: 0.02, rotY: 0.38, matMode: 1.35 },
+        { px: -2.0, py: 0.36, pz: 3.45, tx: -0.85, ty: 0.0, rotY: 0.5, matMode: 1.62 },
+        { px: -1.3, py: 0.42, pz: 3.55, tx: -0.62, ty: 0.04, rotY: 0.32, matMode: 1.85 },
+        { px: -1.75, py: 0.38, pz: 3.8, tx: -0.78, ty: 0.0, rotY: 0.43, matMode: 2 },
+      ];
+      pushes.forEach((pose, i) => tl.to(rig, { ...pose, duration: 0.42 }, MODULE_SEGMENTS[i][0]));
 
-      // TELEMETRY — pull back + slight top-down tilt
+      // TELEMETRY — pull back, top-down and monochrome solid.
       tl.to(rig, {
-        px: 0, py: 2.0, pz: 5.6, tx: 0, ty: -0.35,
-        rotY: -0.5, matMode: 1, duration: 0.7,
-      }, 4.0);
+        px: 0, py: 2.05, pz: 5.7, tx: 0, ty: -0.35,
+        rotY: -0.48, matMode: 1, glow: 1.1, duration: 0.7,
+      }, SEGMENTS.telemetry[0]);
 
-      // TRANSMIT — dolly toward the CRT, glow up
+      // TRANSMIT — close on the phosphor CRT; accent becomes the interrupt.
       tl.to(rig, {
-        px: 0.8, py: 0.4, pz: 3.4, tx: 0.9, ty: 0.25,
-        rotY: 0.08, glow: 1.8, duration: 0.8,
-      }, 5.0);
+        px: 0.78, py: 0.42, pz: 3.35, tx: 0.86, ty: 0.25,
+        rotY: 0.08, glow: 1.85, duration: 0.85,
+      }, SEGMENTS.transmit[0]);
 
-      /* ----- beat overlay crossfades (same timeline) ----- */
       const beat = (sel, [a, b]) => {
         tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22, ease: 'power2.out' }, a);
         tl.to(sel, { autoAlpha: 0, duration: 0.22, ease: 'power2.in' }, b - 0.05);
       };
-      beat('.beat--hero', SEGMENTS.hero);
+      tl.to('.beat--hero', { autoAlpha: 0, duration: 0.22, ease: 'power2.in' }, SEGMENTS.hero[1] - 0.05);
       beat('.beat--diagnostics', SEGMENTS.diagnostics);
-      beat('.beat--modules', [SEGMENTS.mod1[0], SEGMENTS.mod3[1]]);
+      beat('.beat--modules', SEGMENTS.modules);
       beat('.beat--telemetry', SEGMENTS.telemetry);
       beat('.beat--transmit', [SEGMENTS.transmit[0], TL_LEN]);
 
-      // module panels inside the modules beat
-      const panel = (sel, [a, b]) => {
-        tl.fromTo(sel, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.2, ease: 'power2.out' }, a + 0.04);
-        tl.to(sel, { autoAlpha: 0, y: -18, duration: 0.18, ease: 'power2.in' }, b - 0.08);
-      };
-      panel('.mod-panel--1', SEGMENTS.mod1);
-      panel('.mod-panel--2', SEGMENTS.mod2);
-      panel('.mod-panel--3', SEGMENTS.mod3);
+      MODULE_SEGMENTS.forEach((seg, i) => {
+        const sel = `.mod-panel--${i + 1}`;
+        tl.fromTo(sel, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'power2.out' }, seg[0] + 0.03);
+        tl.to(sel, { autoAlpha: 0, y: -18, duration: 0.14, ease: 'power2.in' }, seg[1] - 0.06);
+      });
 
-      // marquee strip lives inside the modules beat window
-      tl.fromTo('.mq-fixed', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, 1.95);
-      tl.to('.mq-fixed', { autoAlpha: 0, duration: 0.15 }, 4.05);
+      tl.fromTo('.mq-fixed', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, MODULE_START - 0.05);
+      tl.to('.mq-fixed', { autoAlpha: 0, duration: 0.15 }, SEGMENTS.modules[1] + 0.05);
 
-      /* ----- per-segment triggers: .is-live + mode/screen strings -----
-         Boundaries must use the SCROLLABLE distance (trackH − viewportH),
-         which is what the master timeline's 'top top'→'bottom bottom'
-         progress actually maps to — not raw track height. */
       const H = () => track.offsetHeight - window.innerHeight;
       const segTrigger = ([a, b], onToggle) =>
         ScrollTrigger.create({
           trigger: track,
-          start: () => `top+=${H() * (a / TL_LEN)} top`,
+          start: () => `top+=${Math.max(-1, H() * (a / TL_LEN) - (a === 0 ? 1 : 0))} top`,
           end: () => `top+=${H() * (b / TL_LEN)} top`,
           onToggle,
         });
 
       segTrigger(SEGMENTS.hero, (s) => {
         document.querySelector('.beat--hero')?.classList.toggle('is-live', s.isActive);
-        if (s.isActive) { rig.mode = 'HERO'; }
+        if (s.isActive) rig.mode = 'HERO';
       });
-      // hero screen text flips RD → HELLO halfway through its segment
       segTrigger([0.45, 1.0], (s) => { if (s.isActive) rig.screen = 'HELLO'; });
       segTrigger([0.0, 0.45], (s) => { if (s.isActive) rig.screen = 'RD'; });
 
@@ -165,16 +156,14 @@ const Home = () => {
         document.querySelector('.beat--diagnostics')?.classList.toggle('is-live', s.isActive);
         if (s.isActive) { rig.mode = 'DIAGNOSTICS'; rig.screen = 'DIAG'; }
       });
-      [
-        ['.mod-panel--1', SEGMENTS.mod1, '01'],
-        ['.mod-panel--2', SEGMENTS.mod2, '02'],
-        ['.mod-panel--3', SEGMENTS.mod3, '03'],
-      ].forEach(([sel, seg, mode]) => {
+
+      MODULE_SEGMENTS.forEach((seg, i) => {
         segTrigger(seg, (s) => {
-          document.querySelector(sel)?.classList.toggle('is-live', s.isActive);
-          if (s.isActive) { rig.mode = 'MODULES'; rig.screen = mode; }
+          document.querySelector(`.mod-panel--${i + 1}`)?.classList.toggle('is-live', s.isActive);
+          if (s.isActive) { rig.mode = 'MODULES'; rig.screen = String(i + 1).padStart(2, '0'); }
         });
       });
+
       segTrigger(SEGMENTS.telemetry, (s) => {
         document.querySelector('.beat--telemetry')?.classList.toggle('is-live', s.isActive);
         if (s.isActive) { rig.mode = 'TELEMETRY'; rig.screen = 'STATS'; }
@@ -183,17 +172,17 @@ const Home = () => {
         document.querySelector('.beat--transmit')?.classList.toggle('is-live', s.isActive);
         if (s.isActive) { rig.mode = 'TRANSMIT'; rig.screen = 'TX'; }
       });
+
+      window.setTimeout(() => ScrollTrigger.refresh(), 80);
     }, trackRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <div ref={trackRef} className="scroll-track" style={{ position: 'relative', height: '860vh' }}>
-      {/* fixed WebGL scene */}
-      <DeviceScene />
+    <div ref={trackRef} className="scroll-track" style={{ position: 'relative', height: '1080vh' }}>
+      <LazyScene />
 
-      {/* fixed beat overlays */}
       <div className="overlay-stack">
         <HeroBeat />
         <AboutBeat />
@@ -201,17 +190,12 @@ const Home = () => {
         <SkillsBeat />
         <ContactBeat />
         <div className="mq-fixed" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, opacity: 0, visibility: 'hidden' }}>
-          <Marquee items={['MODULES', 'SMARTCV', 'STUDY FLOW', 'LAUNCH LAYER', 'SELECTED WORK', 'SCROLL']} />
+          <Marquee items={['MODULES', ...featuredProjects.slice(0, 6).map((p) => p.title), 'WORK INDEX']} />
         </div>
       </div>
 
-      {/* fixed HUD */}
       <InstrumentChrome />
-
-      {/* fixed accent rail */}
       <AccentPicker />
-
-      {/* boot overlay */}
       {!booted && <Boot onComplete={handleBootComplete} />}
     </div>
   );

@@ -1,4 +1,5 @@
 import './beat.css';
+import { projects } from '../data/projects';
 
 /* ============================================================
    BEAT 04 — TELEMETRY / CAPABILITIES
@@ -14,28 +15,28 @@ const MODULES = [
     id: 'M·01',
     title: 'FRONTEND ENGINEERING',
     filled: 15,
-    value: '94%',
+    value: 'ACTIVE',
     subs: ['REACT', 'NEXT.JS', 'THREE.JS / R3F', 'GSAP + MOTION', 'TAILWIND'],
   },
   {
     id: 'M·02',
     title: 'AI & AGENTS',
     filled: 13,
-    value: '81%',
+    value: 'ACTIVE',
     subs: ['LLM APIS', 'AGENTIC SYSTEMS', 'COMPUTER VISION', 'AI TOOLING'],
   },
   {
     id: 'M·03',
     title: 'BACKEND & DATA',
     filled: 12,
-    value: '75%',
+    value: 'ACTIVE',
     subs: ['NODE.JS', 'FASTAPI', 'POSTGRES', 'SUPABASE'],
   },
   {
     id: 'M·04',
     title: 'HARDWARE & EMBEDDED',
     filled: 11,
-    value: '69%',
+    value: 'ACTIVE',
     subs: ['KICAD PCB', 'RP2040 / ESP32', 'QMK', '3D CAD + PRINT'],
   },
 ];
@@ -236,7 +237,7 @@ export default function SkillsBeat() {
                 <span className="tele-idx">{m.id}</span>
               </div>
 
-              <div className="seg-bar" role="img" aria-label={`${m.title} capacity ${m.value}`}>
+              <div className="seg-bar" role="img" aria-hidden="true">
                 {Array.from({ length: SEGMENTS }, (_, s) => (
                   <div key={s} className={s < m.filled ? 'seg on' : 'seg'} />
                 ))}
@@ -244,7 +245,7 @@ export default function SkillsBeat() {
 
               <div className="tele-readout">
                 <span className="tele-val">{m.value}</span>
-                <span className="tele-cap">CAPACITY</span>
+                <span className="tele-cap">SIGNAL</span>
               </div>
 
               <ul className="tele-subs">
@@ -258,9 +259,9 @@ export default function SkillsBeat() {
 
         {/* ---------- surprise: oversized Doto readout ---------- */}
         <aside className="tele-hero rv rv-5">
-          <div className="tele-hero-num doto">04</div>
+          <div className="tele-hero-num doto">{String(projects.length).padStart(2, '0')}</div>
           <div className="tele-hero-cap mono-label mono-label--dim">
-            DISCIPLINES / ONLINE
+            PUBLIC RECORDS / INDEXED
           </div>
         </aside>
       </div>
@@ -268,7 +269,7 @@ export default function SkillsBeat() {
       {/* ---------- secondary telemetry ---------- */}
       <footer className="beat-bottomline">
         <div className="tele-sys rv rv-5">
-          <span className="tele-sys-label">SYS.CHECK — ALL MODULES OPERATIONAL</span>
+          <span className="tele-sys-label">SYS.CHECK — NO INVENTED PERCENTAGES</span>
           <span className="tele-sys-ok">[ OK ]</span>
         </div>
         <span className="corner-tag rv rv-5">SCROLL ▾</span>

@@ -11,41 +11,28 @@ const Layout = ({ children }) => {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      mouseMultiplier: 1,
+      smoothWheel: true,
       smoothTouch: false,
       touchMultiplier: 2,
     });
 
-    // expose for scrollRig.scrollToBeat + boot scroll-lock
-    window.__unit = { lenis };
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    // Integrate Lenis with GSAP ScrollTrigger
+    window.__unit = { ...(window.__unit || {}), lenis };
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
+    const raf = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      gsap.ticker.remove(raf);
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf);
+      if (window.__unit?.lenis === lenis) delete window.__unit.lenis;
     };
   }, []);
 
   return (
     <div className="app-container">
+      <a className="skip-link" href="#main">SKIP TO CONTENT</a>
       {children}
     </div>
   );

@@ -16,7 +16,7 @@ export const rig = {
   // scroll progress 0..1 (read by InstrumentChrome HUD)
   progress: 0,
   // current beat name (HUD readout) + CRT screen mode
-  mode: 'BOOT',
+  mode: 'HERO',
   screen: 'RD',
   // active accent — '#d71921' Nothing red by default, user-swappable
   accent: (typeof localStorage !== 'undefined' && localStorage.getItem('unitAccent')) || '#d71921',
@@ -41,10 +41,10 @@ export const BEATS = ['hero', 'diagnostics', 'modules', 'telemetry', 'transmit']
 // Progress maps to (trackHeight − viewportHeight), NOT trackHeight —
 // so we compute the absolute offset ourselves instead of using % markers.
 const BEAT_CENTER = {
-  hero: 0.08,
-  diagnostics: 0.25,
-  modules: 0.5,
-  telemetry: 0.75,
+  hero: 0.05,
+  diagnostics: 0.18,
+  modules: 0.43,
+  telemetry: 0.73,
   transmit: 0.92,
 };
 

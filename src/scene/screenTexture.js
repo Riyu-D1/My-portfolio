@@ -145,22 +145,25 @@ export function createScreenTexture() {
 
       case 'STATS': {
         text('STATS', 12, 32, 15)
-        const rows = [['FRNT', 94], ['AI', 81], ['BACK', 75], ['HARD', 69]]
-        rows.forEach(([label, n], i) => {
+        const rows = ['WEB: ACTIVE', 'AI: ACTIVE', 'SYS: ACTIVE', 'HW: ACTIVE']
+        rows.forEach((label, i) => {
           const y = 22 + i * 6
           g.font = '400 4px monospace'
           g.textAlign = 'left'
           g.fillStyle = 'rgba(255,255,255,0.7)'
-          g.fillText(`${label} ${n}%`, 8, y + 2)
-          bar(8, y + 4, (n / 100) * 48, 1)
+          g.fillText(label, 8, y + 2)
+          bar(8, y + 4, 42 - i * 5, 1)
         })
         break
       }
 
       case '01':
       case '02':
-      case '03': {
-        const names = { '01': 'SMARTCV', '02': 'STUDYFLOW', '03': 'LAUNCHLYR' }
+      case '03':
+      case '04':
+      case '05':
+      case '06': {
+        const names = { '01': 'SMARTCV', '02': 'STUDYFLOW', '03': 'LAUNCHLYR', '04': 'VITALQNT', '05': 'SOMA', '06': 'PAL' }
         text(mode, 22, 32, 22)
         g.font = '400 6px monospace'
         g.textAlign = 'center'
