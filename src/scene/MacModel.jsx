@@ -14,8 +14,8 @@ const { lerp, clamp } = THREE.MathUtils
 
 // material-mode keyframes — matMode lerps 0 -> 1 -> 2
 const K_WIRE  = { op: 0.035, met: 0.02, rgh: 0.82, edge: 1, trans: 0 }    // ghost body, full wireframe
-const K_SOLID = { op: 1.0,   met: 0.12, rgh: 0.68, edge: 0.5, trans: 0 } // ceramic-black monolith
-const K_GLASS = { op: 0.3,   met: 0.34, rgh: 0.12, edge: 1, trans: 0 } // low-alpha glass phase; transmission disabled for stability
+const K_SOLID = { op: 1.0,   met: 0.3,  rgh: 0.44, edge: 0.92, trans: 0 } // graphite monolith with visible studio sheen
+const K_GLASS = { op: 0.42,  met: 0.46, rgh: 0.16, edge: 1, trans: 0 } // low-alpha glass phase; transmission disabled for stability
 
 const KEY_ROWS = 4
 const KEY_COLS = 9
@@ -27,18 +27,18 @@ function Part({ size, pos, rot = [0, 0, 0], dark, accent, addMat, addEdge, addAc
     <RoundedBox args={size} radius={radius} smoothness={5} position={pos} rotation={rot}>
       <meshPhysicalMaterial
         ref={(m) => { addMat(m); if (accent) addAccent(m) }}
-        color={accent ? '#d71921' : dark ? '#010101' : '#111111'}
+        color={accent ? '#d71921' : dark ? '#050505' : '#252729'}
         metalness={0.05}
         roughness={0.82}
-        clearcoat={0.22}
-        clearcoatRoughness={0.55}
+        clearcoat={0.48}
+        clearcoatRoughness={0.34}
         transmission={0}
         thickness={0.18}
         ior={1.45}
         transparent
         opacity={K_WIRE.op}
       />
-      <Edges threshold={15} color={EDGE} lineWidth={1} ref={addEdge} />
+      <Edges threshold={12} color={EDGE} lineWidth={1.8} transparent depthTest={false} ref={addEdge} />
     </RoundedBox>
   )
 }
@@ -203,7 +203,7 @@ export default function MacModel({ tex }) {
           position={[0, 0.075, 0]}
         >
           <boxGeometry args={[0.13, 0.05, 0.11]} />
-          <meshPhysicalMaterial ref={addMat} color="#020202" transparent opacity={K_WIRE.op} transmission={0} thickness={0.06} />
+          <meshPhysicalMaterial ref={addMat} color="#080808" transparent opacity={K_WIRE.op} transmission={0} thickness={0.06} />
         </instancedMesh>
         {/* the accent key — top-left corner */}
         <mesh position={[-0.62, 0.075, -0.21]}>

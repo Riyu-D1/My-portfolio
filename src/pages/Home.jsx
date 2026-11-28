@@ -91,7 +91,7 @@ const Home = () => {
   useEffect(() => {
     const track = trackRef.current;
     if (!motionReady || !track || reducedMotion()) {
-      Object.assign(rig, { px: 0, py: 0.35, pz: 7, rotY: 0.15, matMode: 1, glow: 1, mode: 'UNIT_01', screen: 'RD', progress: 0 });
+      Object.assign(rig, { px: 0, py: 0.35, pz: 6.25, tx: -0.28, rotY: 0.15, matMode: 1, glow: 1, mode: 'UNIT_01', screen: 'RD', progress: 0 });
       return undefined;
     }
 
@@ -109,7 +109,7 @@ const Home = () => {
 
       // HERO — settle from wireframe ghost into the instrument.
       tl.set('.beat--hero', { autoAlpha: 1 }, 0);
-      tl.to(rig, { pz: 6.6, matMode: 0.35, duration: 1.0 }, 0);
+      tl.to(rig, { pz: 5.85, tx: -0.28, matMode: 0.35, duration: 1.0 }, 0);
 
       // DIAGNOSTICS — orbit left, device frame-right, material becomes solid.
       tl.to(rig, {

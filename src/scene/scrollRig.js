@@ -4,9 +4,9 @@
 // re-renders React — that's what keeps it at 60fps.
 export const rig = {
   // camera position
-  px: 0, py: 0.35, pz: 7.5,
+  px: 0, py: 0.35, pz: 6.25,
   // camera look-at target
-  tx: 0, ty: 0.2, tz: 0,
+  tx: -0.28, ty: 0.2, tz: 0,
   // device group rotation
   rotY: 0,
   // material mode 0=wire 1=solid 2=glass (float, lerped)

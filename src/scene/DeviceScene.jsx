@@ -221,7 +221,7 @@ export default function DeviceScene() {
     >
       <Canvas
         dpr={[1, preset.dpr]}
-        camera={{ fov: 45, position: [0, 0.35, 7.5] }}
+        camera={{ fov: 45, position: [0, 0.35, 6.25] }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         onCreated={(state) => { window.__unit = { ...(window.__unit || {}), r3f: state } }}
       >
@@ -233,10 +233,14 @@ export default function DeviceScene() {
         <fog attach="fog" args={['#000000', 13, 32]} />
 
         {/* crafted monochrome studio rig: soft key, narrow rim, CRT fill */}
-        <ambientLight intensity={0.18} />
-        <directionalLight position={[3.5, 5.5, 4.5]} intensity={1.35} color="#f2f2f2" />
-        <spotLight position={[-4, 2.8, -3.5]} angle={0.55} penumbra={0.8} intensity={2.2} color="#9c9c9c" />
-        <pointLight position={[0, 0.7, 2.2]} intensity={0.55} color="#ffffff" distance={4} />
+        <hemisphereLight args={['#4a4a4a', '#020202', 0.58]} />
+        <ambientLight intensity={0.24} />
+        <directionalLight position={[3.5, 5.5, 4.5]} intensity={2.35} color="#f5f5f5" />
+        <spotLight position={[-4.5, 3.2, -3.8]} angle={0.48} penumbra={0.9} intensity={4.8} color="#d8d8d8" />
+        <directionalLight position={[-3.8, 1.4, 3.2]} intensity={0.72} color="#c8c8c8" />
+        <directionalLight position={[4.2, 0.8, -2.6]} intensity={1.05} color="#ffffff" />
+        <pointLight position={[0, 0.7, 2.2]} intensity={1.35} color="#ffffff" distance={5} />
+        <pointLight position={[-1.8, -0.35, 2.8]} intensity={0.75} color="#e8e8e8" distance={4.5} />
 
         <MagneticField count={preset.particles} />
         <DotFloor />
