@@ -28,7 +28,7 @@ export default function ProjectPage() {
       <div className="project-shell">
         <div className="project-kicker">
           <Link to="/work" className="mono-label mono-label--bright pressable">← WORK INDEX</Link>
-          <span className="mono-label mono-label--dim">{p.index} / {p.status}</span>
+          <span className="mono-label mono-label--dim">{p.workIndex || p.index} / {p.status}</span>
         </div>
         <h1 className="doto project-title">{p.title}</h1>
         <p className="project-lede">{p.description}</p>

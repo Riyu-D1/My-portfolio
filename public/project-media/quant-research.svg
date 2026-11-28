@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#242424"/></pattern>
+<pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 7H8" stroke="#ffffff" stroke-opacity=".025"/></pattern>
+<linearGradient id="panel" x1="0" x2="1"><stop stop-color="#090909"/><stop offset="1" stop-color="#020202"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1280" height="800" fill="#000"/>
+<rect width="1280" height="800" fill="url(#dots)" opacity=".8"/>
+<rect width="1280" height="800" fill="url(#scan)"/>
+<rect x="42" y="42" width="1196" height="716" fill="none" stroke="#2e2e2e"/>
+<rect x="62" y="62" width="1156" height="676" fill="url(#panel)" stroke="#454545"/>
+<text x="88" y="104" fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="18" letter-spacing="5">GENERATED PROJECT ARTIFACT</text>
+<text x="1192" y="104" fill="#d71921" font-family="ui-monospace,Menlo,monospace" font-size="18" text-anchor="end" letter-spacing="5">BENCHMARK SYSTEM</text>
+
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#303030"><path d="M140 155V610"/><path d="M220 155V610"/><path d="M300 155V610"/><path d="M380 155V610"/><path d="M460 155V610"/><path d="M540 155V610"/><path d="M620 155V610"/><path d="M700 155V610"/><path d="M780 155V610"/><path d="M860 155V610"/><path d="M940 155V610"/><path d="M1020 155V610"/><path d="M1100 155V610"/><path d="M110 180H1170"/><path d="M110 240H1170"/><path d="M110 300H1170"/><path d="M110 360H1170"/><path d="M110 420H1170"/><path d="M110 480H1170"/><path d="M110 540H1170"/><path d="M110 600H1170"/></g>
+<polyline points="130,500 210,470 290,492 370,405 450,430 530,355 610,385 690,300 770,332 850,270 930,300 1010,220 1150,245" stroke="#e8e8e8" stroke-width="5" filter="url(#glow)"/>
+<polyline points="130,540 210,530 290,548 370,510 450,520 530,485 610,498 690,455 770,470 850,430 930,450 1010,405 1150,415" stroke="#d71921" stroke-width="3"/>
+<g stroke-width="3">
+<path d="M190 350V500" stroke="#666"/><rect x="180" y="390" width="20" height="70" fill="none" stroke="#d71921"/><path d="M300 320V490" stroke="#666"/><rect x="290" y="360" width="20" height="70" fill="none" stroke="#777"/><path d="M410 300V470" stroke="#666"/><rect x="400" y="340" width="20" height="70" fill="none" stroke="#777"/><path d="M520 265V430" stroke="#666"/><rect x="510" y="300" width="20" height="85" fill="none" stroke="#d71921"/><path d="M630 230V390" stroke="#666"/><rect x="620" y="265" width="20" height="85" fill="none" stroke="#777"/><path d="M740 210V365" stroke="#666"/><rect x="730" y="245" width="20" height="75" fill="none" stroke="#777"/><path d="M850 185V330" stroke="#666"/><rect x="840" y="220" width="20" height="70" fill="none" stroke="#d71921"/><path d="M960 160V300" stroke="#666"/><rect x="950" y="200" width="20" height="60" fill="none" stroke="#777"/><path d="M1070 145V280" stroke="#666"/><rect x="1060" y="180" width="20" height="55" fill="none" stroke="#777"/>
+</g>
+<rect x="116" y="140" width="280" height="58" stroke="#555"/><rect x="884" y="548" width="280" height="58" stroke="#555"/>
+<g fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="15" letter-spacing="3"><text x="140" y="176">QLIB BENCHMARK RESEARCH</text><text x="908" y="584">PAPER TRADING ONLY</text></g>
+</g>
+<text x="88" y="714" fill="#f0f0f0" font-family="ui-monospace,Menlo,monospace" font-size="42" letter-spacing="8">QUANT RESEARCH</text>
+<text x="1192" y="714" fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="15" text-anchor="end" letter-spacing="4">RESEARCH / NO LIVE TRADING CLAIMS</text>
+</svg>

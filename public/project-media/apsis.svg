@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#242424"/></pattern>
+<pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 7H8" stroke="#ffffff" stroke-opacity=".025"/></pattern>
+<linearGradient id="panel" x1="0" x2="1"><stop stop-color="#090909"/><stop offset="1" stop-color="#020202"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1280" height="800" fill="#000"/>
+<rect width="1280" height="800" fill="url(#dots)" opacity=".8"/>
+<rect width="1280" height="800" fill="url(#scan)"/>
+<rect x="42" y="42" width="1196" height="716" fill="none" stroke="#2e2e2e"/>
+<rect x="62" y="62" width="1156" height="676" fill="url(#panel)" stroke="#454545"/>
+<text x="88" y="104" fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="18" letter-spacing="5">GENERATED PROJECT ARTIFACT</text>
+<text x="1192" y="104" fill="#d71921" font-family="ui-monospace,Menlo,monospace" font-size="18" text-anchor="end" letter-spacing="5">ORBITAL FOCUS</text>
+
+<g fill="none" stroke-linecap="round">
+<circle cx="640" cy="380" r="82" stroke="#e8e8e8" stroke-width="5" filter="url(#glow)"/>
+<ellipse cx="640" cy="380" rx="310" ry="112" stroke="#777" stroke-width="3" transform="rotate(-18 640 380)"/>
+<ellipse cx="640" cy="380" rx="430" ry="154" stroke="#3e3e3e" stroke-width="2" transform="rotate(-18 640 380)"/>
+<ellipse cx="640" cy="380" rx="520" ry="190" stroke="#282828" stroke-width="2" transform="rotate(-18 640 380)"/>
+<circle cx="885" cy="238" r="13" fill="#d71921"/><circle cx="885" cy="238" r="28" stroke="#d71921" stroke-width="2"/>
+<path d="M640 380L640 300" stroke="#d71921" stroke-width="5"/><path d="M640 380L705 420" stroke="#e8e8e8" stroke-width="4"/>
+<circle cx="640" cy="380" r="118" stroke="#3a3a3a" stroke-dasharray="5 12"/>
+<g stroke="#555" stroke-width="2"><path d="M220 585v28"/><path d="M264 585v28"/><path d="M308 585v28"/><path d="M352 585v28"/><path d="M396 585v28"/><path d="M440 585v28"/><path d="M484 585v28"/><path d="M528 585v28"/><path d="M572 585v28"/><path d="M616 585v28"/><path d="M660 585v28"/><path d="M704 585v28"/><path d="M748 585v28"/><path d="M792 585v28"/><path d="M836 585v28"/><path d="M880 585v28"/><path d="M924 585v28"/><path d="M968 585v28"/><path d="M1012 585v28"/><path d="M1056 585v28"/></g>
+<path d="M220 600H1060" stroke="#555" stroke-width="2"/>
+<path d="M220 600C400 560 520 640 680 600S950 560 1060 600" stroke="#d71921" stroke-width="3"/>
+<g fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="15" letter-spacing="3"><text x="115" y="170">ORBITAL FOCUS STATION</text><text x="930" y="170">MISSION TIMER</text><text x="115" y="640">NASA TELEMETRY / FALLBACK</text></g>
+</g>
+<text x="88" y="714" fill="#f0f0f0" font-family="ui-monospace,Menlo,monospace" font-size="42" letter-spacing="8">APSIS</text>
+<text x="1192" y="714" fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="15" text-anchor="end" letter-spacing="4">WEBGL / AUDIO / TELEMETRY</text>
+</svg>

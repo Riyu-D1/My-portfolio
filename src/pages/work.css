@@ -25,7 +25,7 @@
 .work-filter.is-on { color: var(--text-primary); border-color: var(--text-primary); position: relative; z-index: 1; }
 .work-grid { display: grid; grid-template-columns: repeat(12, 1fr); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
 .work-card {
-  grid-column: span 6;
+  grid-column: span 4;
   min-height: 310px;
   padding: clamp(18px, 2.5vw, 34px);
   border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
@@ -33,10 +33,6 @@
   background: rgba(0,0,0,0.45);
   transition: background var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
 }
-.work-card:nth-child(3n) { grid-column: span 4; }
-.work-card:nth-child(3n+1) { grid-column: span 4; }
-.work-card:nth-child(3n+2) { grid-column: span 4; }
-.work-card:nth-child(-n+2) { grid-column: span 6; }
 @media (hover:hover) and (pointer:fine) { .work-card:hover { background: rgba(255,255,255,0.025); } }
 .work-card-top { display: flex; justify-content: space-between; gap: 1rem; }
 .work-index { font-family: var(--font-display); font-size: clamp(38px, 5vw, 76px); color: var(--text-disabled); line-height: .9; }
