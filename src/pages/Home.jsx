@@ -46,6 +46,7 @@ const Home = () => {
 
   useEffect(() => {
     if (booted) return;
+    rig.intro = 0;
     const lenis = window.__unit?.lenis;
     lenis?.stop();
     document.body.style.overflow = 'hidden';
@@ -56,7 +57,6 @@ const Home = () => {
   }, [booted]);
 
   const handleBootComplete = () => {
-    rig.intro = 0;
     gsap.to(rig, { intro: 1, duration: 1.9, ease: 'power3.inOut' });
     setBooted(true);
   };

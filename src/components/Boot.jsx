@@ -35,17 +35,33 @@ const STYLES = `
   inset: 0;
   z-index: 9999;
   background: var(--black);
+  transition: opacity 300ms var(--ease-out), background-color 650ms var(--ease-out);
   pointer-events: auto;
   cursor: pointer;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
   opacity: 1;
-  transition: opacity ${FADE_MS}ms var(--ease-out);
 }
 .unit-boot.is-out {
   opacity: 0;
   pointer-events: none;
+}
+
+
+.unit-boot.is-ready {
+  background: transparent;
+}
+.unit-boot.is-ready .unit-boot-stage {
+  left: 50%;
+  transform: translate(-50%, -54%);
+  transition: left 500ms var(--ease-out), transform 500ms var(--ease-out);
+}
+.unit-boot.is-ready .unit-boot-log,
+.unit-boot.is-ready .unit-boot-bar,
+.unit-boot.is-ready .unit-boot-title {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
 }
 
 /* power-on phosphor blip — one percussive flash at t=0 */
@@ -295,7 +311,7 @@ export default function Boot({ onComplete }) {
   };
 
   return (
-    <div className={`unit-boot${fading ? ' is-out' : ''}`} onClick={handleSkip}>
+    <div className={`unit-boot${titleOn ? ' is-ready' : ''}${fading ? ' is-out' : ''}`} onClick={handleSkip}>
       <style>{STYLES}</style>
       <div className="unit-boot-flash" aria-hidden="true" />
 
