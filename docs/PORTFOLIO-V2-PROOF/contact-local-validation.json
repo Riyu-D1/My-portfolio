@@ -1,0 +1,11 @@
+{
+  "notice": "LOCAL PREVIEW — NOT TRANSMITTED. USE EMAIL FALLBACK.",
+  "fallback": true,
+  "formName": "contact",
+  "netlify": true,
+  "required": [
+    "name",
+    "email",
+    "message"
+  ]
+}
