@@ -358,7 +358,7 @@ export default function DeviceScene() {
     >
       <Canvas
         dpr={[1, preset.dpr]}
-        camera={{ fov: 45, position: [0, 0.35, 6.25] }}
+        camera={{ fov: 45, position: [0, 0.59, 1.78] }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         onCreated={(state) => { window.__unit = { ...(window.__unit || {}), r3f: state } }}
       >
