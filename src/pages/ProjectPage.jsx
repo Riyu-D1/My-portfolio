@@ -22,6 +22,13 @@ export default function ProjectPage() {
   }
 
   const updated = p.github?.pushedAt ? new Date(p.github.pushedAt).toISOString().slice(0, 10) : null
+  const gallery = p.gallery?.length ? p.gallery : p.image ? [{
+    src: p.image,
+    alt: `${p.title} project artifact`,
+    kind: 'PROJECT ARTIFACT',
+    caption: 'PRIMARY PROJECT ARTIFACT',
+  }] : []
+  const process = p.process || []
 
   return (
     <div className="project-page">
@@ -32,13 +39,67 @@ export default function ProjectPage() {
         </div>
         <h1 className="doto project-title">{p.title}</h1>
         <p className="project-lede">{p.description}</p>
-        {p.image && <img className="project-shot" src={p.image} alt={`${p.title} project artifact`} loading="lazy" />}
         <div className="project-actions">
           <LinkOut href={p.links.live} accent>[ LIVE ]</LinkOut>
           <LinkOut href={p.links.repo}>[ REPO ]</LinkOut>
           <LinkOut href={p.links.alt}>[ RELATED REPO ]</LinkOut>
           {!p.links.live && !p.links.repo && <span className="unit-link unit-link--disabled">[ PUBLIC LINK PENDING ]</span>}
         </div>
+
+        <section className="case-section case-problem" aria-labelledby="problem-statement">
+          <div className="case-index">01</div>
+          <div className="case-copy">
+            <span className="mono-label mono-label--dim">CASE FILE</span>
+            <h2 id="problem-statement">PROBLEM STATEMENT</h2>
+            <p>{p.problem || p.description}</p>
+          </div>
+        </section>
+
+        {process.length > 0 && (
+          <section className="case-section" aria-labelledby="project-process">
+            <div className="case-section-head">
+              <span className="case-index">02</span>
+              <div>
+                <span className="mono-label mono-label--dim">METHOD</span>
+                <h2 id="project-process">PROCESS</h2>
+              </div>
+            </div>
+            <div className="process-list">
+              {process.map((item) => (
+                <article className="process-row" key={item.phase}>
+                  <span className="process-phase">{item.phase}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {gallery.length > 0 && (
+          <section className="case-section" aria-labelledby="project-renders">
+            <div className="case-section-head">
+              <span className="case-index">03</span>
+              <div>
+                <span className="mono-label mono-label--dim">VISUAL EVIDENCE</span>
+                <h2 id="project-renders">RENDERS / ARTIFACTS</h2>
+              </div>
+            </div>
+            <div className={`render-grid${gallery.length === 3 ? ' render-grid--three' : ''}${gallery.length === 4 ? ' render-grid--four' : ''}`}>
+              {gallery.map((item, i) => (
+                <figure className={`render-card${i === 0 ? ' render-card--feature' : ''}`} key={item.src}>
+                  <div className="render-frame">
+                    <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption>
+                    <span>{item.kind}</span>
+                    <strong>{item.caption}</strong>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="project-grid">
           <div>
