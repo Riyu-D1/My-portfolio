@@ -126,10 +126,10 @@ A crafted monochrome “laboratory instrument” floating inside a restrained ma
 Technical shape:
 
 - Lazy-loaded R3F Canvas after first paint/idle; CSS/DOM poster/fallback remains visible if WebGL is unavailable or reduced-motion is set.
-- Shared geometries/materials, instanced keys/particles, capped DPR, `PerformanceMonitor`/quality tier, automatic postprocessing reduction.
+- Shared geometries/materials, instanced keys/particles, capped DPR, `PerformanceMonitor`/quality tier, automatic quality reduction.
 - MeshPhysicalMaterial glass only for the glass act; transmission reduced/replaced on low tiers.
 - Improved key/fill/rim lighting using a small studio rig; no external HDR dependency.
-- Optional restrained Bloom + Noise + Vignette through `@react-three/postprocessing`; off/reduced on low-power/mobile/reduced-motion.
+- Bloom-like CRT glow is authored locally in materials; grain/vignette are zero-pass DOM compositing layers. Full-screen postprocessing was prototyped but rejected for this scene because transmission/postprocess buffers are expensive and unstable on low-power/headless GPUs.
 - Fine-pointer parallax only, low amplitude and damped; disabled on touch/reduced motion.
 
 ### Motion system rules
@@ -142,7 +142,7 @@ Technical shape:
 
 ### Library decisions
 
-- Add `@react-three/postprocessing` — merged, efficient bloom/noise/vignette passes with less custom pass plumbing.
+- Do not add `@react-three/postprocessing` in the final scene — the effect cost outweighed the visual gain for this minimal monochrome composition.
 - Add fontsource packages for Doto / Space Grotesk / Space Mono — self-host the existing typefaces and remove render-blocking Google Fonts.
 - Add no framework, CMS, physics engine, or analytics dependency. Stay on Vite + React.
 - Remove unused runtime dependencies after verification (`@react-three/rapier`, `liquid-glass-react`, `maath`, `meshline`, `ogl`, duplicate `motion`) if still unused.
@@ -160,10 +160,10 @@ Technical shape:
 Working caps for this redesign:
 
 - Initial critical JS (before lazy scene): target < 250 KB minified, ideally < 100 KB gzip.
-- three/R3F/drei/postprocessing: dynamic chunk only, never required for first paint.
+- three/R3F/drei: dynamic chunk only, never required for first paint.
 - DPR: max 1.75 desktop high tier, 1.25 mobile, 1.0 low tier.
 - Particles: ~1,200 high / ~650 medium / ~320 low; one draw call.
-- Postprocessing: at most 3 cheap merged effects high tier; disabled low tier.
+- Postprocessing: zero full-screen passes; CRT glow, grain, and vignette are material/DOM compositing instead.
 - Texture memory: no large model/texture pipeline; generated CRT canvas only plus compressed project images outside hero.
 - No 2–3 MB images anywhere in the critical path; project images WebP, lazy-loaded.
 - Desktop target 60fps while scrolling; mobile usable floor 30fps+ through quality degradation.
