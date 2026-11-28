@@ -1,0 +1,72 @@
+$ npm run lint
+
+> portfolio-scroll-animations@0.0.0 lint
+> eslint .
+
+
+$ npm run build
+
+> portfolio-scroll-animations@0.0.0 prebuild
+> npm run enrich
+
+
+> portfolio-scroll-animations@0.0.0 enrich
+> node scripts/enrich-projects.mjs
+
+ok cognara
+ok Vector
+ok pal
+ok ClauseProof
+ok CommitGuard
+ok MIRAGE
+ok VAULT
+ok Apsis
+ok quant-research
+ok PCB-Keychain
+ok My-Hackpad
+ok strudel-songs
+wrote src/data/projects.generated.json
+
+> portfolio-scroll-animations@0.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 642 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                      2.77 kB │ gzip:   0.99 kB
+dist/assets/doto-latin-wght-normal-DtlIPefW.woff2                    5.36 kB
+dist/assets/space-mono-vietnamese-400-normal-B0PMp_xB.woff           5.41 kB
+dist/assets/space-mono-vietnamese-700-normal-D-KrLuLr.woff           5.45 kB
+dist/assets/space-grotesk-vietnamese-wght-normal-D0rl6rjA.woff2      6.71 kB
+dist/assets/space-mono-vietnamese-400-normal-BNOj0Qhp.woff2          7.27 kB
+dist/assets/space-mono-vietnamese-700-normal-DWQgDHuA.woff2          7.33 kB
+dist/assets/space-mono-latin-400-normal-_3DlpgIW.woff               12.31 kB
+dist/assets/space-mono-latin-700-normal-D7A851RN.woff               12.42 kB
+dist/assets/space-mono-latin-ext-700-normal-B_E7P90g.woff           12.48 kB
+dist/assets/space-mono-latin-ext-400-normal-D4cJI_B-.woff           12.61 kB
+dist/assets/memoji-DSQ6MDGc.webp                                    13.41 kB
+dist/assets/space-mono-latin-ext-700-normal-B2s3bDs2.woff2          15.81 kB
+dist/assets/space-mono-latin-ext-400-normal-DTLbW2xa.woff2          15.83 kB
+dist/assets/space-mono-latin-400-normal-Rg4St2Dn.woff2              16.52 kB
+dist/assets/space-mono-latin-700-normal-mWgeinG7.woff2              16.72 kB
+dist/assets/space-grotesk-latin-ext-wght-normal-D9tNdqV9.woff2      18.94 kB
+dist/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2          22.29 kB
+dist/assets/index-D4OjjX55.css                                      20.61 kB │ gzip:   8.07 kB
+dist/assets/index-DTN3lLUJ.js                                      458.78 kB │ gzip: 148.56 kB
+dist/assets/DeviceScene-CPep_DH3.js                              1,003.64 kB │ gzip: 278.86 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 11.15s
+
+> portfolio-scroll-animations@0.0.0 postbuild
+> node scripts/prerender-meta.mjs
+
+wrote 17 route metadata documents
+
+$ npm audit
+found 0 vulnerabilities

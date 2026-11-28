@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { rig } from '../scene/scrollRig';
 
 /* ============================================================
    BOOT — "DIWAN — UNIT 01" power-on sequence
@@ -26,8 +27,6 @@ const T_LINE_STEP = 180; /* between log lines */
 const T_SEG_0 = 960;    /* bar starts filling */
 const T_SEG_STEP = 110; /* per chunk of 4 */
 const T_TITLE = 1540;   /* wordmark begins resolving */
-const T_FADE = 2260;    /* ~330ms hold after resolve → fade */
-const T_DONE = 2620;    /* fade (300ms) + buffer → onComplete */
 const FADE_MS = 300;
 const CH_STAGGER = 15;  /* per-letter resolve stagger */
 
@@ -37,17 +36,34 @@ const STYLES = `
   inset: 0;
   z-index: 9999;
   background: var(--black);
+  transition: opacity 300ms var(--ease-out), background-color 650ms var(--ease-out);
   pointer-events: auto;
   cursor: pointer;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
   opacity: 1;
-  transition: opacity ${FADE_MS}ms var(--ease-out);
 }
 .unit-boot.is-out {
   opacity: 0;
   pointer-events: none;
+}
+
+
+.unit-boot.is-ready {
+  background: transparent;
+}
+.unit-boot.is-ready .unit-boot-stage {
+  left: 50%;
+  transform: translate(-50%, -54%);
+  transition: left 500ms var(--ease-out), transform 500ms var(--ease-out);
+}
+.unit-boot.is-ready .unit-boot-command,
+.unit-boot.is-ready .unit-boot-log,
+.unit-boot.is-ready .unit-boot-bar,
+.unit-boot.is-ready .unit-boot-title {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
 }
 
 /* power-on phosphor blip — one percussive flash at t=0 */
@@ -131,6 +147,25 @@ const STYLES = `
   transform: translateY(0);
 }
 
+
+.unit-boot .unit-boot-command {
+  margin-top: 30px;
+  min-height: 22px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+.unit-boot .unit-boot-command.on { opacity: 1; }
+.unit-boot .unit-boot-command strong {
+  color: var(--text-display);
+  font-weight: 500;
+}
+.unit-boot .unit-boot-command .unit-boot-cursor { margin-left: 5px; }
+
+.unit-boot.is-ready .unit-boot-command { display: none; }
+
 /* instrument chrome */
 .unit-boot .unit-boot-tl {
   position: absolute;
@@ -178,13 +213,17 @@ export default function Boot({ onComplete }) {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ); /* skip/reduced: no staggers */
   const [fading, setFading] = useState(false);
+  const [typed, setTyped] = useState('');
 
   const timersRef = useRef([]);
   const doneRef = useRef(false);
   const fadingRef = useRef(false);
   const skipRef = useRef(null);
   const onCompleteRef = useRef(onComplete);
+  const typedRef = useRef('');
+  const readyRef = useRef(false);
   useEffect(() => { onCompleteRef.current = onComplete; }, [onComplete]);
+  useEffect(() => { readyRef.current = titleOn; }, [titleOn]);
 
   useEffect(() => {
     const timers = timersRef.current;
@@ -226,11 +265,39 @@ export default function Boot({ onComplete }) {
       for (let s = 1; s <= steps; s += 1) {
         later(() => setSegs(s * SEG_CHUNK), T_SEG_0 + (s - 1) * T_SEG_STEP);
       }
-      /* 3 · wordmark resolves · 4 · hold → fade → onComplete */
+      /* 3 · wordmark resolves, then waits for the user to type GO + ENTER */
       later(() => setTitleOn(true), T_TITLE);
-      later(startFade, T_FADE);
-      later(finish, T_DONE);
     }
+
+
+    const keyHandler = (event) => {
+      if (event.key === 'Tab' || event.key === ' ' || event.key.startsWith('Arrow') || event.key.startsWith('Page') || event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        if (event.key === 'Tab') return;
+      }
+      if (!readyRef.current || doneRef.current || fadingRef.current) return;
+      if (event.key === 'Enter') {
+        if (typedRef.current.trim().toLowerCase() === 'go') {
+          startFade();
+          later(finish, FADE_MS + 40);
+        } else {
+          typedRef.current = '';
+          setTyped('');
+          rig.terminal = '';
+        }
+        return;
+      }
+      if (event.key === 'Backspace') {
+        typedRef.current = typedRef.current.slice(0, -1);
+      } else if (/^[a-z0-9]$/i.test(event.key) && typedRef.current.length < 12) {
+        typedRef.current += event.key;
+      } else {
+        return;
+      }
+      setTyped(typedRef.current);
+      rig.terminal = typedRef.current.toUpperCase();
+    };
+    window.addEventListener('keydown', keyHandler);
 
     /* tap anywhere → jump to end state, then fade out */
     skipRef.current = () => {
@@ -244,6 +311,7 @@ export default function Boot({ onComplete }) {
 
     return () => {
       clearAll();
+      window.removeEventListener('keydown', keyHandler);
       skipRef.current = null;
     };
   }, []);
@@ -253,7 +321,7 @@ export default function Boot({ onComplete }) {
   };
 
   return (
-    <div className={`unit-boot${fading ? ' is-out' : ''}`} onClick={handleSkip}>
+    <div className={`unit-boot${titleOn ? ' is-ready' : ''}${fading ? ' is-out' : ''}`} onClick={handleSkip}>
       <style>{STYLES}</style>
       <div className="unit-boot-flash" aria-hidden="true" />
 
@@ -288,8 +356,13 @@ export default function Boot({ onComplete }) {
             </span>
           ))}
         </div>
+        <div className={`mono-label unit-boot-command${titleOn ? ' on' : ''}`} aria-live="polite">
+          &gt; <strong>{typed}</strong><span className="unit-boot-cursor" />
+          {' '}// TYPE <strong>GO</strong> + ENTER
+        </div>
       </div>
 
+      <div className="sr-only" aria-live="polite">Type the letters G O, then press Enter to enter the portfolio.</div>
       <div className="corner-tag unit-boot-tl" aria-hidden="true">DIWAN.OS — BOOT.SEQ</div>
       <div className="corner-tag unit-boot-skip" aria-hidden="true">TAP TO SKIP</div>
     </div>

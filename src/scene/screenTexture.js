@@ -54,6 +54,8 @@ export function createScreenTexture() {
 
   let mode = 'RD'
   let accent = '#d71921' // live accent — setAccent() swaps it + redraws
+  let terminal = ''
+  let terminalMix = 0
   let lastTime = 0
   let lastTick = -Infinity
 
@@ -90,6 +92,22 @@ export function createScreenTexture() {
     g.fillText(mode, GW - 6, 8)
 
     switch (mode) {
+      case 'TERM': {
+        g.save()
+        g.globalAlpha = terminalMix
+        g.font = '400 5px monospace'
+        g.textAlign = 'left'
+        g.fillStyle = 'rgba(255,255,255,0.65)'
+        g.fillText('DIWAN.OS', 8, 16)
+        g.fillStyle = '#fff'
+        g.fillText('> ' + terminal, 8, 27)
+        if (Math.floor(t * 2.4) % 2 === 0) bar(9 + g.measureText('> ' + terminal).width, 23, 4, 7)
+        g.fillStyle = 'rgba(255,255,255,0.55)'
+        g.fillText('TYPE GO + ENTER', 8, 36)
+        g.restore()
+        break
+      }
+
       case 'BOOT': {
         text('INIT', 7, 32, 16)
         // segmented bar — fills over ~2.6s, holds, loops
@@ -145,22 +163,25 @@ export function createScreenTexture() {
 
       case 'STATS': {
         text('STATS', 12, 32, 15)
-        const rows = [['FRNT', 94], ['AI', 81], ['BACK', 75], ['HARD', 69]]
-        rows.forEach(([label, n], i) => {
+        const rows = ['WEB: ACTIVE', 'AI: ACTIVE', 'SYS: ACTIVE', 'HW: ACTIVE']
+        rows.forEach((label, i) => {
           const y = 22 + i * 6
           g.font = '400 4px monospace'
           g.textAlign = 'left'
           g.fillStyle = 'rgba(255,255,255,0.7)'
-          g.fillText(`${label} ${n}%`, 8, y + 2)
-          bar(8, y + 4, (n / 100) * 48, 1)
+          g.fillText(label, 8, y + 2)
+          bar(8, y + 4, 42 - i * 5, 1)
         })
         break
       }
 
       case '01':
       case '02':
-      case '03': {
-        const names = { '01': 'SMARTCV', '02': 'STUDYFLOW', '03': 'LAUNCHLYR' }
+      case '03':
+      case '04':
+      case '05':
+      case '06': {
+        const names = { '01': 'SMARTCV', '02': 'STUDYFLOW', '03': 'LAUNCHLYR', '04': 'VITALQNT', '05': 'SOMA', '06': 'PAL' }
         text(mode, 22, 32, 22)
         g.font = '400 6px monospace'
         g.textAlign = 'center'
@@ -232,6 +253,18 @@ export function createScreenTexture() {
     redraw(lastTime)
   }
 
+  function setTerminal(value) {
+    if (value === terminal) return
+    terminal = value
+    redraw(lastTime)
+  }
+
+  function setTerminalMix(value) {
+    if (value === terminalMix) return
+    terminalMix = value
+    redraw(lastTime)
+  }
+
   function setAccent(hex) {
     if (hex === accent) return
     accent = hex
@@ -251,5 +284,5 @@ export function createScreenTexture() {
 
   redraw(0)
 
-  return { texture, setMode, setAccent, update, dispose }
+  return { texture, setMode, setTerminal, setTerminalMix, setAccent, update, dispose }
 }

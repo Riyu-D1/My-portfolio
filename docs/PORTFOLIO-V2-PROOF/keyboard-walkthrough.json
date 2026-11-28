@@ -1,0 +1,198 @@
+{
+  "seq": [
+    {
+      "tag": "A",
+      "text": "SKIP TO CONTENT",
+      "href": "#main",
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "RD\u00b701",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "OVERVIEW",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "DIAGNOSTICS",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "MODULES",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "TELEMETRY",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "TRANSMIT",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "WORK INDEX",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "SPEC SHEET",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Accent RED",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Accent BLU",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Accent YLW",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Accent GRN",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "A",
+      "text": "GITHUB",
+      "href": "https://github.com/Riyu-D1",
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "A",
+      "text": "LINKEDIN",
+      "href": "https://www.linkedin.com/in/riyansh-diwan-33a492355/",
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "A",
+      "text": "WORK",
+      "href": "/work",
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "[ TOP ]",
+      "href": null,
+      "outline": "1px solid rgb(215, 25, 33)",
+      "box": "none"
+    },
+    {
+      "tag": "BODY",
+      "text": "SKIP TO CONTENT\nRD\u00b701\n[SYS.OK]\nOVERVIEW\nDIAGNOSTICS\nMODULES\n",
+      "href": null,
+      "outline": "3px none rgb(232, 232, 232)",
+      "box": "none"
+    }
+  ],
+  "form": {
+    "labels": [
+      null,
+      "tx-name",
+      "tx-email",
+      "tx-msg"
+    ],
+    "inputs": [
+      {
+        "name": "form-name",
+        "label": false,
+        "required": false
+      },
+      {
+        "name": "company",
+        "label": true,
+        "required": false
+      },
+      {
+        "name": "name",
+        "label": true,
+        "required": true
+      },
+      {
+        "name": "email",
+        "label": true,
+        "required": true
+      },
+      {
+        "name": "service",
+        "label": false,
+        "required": false
+      },
+      {
+        "name": "message",
+        "label": true,
+        "required": true
+      }
+    ]
+  },
+  "intro": {
+    "scope": "desktop interactive CRT boot, verified against http://127.0.0.1:4173/",
+    "steps": [
+      {
+        "action": "load production preview",
+        "result": "interactive CRT terminal boot appeared"
+      },
+      {
+        "action": "type incorrect command + Enter",
+        "result": "input reset path executed without page error"
+      },
+      {
+        "action": "type GO + Enter",
+        "result": "boot overlay unmounted; CRT-to-device zoom-out completed; WebGL canvas active"
+      },
+      {
+        "action": "Tab after intro",
+        "result": "SKIP TO CONTENT received focus"
+      }
+    ],
+    "pageErrors": [],
+    "scrollLockValidation": {
+      "wheelAndScrollKeysBeforeGo": "window.scrollY remained 0; boot overlay stayed active",
+      "afterGoEnter": "window.scrollY remained 0; hero beat opacity 1; transmit beat opacity 0",
+      "reloadAfterDeepScroll": "window.scrollY reset to 0 and the terminal boot restarted",
+      "pageErrors": []
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "generatedAt": "2026-11-28T16:29:26.828Z",
+  "repos": {
+    "cognara": {
+      "name": "cognara",
+      "url": "https://github.com/Riyu-D1/cognara",
+      "description": "Cognara is an AI-powered study assistant designed to help students learn smarter and faster. Generate concise summaries, create flashcards, and organize study material effortlessly. With a modern, responsive interface and secure OAuth login via Supabase, Cognara makes studying efficient and personalized.",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2025-11-14T21:57:14Z",
+      "pushedAt": "2025-11-02T23:36:34Z",
+      "archived": false,
+      "fork": false
+    },
+    "Vector": {
+      "name": "Vector",
+      "url": "https://github.com/Riyu-D1/Vector",
+      "description": "A advanced robotic arm body for agentic ai",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-12T23:04:43Z",
+      "pushedAt": "2026-11-17T19:56:39Z",
+      "archived": false,
+      "fork": false
+    },
+    "pal": {
+      "name": "pal",
+      "url": "https://github.com/Riyu-D1/pal",
+      "description": "Self-hosted personal AI assistant on Discord. Hand this repo to your own AI and say 'set this up'.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-15T14:29:06Z",
+      "pushedAt": "2026-11-15T16:57:33Z",
+      "archived": false,
+      "fork": false
+    },
+    "ClauseProof": {
+      "name": "ClauseProof",
+      "url": "https://github.com/Riyu-D1/ClauseProof",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-21T16:30:27Z",
+      "pushedAt": "2026-11-21T16:36:06Z",
+      "archived": false,
+      "fork": false
+    },
+    "CommitGuard": {
+      "name": "CommitGuard",
+      "url": "https://github.com/Riyu-D1/CommitGuard",
+      "description": null,
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-10-24T13:37:22Z",
+      "pushedAt": "2026-10-24T13:37:18Z",
+      "archived": false,
+      "fork": false
+    },
+    "MIRAGE": {
+      "name": "MIRAGE",
+      "url": "https://github.com/Riyu-D1/MIRAGE",
+      "description": null,
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-20T23:52:16Z",
+      "pushedAt": "2026-11-21T10:28:06Z",
+      "archived": false,
+      "fork": false
+    },
+    "VAULT": {
+      "name": "VAULT",
+      "url": "https://github.com/Riyu-D1/VAULT",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-16T00:11:14Z",
+      "pushedAt": "2026-11-16T00:11:07Z",
+      "archived": false,
+      "fork": false
+    },
+    "Apsis": {
+      "name": "Apsis",
+      "url": "https://github.com/Riyu-D1/Apsis",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-28T15:50:14Z",
+      "pushedAt": "2026-11-28T15:49:43Z",
+      "archived": false,
+      "fork": false
+    },
+    "quant-research": {
+      "name": "quant-research",
+      "url": "https://github.com/Riyu-D1/quant-research",
+      "description": null,
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-25T12:54:05Z",
+      "pushedAt": "2026-11-28T14:03:50Z",
+      "archived": false,
+      "fork": false
+    },
+    "PCB-Keychain": {
+      "name": "PCB-Keychain",
+      "url": "https://github.com/Riyu-D1/PCB-Keychain",
+      "description": "A simple yet cool and functional pcb keychain. Exactly what it sounds like!",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-10-11T23:32:01Z",
+      "pushedAt": "2026-10-11T23:31:57Z",
+      "archived": false,
+      "fork": false
+    },
+    "My-Hackpad": {
+      "name": "My-Hackpad",
+      "url": "https://github.com/Riyu-D1/My-Hackpad",
+      "description": "A simple yet functional custom built macro pad.",
+      "language": "C",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-12T16:37:31Z",
+      "pushedAt": "2026-11-12T15:37:26Z",
+      "archived": false,
+      "fork": false
+    },
+    "strudel-songs": {
+      "name": "strudel-songs",
+      "url": "https://github.com/Riyu-D1/strudel-songs",
+      "description": "Just some beats and melodies I made on strudel.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-08-10T20:56:03Z",
+      "pushedAt": "2026-08-10T20:55:16Z",
+      "archived": false,
+      "fork": false
+    }
+  }
+}

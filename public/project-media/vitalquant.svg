@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#242424"/></pattern>
+<pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 7H8" stroke="#ffffff" stroke-opacity=".025"/></pattern>
+<linearGradient id="panel" x1="0" x2="1"><stop stop-color="#090909"/><stop offset="1" stop-color="#020202"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1280" height="800" fill="#000"/>
+<rect width="1280" height="800" fill="url(#dots)" opacity=".8"/>
+<rect width="1280" height="800" fill="url(#scan)"/>
+<rect x="42" y="42" width="1196" height="716" fill="none" stroke="#2e2e2e"/>
+<rect x="62" y="62" width="1156" height="676" fill="url(#panel)" stroke="#454545"/>
+<text x="88" y="104" fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="18" letter-spacing="5">GENERATED PROJECT ARTIFACT</text>
+<text x="1192" y="104" fill="#d71921" font-family="ui-monospace,Menlo,monospace" font-size="18" text-anchor="end" letter-spacing="5">RESEARCH SIGNAL</text>
+
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 420H250L278 338L318 520L354 382L382 420H534L566 300L610 548L650 392L682 420H1170" stroke="#f3f3f3" stroke-width="7" filter="url(#glow)"/>
+<path d="M110 420H250L278 338L318 520L354 382L382 420H534L566 300L610 548L650 392L682 420H1170" stroke="#d71921" stroke-width="2"/>
+<g stroke="#3b3b3b" stroke-width="1"><path d="M160 160V610"/><path d="M240 160V610"/><path d="M320 160V610"/><path d="M400 160V610"/><path d="M480 160V610"/><path d="M560 160V610"/><path d="M640 160V610"/><path d="M720 160V610"/><path d="M800 160V610"/><path d="M880 160V610"/><path d="M960 160V610"/><path d="M1040 160V610"/><path d="M1120 160V610"/><path d="M100 180H1180"/><path d="M100 240H1180"/><path d="M100 300H1180"/><path d="M100 360H1180"/><path d="M100 420H1180"/><path d="M100 480H1180"/><path d="M100 540H1180"/><path d="M100 600H1180"/></g>
+<circle cx="566" cy="300" r="18" stroke="#d71921" stroke-width="3"/><circle cx="566" cy="300" r="6" fill="#d71921"/>
+<g stroke="#666" stroke-width="2">
+<rect x="120" y="145" width="230" height="82"/><rect x="930" y="145" width="230" height="82"/>
+<rect x="120" y="548" width="230" height="70"/><rect x="930" y="548" width="230" height="70"/>
+</g>
+<g fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="15" letter-spacing="3">
+<text x="140" y="180">SIGNAL MATRIX</text><text x="140" y="207">RESEARCH ONLY</text>
+<text x="950" y="180">INTERFACE STATE</text><text x="950" y="207">NON-CLINICAL</text>
+<text x="140" y="583">DATA / SIGNAL</text><text x="950" y="583">NO DIAGNOSTIC CLAIM</text>
+</g>
+</g>
+<text x="88" y="714" fill="#f0f0f0" font-family="ui-monospace,Menlo,monospace" font-size="42" letter-spacing="8">VITALQUANT</text>
+<text x="1192" y="714" fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="15" text-anchor="end" letter-spacing="4">NON-CLINICAL / PROTOTYPE</text>
+</svg>

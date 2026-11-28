@@ -15,12 +15,14 @@ const BEATS = [
 export default function Header() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const onHome = pathname === '/';
   const onAbout = pathname === '/about';
+  const onWork = pathname.startsWith('/work');
 
   // Beats no-op off the home track; OVERVIEW routes back to '/'.
   const goBeat = (id) => {
-    if (onAbout) {
-      if (id === 'hero') navigate('/');
+    if (!onHome) {
+      navigate('/', { state: { beat: id } });
       return;
     }
     scrollToBeat(id);
@@ -49,6 +51,13 @@ export default function Header() {
             {b.label}
           </button>
         ))}
+        <button
+          type="button"
+          className={`hd-btn${onWork ? ' is-active' : ''}`}
+          onClick={() => navigate('/work')}
+        >
+          WORK INDEX
+        </button>
         <button
           type="button"
           className={`hd-btn${onAbout ? ' is-active' : ''}`}
@@ -123,7 +132,11 @@ export default function Header() {
         .hd-btn.is-active { color: var(--text-primary); }
 
         @media (max-width: 720px) {
-          .hd-nav { flex: 1; }
+          .hd-nav { flex: 1; justify-content: flex-end; gap: 10px; overflow: hidden; }
+          .hd-btn { font-size: 10px; letter-spacing: 0.1em; }
+          .hd-btn:nth-child(1),
+          .hd-btn:nth-child(2),
+          .hd-btn:nth-child(4) { display: none; }
         }
         .hd-status {
           display: inline-flex;

@@ -4,20 +4,23 @@
 // re-renders React — that's what keeps it at 60fps.
 export const rig = {
   // camera position
-  px: 0, py: 0.35, pz: 7.5,
+  px: 0, py: 0.35, pz: 6.25,
   // camera look-at target
-  tx: 0, ty: 0.2, tz: 0,
+  tx: -0.28, ty: 0.2, tz: 0,
   // device group rotation
   rotY: 0,
   // material mode 0=wire 1=solid 2=glass (float, lerped)
-  matMode: 0,
+  matMode: 0.28,
   // screen glow intensity multiplier
   glow: 1,
+  // terminal-to-device reveal: 0 = inside CRT, 1 = normal scroll rig
+  intro: 1,
   // scroll progress 0..1 (read by InstrumentChrome HUD)
   progress: 0,
   // current beat name (HUD readout) + CRT screen mode
-  mode: 'BOOT',
-  screen: 'RD',
+  mode: 'HERO',
+  screen: 'TERM',
+  terminal: '',
   // active accent — '#d71921' Nothing red by default, user-swappable
   accent: (typeof localStorage !== 'undefined' && localStorage.getItem('unitAccent')) || '#d71921',
 };
@@ -41,10 +44,10 @@ export const BEATS = ['hero', 'diagnostics', 'modules', 'telemetry', 'transmit']
 // Progress maps to (trackHeight − viewportHeight), NOT trackHeight —
 // so we compute the absolute offset ourselves instead of using % markers.
 const BEAT_CENTER = {
-  hero: 0.08,
-  diagnostics: 0.25,
-  modules: 0.5,
-  telemetry: 0.75,
+  hero: 0.05,
+  diagnostics: 0.18,
+  modules: 0.43,
+  telemetry: 0.73,
   transmit: 0.92,
 };
 

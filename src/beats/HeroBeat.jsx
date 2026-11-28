@@ -13,7 +13,7 @@
 
 export default function HeroBeat() {
   return (
-    <section className="beat beat--hero" data-beat="hero">
+    <section className="beat beat--hero is-live" style={{ opacity: 1, visibility: 'visible' }} data-beat="hero">
       <style>{`
         /* ---------- HeroBeat scoped chrome ---------- */
 
@@ -33,7 +33,7 @@ export default function HeroBeat() {
 
         /* giant stacked Doto headline — one word per line */
         .beat--hero .beat--hero__headline {
-          font-size: clamp(64px, 18vw, 200px);
+          font-size: clamp(56px, 14.5vw, 176px);
           line-height: 0.86;
           margin: 20px 0 26px;
         }
@@ -129,7 +129,7 @@ export default function HeroBeat() {
       {/* registration chrome */}
       <div className="beat-topline">
         <span className="corner-tag rv rv-1">RD — UNIT_01</span>
-        <span className="corner-tag rv rv-1">PORTFOLIO V3 · MONO/OLED</span>
+        <span className="corner-tag rv rv-1">PORTFOLIO V2 · MONO/OLED</span>
       </div>
 
       {/* centre-left title block — right half deliberately empty */}

@@ -4,8 +4,6 @@
    Fonts: Doto (dot-matrix display) · Space Grotesk (body)
           Space Mono (instrument labels / data)
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
-
 :root {
   /* palette — OLED dark */
   --black: #000000;
@@ -13,7 +11,7 @@
   --surface-raised: #141414;
   --border: #1f1f1f;
   --border-visible: #2e2e2e;
-  --text-disabled: #5c5c5c;
+  --text-disabled: #777777;
   --text-secondary: #8a8a8a;
   --text-primary: #e8e8e8;
   --text-display: #ffffff;
@@ -22,8 +20,8 @@
   --success: #4a9e5c;
 
   /* type */
-  --font-display: 'Doto', 'Space Mono', monospace;
-  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-display: 'Doto Variable', 'Space Mono', monospace;
+  --font-body: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-mono: 'Space Mono', 'JetBrains Mono', monospace;
 
   /* motion — emil rules */
@@ -65,6 +63,8 @@ body {
 a { color: inherit; text-decoration: none; }
 img, video { max-width: 100%; display: block; }
 button { font-family: inherit; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 input, textarea, select { font-family: inherit; }
 
 ::selection {
@@ -185,4 +185,33 @@ html.lenis, html.lenis body { height: auto; }
     animation-duration: 0.2s !important;
     transition-duration: 0.2s !important;
   }
+}
+
+/* route + accessibility primitives */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  transform: translateY(-160%);
+  padding: 10px 14px;
+  background: var(--text-primary);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.skip-link:focus-visible { transform: translateY(0); }
+
+.route-page {
+  animation: route-in 520ms var(--ease-out) both;
+}
+@keyframes route-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-page { animation: none; }
 }

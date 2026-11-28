@@ -9,38 +9,19 @@
    .mod-panel.is-live (mirrors the .beat.is-live .rv contract).
    ============================================================ */
 
-const MODULES = [
-  {
-    id: 1,
-    idx: '01',
-    title: 'SMARTCV',
-    tag: 'AI · WEB PLATFORM',
-    desc: 'ai-powered cv builder — personalised professional resumes in minutes',
-    stack: 'REACT / LLM / PDF ENGINE',
-    status: 'DEPLOYED',
-    year: '2024',
-  },
-  {
-    id: 2,
-    idx: '02',
-    title: 'STUDY FLOW',
-    tag: 'AI · STUDY APP',
-    desc: 'study tools meet social — notes, flashcards, quizzes for students',
-    stack: 'REACT / AI / SUPABASE',
-    status: 'DEPLOYED',
-    year: '2024',
-  },
-  {
-    id: 3,
-    idx: '03',
-    title: 'LAUNCH LAYER',
-    tag: 'BRAND · WEB SERVICE',
-    desc: 'custom websites + brand presence for growing businesses',
-    stack: 'VITE / REACT / HEADLESS CMS',
-    status: 'DEPLOYED',
-    year: '2024',
-  },
-];
+import { Link } from 'react-router-dom';
+import { featuredProjects } from '../data/projects';
+
+const MODULES = featuredProjects.slice(0, 6).map((p, i) => ({
+  id: i + 1,
+  idx: p.index,
+  slug: p.slug,
+  title: p.title,
+  tag: p.kind,
+  desc: p.tagline.toLowerCase(),
+  stack: p.stack.join(' / '),
+  status: p.status,
+}))
 
 export default function ProjectsBeat() {
   return (
@@ -209,17 +190,16 @@ export default function ProjectsBeat() {
                 <span className="v ok">{m.status}</span>
               </div>
               <div className="spec-row">
-                <span className="k">YEAR</span>
-                <span className="v">{m.year}</span>
+                <span className="k">RECORD</span>
+                <span className="v">PUBLIC / VERIFIED ONLY</span>
               </div>
             </div>
-            <a
+            <Link
               className="mod-link pressable prv prv-5"
-              href="#"
-              onClick={(e) => e.preventDefault()}
+              to={`/work/${m.slug}`}
             >
-              [ VIEW ]
-            </a>
+              [ OPEN ]
+            </Link>
           </div>
         </article>
       ))}
