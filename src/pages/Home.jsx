@@ -109,7 +109,7 @@ const Home = () => {
 
       // HERO — settle from wireframe ghost into the instrument.
       tl.set('.beat--hero', { autoAlpha: 1 }, 0);
-      tl.to(rig, { pz: 5.85, tx: -0.28, matMode: 0.35, duration: 1.0 }, 0);
+      tl.to(rig, { pz: 5.85, tx: -0.28, matMode: 0.68, duration: 1.0 }, 0);
 
       // DIAGNOSTICS — orbit left, device frame-right, material becomes solid.
       tl.to(rig, {

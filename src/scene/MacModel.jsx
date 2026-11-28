@@ -14,8 +14,8 @@ const { lerp, clamp } = THREE.MathUtils
 
 // material-mode keyframes — matMode lerps 0 -> 1 -> 2
 const K_WIRE  = { op: 0.035, met: 0.02, rgh: 0.82, edge: 1, trans: 0 }    // ghost body, full wireframe
-const K_SOLID = { op: 1.0,   met: 0.3,  rgh: 0.44, edge: 0.92, trans: 0 } // graphite monolith with visible studio sheen
-const K_GLASS = { op: 0.42,  met: 0.46, rgh: 0.16, edge: 1, trans: 0 } // low-alpha glass phase; transmission disabled for stability
+const K_SOLID = { op: 1.0,   met: 0.34, rgh: 0.3,  edge: 0.72, trans: 0 } // black monolith shaped by specular strip reflections
+const K_GLASS = { op: 0.38,  met: 0.52, rgh: 0.12, edge: 0.9, trans: 0 } // low-alpha glass phase; transmission disabled for stability
 
 const KEY_ROWS = 4
 const KEY_COLS = 9
@@ -27,18 +27,18 @@ function Part({ size, pos, rot = [0, 0, 0], dark, accent, addMat, addEdge, addAc
     <RoundedBox args={size} radius={radius} smoothness={5} position={pos} rotation={rot}>
       <meshPhysicalMaterial
         ref={(m) => { addMat(m); if (accent) addAccent(m) }}
-        color={accent ? '#d71921' : dark ? '#050505' : '#252729'}
+        color={accent ? '#d71921' : dark ? '#030303' : '#17191b'}
         metalness={0.05}
         roughness={0.82}
-        clearcoat={0.48}
-        clearcoatRoughness={0.34}
+        clearcoat={0.72}
+        clearcoatRoughness={0.24}
         transmission={0}
         thickness={0.18}
         ior={1.45}
         transparent
         opacity={K_WIRE.op}
       />
-      <Edges threshold={12} color={EDGE} lineWidth={1.8} transparent depthTest={false} ref={addEdge} />
+      <Edges threshold={12} color={EDGE} lineWidth={1.35} transparent depthTest={false} ref={addEdge} />
     </RoundedBox>
   )
 }

@@ -168,6 +168,26 @@ Working caps for this redesign:
 - No 2–3 MB images anywhere in the critical path; project images WebP, lazy-loaded.
 - Desktop target 60fps while scrolling; mobile usable floor 30fps+ through quality degradation.
 
+
+## 9. Cinematic black-on-black lighting pass — reference findings
+
+Additional reference research for the visibility/contrast revision:
+
+- **Black-on-black product photography** repeatedly makes the same point: do not simply brighten a dark object until it turns grey. Keep the object genuinely black and reveal it through controlled specular highlights. Rim/kicker strip lights behind and beside the product trace the silhouette; a low frontal bounce prevents the front face from becoming a hole in the image. Sources: The Society of Photographers black-object guide (https://www.thesocieties.net/blog/2023/11/03/how-to-light-black-objects-a-guide-to-black-on-black-photography/), Cutola low-key product notes (https://cutola.com/blog/photographing-black-products-on-black-background), Maxwell Fajardo rim-light notes (https://maxwellfajardo.com/en/resources/light-for-products).
+- **Readable real-time product lighting** uses separate jobs for lights: a low hemisphere/base level, one key for shape, and one or more rear rim lights for separation. The important implementation detail for PBR is that direct lights alone can leave glossy/metallic surfaces visually dead; an environment reflection is what creates moving strips and edge roll-off. Sources: Vavist three.js product-viewer guide (https://vavist.com/guides/three-js-lighting-product-viewer/) and Baltor's PBR commercial-lighting notes (https://blog.baltor.ai/posts/3d-advertising-spots-pbr-anisotropic-lighting.html).
+- **High-end WebGL product scenes** commonly build a small virtual photographic studio: vertical softbox strips, an overhead strip, and a weak bounce card, baked once into a PMREM environment. This is cheaper and more stable than full-screen bloom/postprocessing, while still producing the coveted highlight gradients across glossy edges. Reference pattern: MERIDIAN's strip-softbox/rim-strip/bounce-card environment (https://www.dev3.tech/item/dev3-meridian-3d-website-template).
+- **Nothing/industrial product direction** favors close, sharply lit, isolated objects, machine greys, transparent/exploded details, and very sparse red cues. The interface stays restrained so the hardware carries the drama. Reference analysis: https://refto.one/nothing/home/2026-02-05 and https://www.shadcn.io/design/nothing/raw.
+- **Cinematic portfolio/product sites** often open in near-darkness and then reveal the object through light rather than flooding the frame with ambient light. AUREN uses quiet typography, black/champagne contrast, and rim light; Lumière stages a darkness-to-ignition reveal. The transferable lesson is contrast choreography, not their exact layouts/colors. References: https://puschmann-digital.de/en/work/auren/ and https://appcrates.pl/en/project/demo-strona-designu-oswietlenia-wnetrz.
+
+### Implementation translation for UNIT_01
+
+- Keep the body closer to true black instead of turning it light grey; shape it with reflected white strips, rim kickers, and controlled CRT spill.
+- Use a procedural studio environment (`Environment` + `Lightformer`) rather than downloading an HDR or reintroducing a postprocessing chain.
+- Preserve the monochrome identity: white/grey lighting only, with red appearing as a transmit/status accent.
+- Let CRT spill change color/intensity as the timeline approaches TRANSMIT.
+- Use low-cost additive haze planes and a floor light pool for atmosphere/grounding; fade the visible shafts down as the camera enters close product inspection so they do not read as geometry.
+- Maintain the zero-fullscreen-postprocess budget. This pass intentionally relies on direct lights, PMREM reflections, material tuning, and local transparent geometry.
+
 ## Implementation addendum — validation findings
 
 - The postprocessing prototype was intentionally removed. Full-screen transmission/postprocessing buffers were unstable and expensive in headless/low-power rendering; the final CRT treatment is material-local glow plus a zero-pass DOM vignette/grain layer.

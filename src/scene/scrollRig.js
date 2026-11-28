@@ -10,7 +10,7 @@ export const rig = {
   // device group rotation
   rotY: 0,
   // material mode 0=wire 1=solid 2=glass (float, lerped)
-  matMode: 0,
+  matMode: 0.28,
   // screen glow intensity multiplier
   glow: 1,
   // scroll progress 0..1 (read by InstrumentChrome HUD)

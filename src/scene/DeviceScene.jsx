@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { PerformanceMonitor } from '@react-three/drei'
+import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei'
 import MacModel from './MacModel'
 import { createScreenTexture } from './screenTexture'
 import { rig } from './scrollRig'
@@ -164,6 +164,135 @@ function DotFloor() {
   return <points geometry={geo}><shaderMaterial ref={mat} args={[shader]} /></points>
 }
 
+
+function CinematicLights() {
+  const key = useRef(null)
+  const rimLeft = useRef(null)
+  const rimRight = useRef(null)
+  const crtSpill = useRef(null)
+  const fill = useRef(null)
+  const cool = useMemo(() => new THREE.Color('#d9d9d9'), [])
+  const white = useMemo(() => new THREE.Color('#ffffff'), [])
+  const accent = useMemo(() => new THREE.Color(rig.accent), [])
+  const mixed = useMemo(() => new THREE.Color(), [])
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime
+    const transmit = THREE.MathUtils.smoothstep(rig.progress, 0.78, 0.97)
+    const glass = THREE.MathUtils.smoothstep(rig.matMode, 1.0, 2.0)
+    accent.set(rig.accent)
+    mixed.copy(white).lerp(accent, transmit * 0.82)
+
+    if (key.current) key.current.intensity = 1.8 + glass * 0.45 + Math.sin(t * 0.22) * 0.12
+    if (fill.current) fill.current.intensity = 0.48 + (1 - transmit) * 0.22
+    if (rimLeft.current) rimLeft.current.intensity = 5.2 + Math.sin(t * 0.34) * 0.42 + glass * 0.7
+    if (rimRight.current) rimRight.current.intensity = 3.9 + Math.cos(t * 0.29) * 0.34 + transmit * 0.8
+    if (crtSpill.current) {
+      crtSpill.current.intensity = 1.9 + rig.glow * 0.9 + transmit * 2.1
+      crtSpill.current.color.lerp(mixed, 0.08)
+    }
+  })
+
+  return (
+    <>
+      <hemisphereLight args={['#3d3d3d', '#010101', 0.46]} />
+      <ambientLight intensity={0.12} />
+      <directionalLight ref={key} position={[3.6, 5.4, 4.2]} intensity={1.9} color="#f5f5f5" />
+      <directionalLight ref={fill} position={[-3.8, 1.4, 3.2]} intensity={0.58} color="#d0d0d0" />
+      <spotLight ref={rimLeft} position={[-4.8, 2.6, -3.7]} angle={0.42} penumbra={0.86} intensity={5.2} color={cool} />
+      <spotLight ref={rimRight} position={[4.4, 1.6, -3.1]} angle={0.38} penumbra={0.78} intensity={3.9} color="#ffffff" />
+      <pointLight ref={crtSpill} position={[0, 0.62, 1.55]} intensity={1.65} color="#ffffff" distance={4.2} />
+      <pointLight position={[-1.8, -0.42, 2.9]} intensity={0.58} color="#e8e8e8" distance={4.5} />
+    </>
+  )
+}
+
+function StudioEnvironment() {
+  return (
+    <Environment resolution={256} frames={1} environmentIntensity={1.05}>
+      {/* photographic strip boxes reflected by the graphite shell */}
+      <Lightformer intensity={5.4} color="#ffffff" scale={[0.34, 4.4, 1]} position={[-4.2, 1.2, 1.2]} />
+      <Lightformer intensity={4.6} color="#ffffff" scale={[0.26, 3.4, 1]} position={[4.0, 1.5, -0.8]} />
+      <Lightformer intensity={3.2} color="#f2f2f2" scale={[4.4, 0.32, 1]} position={[0, 4.2, 0.2]} />
+      <Lightformer intensity={1.35} color="#d8d8d8" scale={[4.8, 1.8, 1]} position={[0, 0.7, 5.2]} />
+      <Lightformer intensity={1.8} color="#ffffff" scale={[0.18, 1.4, 1]} position={[-1.2, -0.7, 3.0]} />
+    </Environment>
+  )
+}
+
+function CinematicAtmosphere() {
+  const shaftMats = useRef([])
+  const floorMat = useRef(null)
+  const shader = useMemo(() => ({
+    uniforms: { uTime: { value: 0 }, uAlpha: { value: 0.068 } },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAlpha;
+      varying vec2 vUv;
+      void main() {
+        float core = 1.0 - smoothstep(0.06, 0.5, abs(vUv.x - 0.5));
+        float vertical = smoothstep(0.0, 0.24, vUv.y) * (1.0 - smoothstep(0.62, 1.0, vUv.y));
+        float drift = 0.78 + sin(uTime * 0.23 + vUv.y * 4.0) * 0.22;
+        gl_FragColor = vec4(vec3(0.86), core * vertical * drift * uAlpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  }), [])
+  const floorShader = useMemo(() => ({
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      varying vec2 vUv;
+      void main() {
+        vec2 p = (vUv - 0.5) * vec2(1.7, 1.0);
+        float pool = 1.0 - smoothstep(0.03, 0.58, length(p));
+        float sweep = 0.82 + sin(uTime * 0.18 + vUv.x * 3.0) * 0.18;
+        gl_FragColor = vec4(vec3(0.56), pool * sweep * 0.13);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  }), [])
+
+  useFrame((state) => {
+    const shaftFade = 1 - THREE.MathUtils.smoothstep(rig.progress, 0.04, 0.28)
+    shaftMats.current.forEach((mat) => {
+      if (!mat) return
+      mat.uniforms.uTime.value = state.clock.elapsedTime
+      mat.uniforms.uAlpha.value = shaftFade * 0.07
+    })
+    if (floorMat.current) floorMat.current.uniforms.uTime.value = state.clock.elapsedTime
+  })
+
+  return (
+    <>
+      <mesh position={[-3.05, 0.9, -2.9]} rotation={[0, 0.42, -0.08]}>
+        <planeGeometry args={[2.5, 5.2]} />
+        <shaderMaterial ref={(mat) => { shaftMats.current[0] = mat }} args={[shader]} />
+      </mesh>
+      <mesh position={[3.0, 1.0, -3.2]} rotation={[0, -0.46, 0.08]}>
+        <planeGeometry args={[2.0, 4.7]} />
+        <shaderMaterial ref={(mat) => { shaftMats.current[1] = mat }} args={[shader]} />
+      </mesh>
+      <mesh position={[0, -1.285, 1.0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[6.5, 4.2]} />
+        <shaderMaterial ref={floorMat} args={[floorShader]} />
+      </mesh>
+    </>
+  )
+}
+
 function RigUpdater({ modelRef, screen }) {
   const lastScreen = useRef('')
   const lastAccent = useRef('')
@@ -232,15 +361,10 @@ export default function DeviceScene() {
         <color attach="background" args={['#000000']} />
         <fog attach="fog" args={['#000000', 13, 32]} />
 
-        {/* crafted monochrome studio rig: soft key, narrow rim, CRT fill */}
-        <hemisphereLight args={['#4a4a4a', '#020202', 0.58]} />
-        <ambientLight intensity={0.24} />
-        <directionalLight position={[3.5, 5.5, 4.5]} intensity={2.35} color="#f5f5f5" />
-        <spotLight position={[-4.5, 3.2, -3.8]} angle={0.48} penumbra={0.9} intensity={4.8} color="#d8d8d8" />
-        <directionalLight position={[-3.8, 1.4, 3.2]} intensity={0.72} color="#c8c8c8" />
-        <directionalLight position={[4.2, 0.8, -2.6]} intensity={1.05} color="#ffffff" />
-        <pointLight position={[0, 0.7, 2.2]} intensity={1.35} color="#ffffff" distance={5} />
-        <pointLight position={[-1.8, -0.35, 2.8]} intensity={0.75} color="#e8e8e8" distance={4.5} />
+        {/* photographic monochrome studio: direct kickers + reflected strip boxes */}
+        <CinematicLights />
+        <StudioEnvironment />
+        <CinematicAtmosphere />
 
         <MagneticField count={preset.particles} />
         <DotFloor />
