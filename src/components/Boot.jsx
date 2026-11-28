@@ -271,9 +271,9 @@ export default function Boot({ onComplete }) {
 
 
     const keyHandler = (event) => {
-      if (event.key === 'Tab') {
+      if (event.key === 'Tab' || event.key === ' ' || event.key.startsWith('Arrow') || event.key.startsWith('Page') || event.key === 'Home' || event.key === 'End') {
         event.preventDefault();
-        return;
+        if (event.key === 'Tab') return;
       }
       if (!readyRef.current || doneRef.current || fadingRef.current) return;
       if (event.key === 'Enter') {

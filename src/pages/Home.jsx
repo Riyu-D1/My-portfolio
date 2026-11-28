@@ -45,20 +45,58 @@ const Home = () => {
   const [motionReady, setMotionReady] = useState(false);
 
   useEffect(() => {
-    if (booted) return;
+    if (booted) return undefined;
     rig.intro = 0;
     rig.screen = 'TERM';
     rig.terminal = '';
-    const lenis = window.__unit?.lenis;
-    lenis?.stop();
+    rig.progress = 0;
+
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0);
+
+    let rafId = 0;
+    const lockLenis = () => {
+      const lenis = window.__unit?.lenis;
+      if (lenis) {
+        lenis.stop();
+        lenis.scrollTo(0, { immediate: true, force: true });
+      } else {
+        rafId = window.requestAnimationFrame(lockLenis);
+      }
+    };
+    lockLenis();
+
+    const preventScroll = (event) => {
+      event.preventDefault();
+      window.scrollTo(0, 0);
+    };
+    const pinScroll = () => {
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    };
+    window.addEventListener('wheel', preventScroll, { passive: false });
+    window.addEventListener('touchmove', preventScroll, { passive: false });
+    window.addEventListener('scroll', pinScroll, { passive: true });
+
     return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('wheel', preventScroll);
+      window.removeEventListener('touchmove', preventScroll);
+      window.removeEventListener('scroll', pinScroll);
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
+      window.scrollTo(0, 0);
+      const lenis = window.__unit?.lenis;
+      lenis?.scrollTo(0, { immediate: true, force: true });
       lenis?.start();
     };
   }, [booted]);
 
   const handleBootComplete = () => {
+    window.scrollTo(0, 0);
+    window.__unit?.lenis?.scrollTo(0, { immediate: true, force: true });
+    rig.progress = 0;
     rig.screen = 'RD';
     gsap.to(rig, { intro: 1, duration: 1.9, ease: 'power3.inOut' });
     setBooted(true);

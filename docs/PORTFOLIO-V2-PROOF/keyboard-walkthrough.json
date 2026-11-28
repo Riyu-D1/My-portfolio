@@ -187,6 +187,12 @@
         "result": "SKIP TO CONTENT received focus"
       }
     ],
-    "pageErrors": []
+    "pageErrors": [],
+    "scrollLockValidation": {
+      "wheelAndScrollKeysBeforeGo": "window.scrollY remained 0; boot overlay stayed active",
+      "afterGoEnter": "window.scrollY remained 0; hero beat opacity 1; transmit beat opacity 0",
+      "reloadAfterDeepScroll": "window.scrollY reset to 0 and the terminal boot restarted",
+      "pageErrors": []
+    }
   }
 }
