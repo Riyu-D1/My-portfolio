@@ -14,7 +14,7 @@ import { featuredProjects } from '../data/projects';
 
 const MODULES = featuredProjects.slice(0, 6).map((p, i) => ({
   id: i + 1,
-  idx: p.index,
+  idx: String(i + 1).padStart(2, '0'),
   slug: p.slug,
   title: p.title,
   tag: p.kind,

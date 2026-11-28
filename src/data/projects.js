@@ -4,21 +4,21 @@ const gh = (repo) => generated?.repos?.[repo] || {}
 
 export const projects = [
   {
-    slug: 'smartcv', title: 'SMARTCV', index: '01', kind: 'WEB / AI', status: 'LINK PENDING', featured: true, workHidden: true,
+    slug: 'smartcv', title: 'SMARTCV', index: '01', kind: 'WEB / AI', status: 'LINK PENDING', featured: false, workHidden: true,
     tagline: 'ATS-aware résumé intelligence beta.',
     description: 'A résumé intelligence project carried forward from UNIT_01. Public evidence currently points to a beta access flow rather than a stable product URL, so the case study stays honest and link-gated.',
     stack: ['WEB', 'AI', 'PRODUCT'], tags: ['web', 'ai'], links: {},
     facts: ['PUBLIC BETA ACCESS FLOW IDENTIFIED', 'STABLE PRODUCT URL PENDING'], image: null,
   },
   {
-    slug: 'study-flow', title: 'STUDY FLOW', index: '02', kind: 'WEB / AI', status: 'LIVE', featured: true, workHidden: true,
+    slug: 'study-flow', title: 'STUDY FLOW', index: '02', kind: 'WEB / AI', status: 'LIVE', featured: false, workHidden: true,
     tagline: 'AI-powered study assistant.',
     description: 'A public study assistant deployed as StudyNet. The repository is named cognara; the live product is presented here under the original UNIT_01 module name.',
     stack: ['WEB', 'AI'], tags: ['web', 'ai'], links: { live: 'https://studynet-learn.netlify.app/', repo: 'https://github.com/Riyu-D1/cognara' },
     facts: ['PUBLIC DEPLOYMENT VERIFIED', 'REPOSITORY: COGNARA'], image: null, repo: 'cognara',
   },
   {
-    slug: 'launch-layer', title: 'LAUNCH LAYER', index: '03', kind: 'SYSTEMS', status: 'LINK PENDING', featured: true, workHidden: true,
+    slug: 'launch-layer', title: 'LAUNCH LAYER', index: '03', kind: 'SYSTEMS', status: 'LINK PENDING', featured: false, workHidden: true,
     tagline: 'Launch systems module carried forward.',
     description: 'A launch/systems project preserved from the original UNIT_01 module list. No trustworthy public repository or deployment was verified during the audit, so no invented destination is shown.',
     stack: ['SYSTEMS', 'WEB'], tags: ['web', 'systems'], links: {},
@@ -46,14 +46,14 @@ export const projects = [
     facts: ['SELF-HOSTED', 'PUBLIC PYTHON REPOSITORY'], image: '/project-media/pal.svg', repo: 'pal',
   },
   {
-    slug: 'clauseproof', title: 'CLAUSEPROOF', index: '07', kind: 'AI / POLICY', status: 'LIVE',
+    slug: 'clauseproof', title: 'CLAUSEPROOF', index: '07', kind: 'AI / POLICY', status: 'LIVE', featured: true,
     tagline: 'Deterministic policy-as-code case review.',
     description: 'A deterministic case-review and policy-as-code engine with evidence traces, reproducible decisions, and a public demo deployment.',
     stack: ['TYPESCRIPT', 'RULES', 'AI'], tags: ['ai', 'systems', 'web'], links: { live: 'https://clauseproof-c1gd.onrender.com/', repo: 'https://github.com/Riyu-D1/ClauseProof' },
     facts: ['DETERMINISTIC REPLAY', 'EVIDENCE-TRACE INTERFACE'], image: '/project-media/clauseproof.webp', repo: 'ClauseProof',
   },
   {
-    slug: 'commitguard', title: 'COMMITGUARD', index: '08', kind: 'AI / OPS', status: 'HACKATHON',
+    slug: 'commitguard', title: 'COMMITGUARD', index: '08', kind: 'AI / OPS', status: 'HACKATHON', featured: true,
     tagline: 'Finance and operations policy automation.',
     description: 'A Lightfern Company Brain Buildathon project using deterministic rules for invoice, policy, and audit workflows.',
     stack: ['PYTHON', 'RULES', 'OPS'], tags: ['ai', 'systems'], links: { repo: 'https://github.com/Riyu-D1/CommitGuard' },
@@ -67,7 +67,7 @@ export const projects = [
     facts: ['ZERO-LLM DETERMINISTIC REPLAY', 'HACKATHON SYSTEM'], image: null, repo: 'MIRAGE',
   },
   {
-    slug: 'engram', title: 'ENGRAM', index: '10', kind: 'AI / KNOWLEDGE', status: 'PUBLIC REPO',
+    slug: 'engram', title: 'ENGRAM', index: '10', kind: 'AI / KNOWLEDGE', status: 'PUBLIC REPO', featured: true,
     tagline: 'Local-first Obsidian-compatible knowledge vault.',
     description: 'Engram is the product name inside the public VAULT repository: a local-first knowledge system with SQLite indexing, MCP access, hybrid retrieval, and offline operation.',
     stack: ['TYPESCRIPT', 'SQLITE', 'MCP'], tags: ['ai', 'systems'], links: { repo: 'https://github.com/Riyu-D1/VAULT' },
