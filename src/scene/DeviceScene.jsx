@@ -307,10 +307,10 @@ function RigUpdater({ modelRef, screen }) {
 
     const intro = THREE.MathUtils.smoothstep(rig.intro, 0, 1)
     const targetX = THREE.MathUtils.lerp(0, rig.px, intro) + px
-    const targetY = THREE.MathUtils.lerp(0.59, rig.py, intro) + py
-    const targetZ = THREE.MathUtils.lerp(1.78, rig.pz, intro) * zoom
+    const targetY = THREE.MathUtils.lerp(0.85, rig.py, intro) + py
+    const targetZ = THREE.MathUtils.lerp(2.35, rig.pz, intro) * zoom
     const lookX = THREE.MathUtils.lerp(0, rig.tx, intro) + px * 0.4
-    const lookY = THREE.MathUtils.lerp(0.59, rig.ty, intro) + py * 0.25
+    const lookY = THREE.MathUtils.lerp(0.85, rig.ty, intro) + py * 0.25
     const lookZ = THREE.MathUtils.lerp(0.76, rig.tz, intro)
 
     cam.position.x += (targetX - cam.position.x) * 0.12
@@ -359,7 +359,7 @@ export default function DeviceScene() {
     >
       <Canvas
         dpr={[1, preset.dpr]}
-        camera={{ fov: 45, position: [0, 0.59, 1.78] }}
+        camera={{ fov: 45, position: [0, 0.85, 2.35] }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         onCreated={(state) => { window.__unit = { ...(window.__unit || {}), r3f: state } }}
       >

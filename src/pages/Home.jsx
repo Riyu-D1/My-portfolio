@@ -95,7 +95,8 @@ const Home = () => {
   useEffect(() => {
     const track = trackRef.current;
     if (!motionReady || !track || reducedMotion()) {
-      Object.assign(rig, { px: 0, py: 0.35, pz: 6.25, tx: -0.28, rotY: 0.15, matMode: 1, glow: 1, mode: 'UNIT_01', screen: 'RD', progress: 0 });
+      Object.assign(rig, { px: 0, py: 0.35, pz: 6.25, tx: -0.28, rotY: 0.15, matMode: 1, glow: 1, mode: 'UNIT_01', progress: 0 });
+      if (rig.screen !== 'TERM') rig.screen = 'RD';
       return undefined;
     }
 
@@ -210,7 +211,7 @@ const Home = () => {
     <div ref={trackRef} className="scroll-track" style={{ position: 'relative', height: '1080vh' }}>
       <LazyScene />
 
-      <div className="overlay-stack">
+      <div className="overlay-stack" style={{ opacity: booted ? 1 : 0, transition: 'opacity 500ms ease' }}>
         <HeroBeat />
         <AboutBeat />
         <ProjectsBeat />

@@ -164,6 +164,8 @@ const STYLES = `
 }
 .unit-boot .unit-boot-command .unit-boot-cursor { margin-left: 5px; }
 
+.unit-boot.is-ready .unit-boot-command { display: none; }
+
 /* instrument chrome */
 .unit-boot .unit-boot-tl {
   position: absolute;

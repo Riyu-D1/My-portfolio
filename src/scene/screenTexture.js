@@ -100,7 +100,7 @@ export function createScreenTexture() {
         g.fillText('> ' + terminal, 8, 27)
         if (Math.floor(t * 2.4) % 2 === 0) bar(9 + g.measureText('> ' + terminal).width, 23, 4, 7)
         g.fillStyle = 'rgba(255,255,255,0.55)'
-        g.fillText('TYPE GO + ENTER', 8, 40)
+        g.fillText('TYPE GO + ENTER', 8, 36)
         break
       }
 
