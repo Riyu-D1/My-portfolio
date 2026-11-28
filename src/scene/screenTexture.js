@@ -55,6 +55,7 @@ export function createScreenTexture() {
   let mode = 'RD'
   let accent = '#d71921' // live accent — setAccent() swaps it + redraws
   let terminal = ''
+  let terminalMix = 0
   let lastTime = 0
   let lastTick = -Infinity
 
@@ -92,6 +93,8 @@ export function createScreenTexture() {
 
     switch (mode) {
       case 'TERM': {
+        g.save()
+        g.globalAlpha = terminalMix
         g.font = '400 5px monospace'
         g.textAlign = 'left'
         g.fillStyle = 'rgba(255,255,255,0.65)'
@@ -101,6 +104,7 @@ export function createScreenTexture() {
         if (Math.floor(t * 2.4) % 2 === 0) bar(9 + g.measureText('> ' + terminal).width, 23, 4, 7)
         g.fillStyle = 'rgba(255,255,255,0.55)'
         g.fillText('TYPE GO + ENTER', 8, 36)
+        g.restore()
         break
       }
 
@@ -255,6 +259,12 @@ export function createScreenTexture() {
     redraw(lastTime)
   }
 
+  function setTerminalMix(value) {
+    if (value === terminalMix) return
+    terminalMix = value
+    redraw(lastTime)
+  }
+
   function setAccent(hex) {
     if (hex === accent) return
     accent = hex
@@ -274,5 +284,5 @@ export function createScreenTexture() {
 
   redraw(0)
 
-  return { texture, setMode, setTerminal, setAccent, update, dispose }
+  return { texture, setMode, setTerminal, setTerminalMix, setAccent, update, dispose }
 }

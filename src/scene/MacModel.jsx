@@ -43,6 +43,68 @@ function Part({ size, pos, rot = [0, 0, 0], dark, accent, addMat, addEdge, addAc
   )
 }
 
+function createTerminalResolution() {
+  const canvas = document.createElement('canvas')
+  canvas.width = 512
+  canvas.height = 384
+  const ctx = canvas.getContext('2d')
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  let last = ''
+
+  return {
+    texture,
+    draw(text, blink) {
+      const key = `${text}|${blink}`
+      if (key === last) return
+      last = key
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.textBaseline = 'middle'
+      ctx.textAlign = 'left'
+      ctx.font = '500 25px monospace'
+      ctx.fillStyle = 'rgba(235,235,235,0.72)'
+      ctx.fillText('DIWAN.OS', 64, 126)
+      ctx.fillStyle = '#f4f4f4'
+      ctx.fillText('> ' + text, 64, 216)
+      if (blink) ctx.fillRect(70 + ctx.measureText('> ' + text).width, 199, 17, 34)
+      ctx.fillStyle = 'rgba(235,235,235,0.58)'
+      ctx.fillText('TYPE GO + ENTER', 64, 288)
+      texture.needsUpdate = true
+    },
+    dispose() { texture.dispose() },
+  }
+}
+
+function TerminalResolutionLayer() {
+  const mat = useRef(null)
+  const data = useMemo(() => createTerminalResolution(), [])
+
+  useEffect(() => () => data.dispose(), [data])
+
+  useFrame((state) => {
+    const blink = Math.floor(state.clock.elapsedTime * 2.4) % 2 === 0
+    data.draw(rig.terminal, blink)
+    if (mat.current) {
+      const fade = 1 - THREE.MathUtils.smoothstep(rig.intro, 0.16, 0.88)
+      mat.current.opacity = fade * 0.92
+    }
+  })
+
+  return (
+    <mesh position={[0, 0.59, 0.785]}>
+      <planeGeometry args={[1.24, 0.95]} />
+      <meshBasicMaterial
+        ref={mat}
+        map={data.texture}
+        transparent
+        opacity={0}
+        toneMapped={false}
+        depthWrite={false}
+      />
+    </mesh>
+  )
+}
+
 function Cable({ addMat }) {
   const geometry = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([
@@ -201,6 +263,9 @@ export default function MacModel({ tex }) {
         <planeGeometry args={[1.24, 0.95]} />
         <meshBasicMaterial ref={screenMat} map={tex.texture} toneMapped={false} />
       </mesh>
+
+      {/* temporary high-resolution terminal layer; dissolves as the camera zooms out */}
+      <TerminalResolutionLayer />
 
       {/* floppy slot — lower right of the face */}
       <Part size={[0.5, 0.045, 0.05]} pos={[0.3, -0.28, 0.74]} dark addMat={addMat} addEdge={addEdge} />

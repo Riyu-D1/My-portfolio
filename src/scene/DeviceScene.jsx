@@ -331,6 +331,7 @@ function RigUpdater({ modelRef, screen }) {
       screen.setAccent(rig.accent)
     }
     screen.setTerminal(rig.terminal)
+    screen.setTerminalMix(THREE.MathUtils.smoothstep(rig.intro, 0.16, 0.88))
     screen.update(t)
   })
 
