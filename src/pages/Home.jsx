@@ -40,7 +40,7 @@ const Home = () => {
   const trackRef = useRef(null);
   const location = useLocation();
   const [booted, setBooted] = useState(
-    () => sessionStorage.getItem('unitBooted') === '1' || reducedMotion() || window.innerWidth <= 720
+    () => reducedMotion() || window.innerWidth <= 720
   );
   const [motionReady, setMotionReady] = useState(false);
 
@@ -56,7 +56,6 @@ const Home = () => {
   }, [booted]);
 
   const handleBootComplete = () => {
-    sessionStorage.setItem('unitBooted', '1');
     rig.intro = 0;
     gsap.to(rig, { intro: 1, duration: 1.9, ease: 'power3.inOut' });
     setBooted(true);
