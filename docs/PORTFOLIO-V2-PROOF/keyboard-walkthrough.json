@@ -9,7 +9,7 @@
     },
     {
       "tag": "BUTTON",
-      "text": "RD·01",
+      "text": "RD\u00b701",
       "href": null,
       "outline": "1px solid rgb(215, 25, 33)",
       "box": "none"
@@ -121,7 +121,7 @@
     },
     {
       "tag": "BODY",
-      "text": "SKIP TO CONTENT\nRD·01\n[SYS.OK]\nOVERVIEW\nDIAGNOSTICS\nMODULES\n",
+      "text": "SKIP TO CONTENT\nRD\u00b701\n[SYS.OK]\nOVERVIEW\nDIAGNOSTICS\nMODULES\n",
       "href": null,
       "outline": "3px none rgb(232, 232, 232)",
       "box": "none"
@@ -166,5 +166,27 @@
         "required": true
       }
     ]
+  },
+  "intro": {
+    "scope": "desktop interactive CRT boot, verified against http://127.0.0.1:4173/",
+    "steps": [
+      {
+        "action": "load production preview",
+        "result": "interactive CRT terminal boot appeared"
+      },
+      {
+        "action": "type incorrect command + Enter",
+        "result": "input reset path executed without page error"
+      },
+      {
+        "action": "type GO + Enter",
+        "result": "boot overlay unmounted; CRT-to-device zoom-out completed; WebGL canvas active"
+      },
+      {
+        "action": "Tab after intro",
+        "result": "SKIP TO CONTENT received focus"
+      }
+    ],
+    "pageErrors": []
   }
 }

@@ -54,14 +54,14 @@ dist/assets/space-mono-latin-700-normal-mWgeinG7.woff2              16.72 kB
 dist/assets/space-grotesk-latin-ext-wght-normal-D9tNdqV9.woff2      18.94 kB
 dist/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2          22.29 kB
 dist/assets/index-D4OjjX55.css                                      20.61 kB │ gzip:   8.07 kB
-dist/assets/index-hUmraCbI.js                                      456.73 kB │ gzip: 148.04 kB
-dist/assets/DeviceScene-BX4Xh3oI.js                              1,000.99 kB │ gzip: 278.13 kB
+dist/assets/index-DTN3lLUJ.js                                      458.78 kB │ gzip: 148.56 kB
+dist/assets/DeviceScene-CPep_DH3.js                              1,003.64 kB │ gzip: 278.86 kB
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 8.16s
+✓ built in 11.15s
 
 > portfolio-scroll-animations@0.0.0 postbuild
 > node scripts/prerender-meta.mjs

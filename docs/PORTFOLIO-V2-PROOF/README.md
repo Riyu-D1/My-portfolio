@@ -7,18 +7,24 @@ Local preview used for all proof: `npm run preview` at `http://127.0.0.1:4173/` 
 - Build: **pass** (`build-lint-audit.log`)
 - Lint: **pass, zero errors** (`build-lint-audit.log`)
 - npm audit: **0 vulnerabilities** (`build-lint-audit.log`)
-- Route smoke: `/`, `/about`, `/work`, `/work/soma`, and `/definitely-missing` all return 200 from the production preview; 18 prerendered `index.html` documents are emitted (`route-smoke.log`)
-- Mobile Lighthouse, production preview: **Performance 94, Accessibility 100, Best Practices 100, SEO 100; LCP 2.301s; TBT 145.5ms** (`lighthouse/mobile.report.html` / `.json`)
-- Desktop Lighthouse report included for reference: Performance 62, Accessibility 95, Best Practices 100, SEO 100 (`lighthouse/desktop.report.html` / `.json`). The desktop run intentionally auto-loads the full WebGL scene during idle time, unlike the constrained/mobile path.
+- Route smoke: `/`, `/about`, `/work`, `/work/soma`, and `/definitely-missing` all return 200 from the production preview; 17 prerendered route metadata documents are emitted (`route-smoke.log`)
+- Mobile Lighthouse, production preview: **Performance 96, Accessibility 100, Best Practices 100, SEO 100; FCP/LCP/Speed Index 2.3s; TBT 20ms; CLS 0** (`lighthouse/mobile.report.html` / `.json`)
+- Desktop Lighthouse, production preview: **Performance 65, Accessibility 100, Best Practices 100, SEO 100; FCP/LCP 0.5s; TBT 1.92s; CLS 0.022** (`lighthouse/desktop.report.html` / `.json`). The desktop score is intentionally affected by pre-initializing the cinematic WebGL scene while the opaque boot sequence is still running, so the CRT is ready when the user reaches the typing prompt. Post-intro runtime scrolling measured about **60fps** in the same headless Chrome/Metal environment.
 - three.js/R3F: lazy-loaded; mobile/constrained devices receive the designed poster until first user intent. WebGL capability probing is deferred because profiling showed that even creating the probe context can initialize the software GPU stack for seconds.
 - Contact form: Netlify form attributes/honeypot present; localhost validation truthfully reports `LOCAL PREVIEW — NOT TRANSMITTED` and exposes the email fallback rather than pretending success (`contact-local-validation.json`). Production Netlify delivery still requires verification after deployment.
-- Keyboard: sequential tab walk captured in `keyboard-walkthrough.json`; skip link is first and focused elements have a visible outline.
+- Keyboard: the interactive CRT accepts `GO` + Enter, clears incorrect input without a page error, prevents Tab escaping into hidden content during the intro, and the first tab stop after completion is the skip link (`keyboard-walkthrough.json`).
 - Reduced motion: static stacked layout proof at desktop and mobile. Reduced motion skips boot, disables the WebGL scene, and uses the DOM poster/static content path.
 - Dead-link scan: no intentional `href="#"` social or project placeholders remain. Projects without verified destinations say `LINK PENDING` instead of fabricating outcomes.
 
 ## Cinematic lighting revision
 
-The second visibility pass applies the black-on-black product-photography findings documented in `../PORTFOLIO-V2-RESEARCH.md`: the shell remains close to true black, while procedural studio strip reflections, rear rim kickers, scroll-responsive CRT spill, a floor light pool, and restrained hero-only atmospheric shafts provide shape and contrast. No full-screen postprocessing pipeline was reintroduced; the environment is generated once at low resolution inside the already lazy-loaded scene. The refreshed desktop captures in this folder are the current proof states.
+The lighting pass applies the black-on-black product-photography findings documented in `../PORTFOLIO-V2-RESEARCH.md`: the shell remains close to true black, while procedural studio strip reflections, rear rim kickers, scroll-responsive CRT spill, a floor light pool, and restrained hero-only atmospheric shafts provide shape and contrast. No full-screen postprocessing pipeline was reintroduced; the environment is generated once at low resolution inside the already lazy-loaded scene.
+
+## Interactive intro and camera revision
+
+The desktop boot runs on every reload. The typed command renders in the actual CRT texture through a temporary high-resolution terminal layer; after `GO` + Enter the crisp layer dissolves into the lower-resolution dot-matrix CRT while the camera performs only the zoom-out reveal.
+
+All six module angles were recaptured and inspected. The camera path now forms a continuous orbital sweep instead of reversing direction between modules: the object begins at a side/profile reading and rotates progressively through frontal and opposite-side closeups while distance, height, material mode, and CRT content change. Screens/module numerals remain legible in every final capture, including the close glass-phase angle for module 06.
 
 ## Lighthouse environment
 
@@ -28,10 +34,16 @@ Lighthouse 13.0.1 against the Vite production preview on this machine, using hea
 
 Desktop 1440×900:
 
+- `home-intro-terminal.png`
+- `home-intro-reveal.png`
 - `home-hero.png`
 - `home-diagnostics.png`
-- `home-module-smartcv.png`
-- `home-module-vitalquant.png` (plus `home-modules.png`)
+- `home-module-01-smartcv.png`
+- `home-module-02-studyflow.png`
+- `home-module-03-launchlayer.png`
+- `home-module-04-vitalquant.png`
+- `home-module-05-somavector.png`
+- `home-module-06-pal.png`
 - `home-telemetry.png`
 - `home-transmit.png`
 - `desktop-about.png`
@@ -56,7 +68,7 @@ Mobile 390×844:
 
 ## Recording note
 
-A reliable screen recording could not be produced in this headless SwiftShader environment: Chrome screenshot/screencast capture repeatedly timed out or crashed while the animated WebGL frame loop was active. Instead, the proof includes a tighter desktop and mobile screenshot sequence across the cinema states above. Capture stability was eventually achieved by freezing the R3F frame loop only for still-frame capture; this limitation is environmental and does not change runtime behavior.
+A reliable screen recording could not be produced in this headless capture environment. Still capture freezes the R3F frame loop only after positioning each shot, avoiding capture timeouts; this does not change runtime behavior. A separate post-intro automated scroll sweep measured approximately 60fps with no page errors.
 
 ## Included project inventory
 
