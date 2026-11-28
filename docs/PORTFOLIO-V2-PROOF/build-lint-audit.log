@@ -13,18 +13,18 @@ $ npm run build
 > portfolio-scroll-animations@0.0.0 enrich
 > node scripts/enrich-projects.mjs
 
-warn cognara: 403 rate limit exceeded; using cached/manual data
-warn Vector: 403 rate limit exceeded; using cached/manual data
-warn pal: 403 rate limit exceeded; using cached/manual data
-warn ClauseProof: 403 rate limit exceeded; using cached/manual data
-warn CommitGuard: 403 rate limit exceeded; using cached/manual data
-warn MIRAGE: 403 rate limit exceeded; using cached/manual data
-warn VAULT: 403 rate limit exceeded; using cached/manual data
-warn Apsis: 403 rate limit exceeded; using cached/manual data
-warn quant-research: 403 rate limit exceeded; using cached/manual data
-warn PCB-Keychain: 403 rate limit exceeded; using cached/manual data
-warn My-Hackpad: 403 rate limit exceeded; using cached/manual data
-warn strudel-songs: 403 rate limit exceeded; using cached/manual data
+ok cognara
+ok Vector
+ok pal
+ok ClauseProof
+ok CommitGuard
+ok MIRAGE
+ok VAULT
+ok Apsis
+ok quant-research
+ok PCB-Keychain
+ok My-Hackpad
+ok strudel-songs
 wrote src/data/projects.generated.json
 
 > portfolio-scroll-animations@0.0.0 build
@@ -35,33 +35,33 @@ transforming...
 ✓ 642 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                                                    2.77 kB │ gzip:   0.99 kB
-dist/assets/doto-latin-wght-normal-DtlIPefW.woff2                  5.36 kB
-dist/assets/space-mono-vietnamese-400-normal-B0PMp_xB.woff         5.41 kB
-dist/assets/space-mono-vietnamese-700-normal-D-KrLuLr.woff         5.45 kB
-dist/assets/space-grotesk-vietnamese-wght-normal-D0rl6rjA.woff2    6.71 kB
-dist/assets/space-mono-vietnamese-400-normal-BNOj0Qhp.woff2        7.27 kB
-dist/assets/space-mono-vietnamese-700-normal-DWQgDHuA.woff2        7.33 kB
-dist/assets/space-mono-latin-400-normal-_3DlpgIW.woff             12.31 kB
-dist/assets/space-mono-latin-700-normal-D7A851RN.woff             12.42 kB
-dist/assets/space-mono-latin-ext-700-normal-B_E7P90g.woff         12.48 kB
-dist/assets/space-mono-latin-ext-400-normal-D4cJI_B-.woff         12.61 kB
-dist/assets/memoji-DSQ6MDGc.webp                                  13.41 kB
-dist/assets/space-mono-latin-ext-700-normal-B2s3bDs2.woff2        15.81 kB
-dist/assets/space-mono-latin-ext-400-normal-DTLbW2xa.woff2        15.83 kB
-dist/assets/space-mono-latin-400-normal-Rg4St2Dn.woff2            16.52 kB
-dist/assets/space-mono-latin-700-normal-mWgeinG7.woff2            16.72 kB
-dist/assets/space-grotesk-latin-ext-wght-normal-D9tNdqV9.woff2    18.94 kB
-dist/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2        22.29 kB
-dist/assets/index-D4OjjX55.css                                    20.61 kB │ gzip:   8.07 kB
-dist/assets/index-CIU3HA5q.js                                    456.73 kB │ gzip: 148.04 kB
-dist/assets/DeviceScene-ClUM9q5P.js                              939.70 kB │ gzip: 257.50 kB
+dist/index.html                                                      2.77 kB │ gzip:   0.99 kB
+dist/assets/doto-latin-wght-normal-DtlIPefW.woff2                    5.36 kB
+dist/assets/space-mono-vietnamese-400-normal-B0PMp_xB.woff           5.41 kB
+dist/assets/space-mono-vietnamese-700-normal-D-KrLuLr.woff           5.45 kB
+dist/assets/space-grotesk-vietnamese-wght-normal-D0rl6rjA.woff2      6.71 kB
+dist/assets/space-mono-vietnamese-400-normal-BNOj0Qhp.woff2          7.27 kB
+dist/assets/space-mono-vietnamese-700-normal-DWQgDHuA.woff2          7.33 kB
+dist/assets/space-mono-latin-400-normal-_3DlpgIW.woff               12.31 kB
+dist/assets/space-mono-latin-700-normal-D7A851RN.woff               12.42 kB
+dist/assets/space-mono-latin-ext-700-normal-B_E7P90g.woff           12.48 kB
+dist/assets/space-mono-latin-ext-400-normal-D4cJI_B-.woff           12.61 kB
+dist/assets/memoji-DSQ6MDGc.webp                                    13.41 kB
+dist/assets/space-mono-latin-ext-700-normal-B2s3bDs2.woff2          15.81 kB
+dist/assets/space-mono-latin-ext-400-normal-DTLbW2xa.woff2          15.83 kB
+dist/assets/space-mono-latin-400-normal-Rg4St2Dn.woff2              16.52 kB
+dist/assets/space-mono-latin-700-normal-mWgeinG7.woff2              16.72 kB
+dist/assets/space-grotesk-latin-ext-wght-normal-D9tNdqV9.woff2      18.94 kB
+dist/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2          22.29 kB
+dist/assets/index-D4OjjX55.css                                      20.61 kB │ gzip:   8.07 kB
+dist/assets/index-hUmraCbI.js                                      456.73 kB │ gzip: 148.04 kB
+dist/assets/DeviceScene-BX4Xh3oI.js                              1,000.99 kB │ gzip: 278.13 kB
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 11.12s
+✓ built in 8.16s
 
 > portfolio-scroll-animations@0.0.0 postbuild
 > node scripts/prerender-meta.mjs
