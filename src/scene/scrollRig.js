@@ -19,7 +19,8 @@ export const rig = {
   progress: 0,
   // current beat name (HUD readout) + CRT screen mode
   mode: 'HERO',
-  screen: 'RD',
+  screen: 'TERM',
+  terminal: '',
   // active accent — '#d71921' Nothing red by default, user-swappable
   accent: (typeof localStorage !== 'undefined' && localStorage.getItem('unitAccent')) || '#d71921',
 };

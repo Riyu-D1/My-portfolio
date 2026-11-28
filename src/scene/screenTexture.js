@@ -54,6 +54,7 @@ export function createScreenTexture() {
 
   let mode = 'RD'
   let accent = '#d71921' // live accent — setAccent() swaps it + redraws
+  let terminal = ''
   let lastTime = 0
   let lastTick = -Infinity
 
@@ -90,6 +91,19 @@ export function createScreenTexture() {
     g.fillText(mode, GW - 6, 8)
 
     switch (mode) {
+      case 'TERM': {
+        g.font = '400 5px monospace'
+        g.textAlign = 'left'
+        g.fillStyle = 'rgba(255,255,255,0.65)'
+        g.fillText('DIWAN.OS', 8, 16)
+        g.fillStyle = '#fff'
+        g.fillText('> ' + terminal, 8, 27)
+        if (Math.floor(t * 2.4) % 2 === 0) bar(9 + g.measureText('> ' + terminal).width, 23, 4, 7)
+        g.fillStyle = 'rgba(255,255,255,0.55)'
+        g.fillText('TYPE GO + ENTER', 8, 40)
+        break
+      }
+
       case 'BOOT': {
         text('INIT', 7, 32, 16)
         // segmented bar — fills over ~2.6s, holds, loops
@@ -235,6 +249,12 @@ export function createScreenTexture() {
     redraw(lastTime)
   }
 
+  function setTerminal(value) {
+    if (value === terminal) return
+    terminal = value
+    redraw(lastTime)
+  }
+
   function setAccent(hex) {
     if (hex === accent) return
     accent = hex
@@ -254,5 +274,5 @@ export function createScreenTexture() {
 
   redraw(0)
 
-  return { texture, setMode, setAccent, update, dispose }
+  return { texture, setMode, setTerminal, setAccent, update, dispose }
 }

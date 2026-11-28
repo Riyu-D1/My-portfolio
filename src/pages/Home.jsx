@@ -47,6 +47,8 @@ const Home = () => {
   useEffect(() => {
     if (booted) return;
     rig.intro = 0;
+    rig.screen = 'TERM';
+    rig.terminal = '';
     const lenis = window.__unit?.lenis;
     lenis?.stop();
     document.body.style.overflow = 'hidden';
@@ -57,6 +59,7 @@ const Home = () => {
   }, [booted]);
 
   const handleBootComplete = () => {
+    rig.screen = 'RD';
     gsap.to(rig, { intro: 1, duration: 1.9, ease: 'power3.inOut' });
     setBooted(true);
   };
@@ -174,7 +177,7 @@ const Home = () => {
         if (s.isActive) rig.mode = 'HERO';
       });
       segTrigger([0.45, 1.0], (s) => { if (s.isActive) rig.screen = 'HELLO'; });
-      segTrigger([0.0, 0.45], (s) => { if (s.isActive) rig.screen = 'RD'; });
+      segTrigger([0.0, 0.45], (s) => { if (s.isActive && rig.screen !== 'TERM') rig.screen = 'RD'; });
 
       segTrigger(SEGMENTS.diagnostics, (s) => {
         document.querySelector('.beat--diagnostics')?.classList.toggle('is-live', s.isActive);

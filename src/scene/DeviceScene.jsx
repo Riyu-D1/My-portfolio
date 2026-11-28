@@ -330,6 +330,7 @@ function RigUpdater({ modelRef, screen }) {
       lastAccent.current = rig.accent
       screen.setAccent(rig.accent)
     }
+    screen.setTerminal(rig.terminal)
     screen.update(t)
   })
 

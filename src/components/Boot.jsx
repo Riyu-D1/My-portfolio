@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { rig } from '../scene/scrollRig';
 
 /* ============================================================
    BOOT — "DIWAN — UNIT 01" power-on sequence
@@ -57,6 +58,7 @@ const STYLES = `
   transform: translate(-50%, -54%);
   transition: left 500ms var(--ease-out), transform 500ms var(--ease-out);
 }
+.unit-boot.is-ready .unit-boot-command,
 .unit-boot.is-ready .unit-boot-log,
 .unit-boot.is-ready .unit-boot-bar,
 .unit-boot.is-ready .unit-boot-title {
@@ -286,6 +288,7 @@ export default function Boot({ onComplete }) {
         return;
       }
       setTyped(typedRef.current);
+      rig.terminal = typedRef.current.toUpperCase();
     };
     window.addEventListener('keydown', keyHandler);
 
