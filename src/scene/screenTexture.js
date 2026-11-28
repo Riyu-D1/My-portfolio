@@ -181,7 +181,7 @@ export function createScreenTexture() {
       case '04':
       case '05':
       case '06': {
-        const names = { '01': 'SMARTCV', '02': 'STUDYFLOW', '03': 'LAUNCHLYR', '04': 'VITALQNT', '05': 'SOMA', '06': 'PAL' }
+        const names = { '01': 'VITALQNT', '02': 'SOMA', '03': 'PAL', '04': 'CLAUSE', '05': 'COMMIT', '06': 'ENGRAM' }
         text(mode, 22, 32, 22)
         g.font = '400 6px monospace'
         g.textAlign = 'center'
