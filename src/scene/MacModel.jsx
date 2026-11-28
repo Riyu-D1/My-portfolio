@@ -43,10 +43,9 @@ function Part({ size, pos, rot = [0, 0, 0], dark, accent, addMat, addEdge, addAc
   )
 }
 
-function FlushDetail({ size, pos, addMat }) {
+function FlushDetail({ size, pos, rot = [0, 0, 0], addMat }) {
   return (
-    <mesh position={pos}>
-      <boxGeometry args={size} />
+    <RoundedBox args={size} radius={0.006} smoothness={3} position={pos} rotation={rot}>
       <meshPhysicalMaterial
         ref={addMat}
         color="#010101"
@@ -57,7 +56,7 @@ function FlushDetail({ size, pos, addMat }) {
         transparent
         opacity={K_WIRE.op}
       />
-    </mesh>
+    </RoundedBox>
   )
 }
 
@@ -252,7 +251,12 @@ export default function MacModel({ tex }) {
     <group ref={group} position={[0, 0.18, 0]}>
       {/* ===== the machine ===== */}
       {/* main body — taller than wide, classic Mac silhouette */}
-      <Part size={[1.62, 2.0, 1.45]} pos={[0, 0.32, 0]} addMat={addMat} addEdge={addEdge} />
+      <Part size={[1.62, 1.84, 1.45]} pos={[0, 0.24, 0]} addMat={addMat} addEdge={addEdge} />
+      {/* 7° rearward-sloping integrated top shell */}
+      <RoundedBox args={[1.58, 0.2, 1.4]} radius={0.035} smoothness={5} position={[0, 1.16, -0.01]} rotation={[-0.12, 0, 0]}>
+        <meshPhysicalMaterial ref={addMat} color="#17191b" metalness={0.05} roughness={0.82} clearcoat={0.72} clearcoatRoughness={0.24} transmission={0} thickness={0.18} ior={1.45} transparent opacity={K_WIRE.op} />
+        <Edges threshold={12} color={EDGE} lineWidth={1.35} transparent depthTest={false} ref={addEdge} />
+      </RoundedBox>
       {/* foot */}
       <Part size={[1.78, 0.13, 1.62]} pos={[0, -0.74, 0]} addMat={addMat} addEdge={addEdge} />
 
@@ -290,10 +294,10 @@ export default function MacModel({ tex }) {
 
       {/* three vents on top */}
       {[-0.48, -0.24, 0, 0.24, 0.48].map((x) => (
-        <FlushDetail key={x} size={[0.075, 0.012, 0.36]} pos={[x, 1.327, 0.03]} addMat={addMat} />
+        <FlushDetail key={x} size={[0.075, 0.012, 0.24]} pos={[x, 1.289, 0.18]} rot={[-0.12, 0, 0]} addMat={addMat} />
       ))}
       {/* recessed carry handle + finer top vent slits */}
-      <FlushDetail size={[0.58, 0.012, 0.15]} pos={[0, 1.327, -0.34]} addMat={addMat} />
+      <FlushDetail size={[0.62, 0.014, 0.15]} pos={[0, 1.216, -0.42]} rot={[-0.12, 0, 0]} addMat={addMat} />
 
       {/* inner CRT gasket — creates the deep recessed-glass read */}
       <Part size={[1.28, 0.035, 0.035]} pos={[0, 1.085, 0.775]} dark addMat={addMat} addEdge={addEdge} />
