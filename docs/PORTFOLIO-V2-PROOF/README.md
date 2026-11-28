@@ -26,6 +26,10 @@ The desktop boot runs on every reload. The typed command renders in the actual C
 
 All six module angles were recaptured and inspected. The camera path now forms a continuous orbital sweep instead of reversing direction between modules: the object begins at a side/profile reading and rotates progressively through frontal and opposite-side closeups while distance, height, material mode, and CRT content change. Screens/module numerals remain legible in every final capture, including the close glass-phase angle for module 06.
 
+## Work index revision
+
+The public work index is now a nine-record grid: VitalQuant, Soma/Vector, Pal, ClauseProof, CommitGuard, Engram, Apsis, Quant Research, and Hackpad. SmartCV, Study Flow, Launch Layer, MIRAGE, PCB Keychain, and Strudel Songs are hidden from the index per direction. Every visible record has media: existing verified screenshots/renders where available, plus original generated SVG artifacts for VitalQuant, Pal, Apsis, Quant Research, and Hackpad. The Soma CAD render was tone-inverted so it sits inside the black-on-black media system. Card numbering is sequential within the curated index.
+
 ## Lighthouse environment
 
 Lighthouse 13.0.1 against the Vite production preview on this machine, using headless Chrome with `--enable-gpu --use-angle=metal` so the measurement uses the host GPU path rather than the deliberately slow SwiftShader fallback used for some WebGL screenshot capture. Mobile uses Lighthouse mobile emulation; desktop uses the desktop preset.
@@ -49,6 +53,7 @@ Desktop 1440×900:
 - `desktop-about.png`
 - `desktop-work-index.png`
 - `desktop-project-soma.png`
+- `desktop-project-apsis.png`
 - `desktop-404.png`
 - `desktop-reduced-motion.png`
 
@@ -74,7 +79,7 @@ A reliable screen recording could not be produced in this headless capture envir
 
 Featured home modules: SmartCV, Study Flow, Launch Layer, VitalQuant, Soma/Vector, Pal.
 
-Work index/detail routes additionally include: ClauseProof, CommitGuard, MIRAGE, Engram, Apsis, Quant Research, PCB Keychain, Hackpad, and Strudel Songs. Project records are intentionally conservative: no invented users, revenue, awards, dates, or outcomes.
+Visible work-index records: VitalQuant, Soma/Vector, Pal, ClauseProof, CommitGuard, Engram, Apsis, Quant Research, and Hackpad. Project records are intentionally conservative: no invented users, revenue, awards, dates, or outcomes.
 
 ## Waiting on Riyansh
 
