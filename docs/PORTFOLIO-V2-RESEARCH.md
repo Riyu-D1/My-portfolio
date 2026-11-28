@@ -167,3 +167,12 @@ Working caps for this redesign:
 - Texture memory: no large model/texture pipeline; generated CRT canvas only plus compressed project images outside hero.
 - No 2–3 MB images anywhere in the critical path; project images WebP, lazy-loaded.
 - Desktop target 60fps while scrolling; mobile usable floor 30fps+ through quality degradation.
+
+## Implementation addendum — validation findings
+
+- The postprocessing prototype was intentionally removed. Full-screen transmission/postprocessing buffers were unstable and expensive in headless/low-power rendering; the final CRT treatment is material-local glow plus a zero-pass DOM vignette/grain layer.
+- CPU profiling exposed a non-obvious first-load cost: merely probing WebGL support with `canvas.getContext('webgl')` initialized the software GPU stack and blocked the main thread for seconds in constrained environments. WebGL detection is therefore deferred until the scene is actually eligible to load.
+- On constrained/mobile devices the WebGL scene is intent-gated: the designed DOM poster remains until the first scroll/pointer/key interaction, keeping the hero text and navigation independent of WebGL. Desktop still loads the scene during idle time.
+- Mobile skips the theatrical boot sequence. This is an adaptive performance decision, not a content cut: desktop retains the boot ritual, while mobile users reach the hero immediately.
+- Telemetry segmented bars were uniformed across all capability channels. The earlier differing fill counts visually implied unsupported quantitative skill rankings even after percentages were removed; the final indicators communicate only that channels are active.
+- The CSS route entrance transform was removed because a retained transformed ancestor becomes the containing block for fixed-position descendants, breaking the fixed WebGL/overlay cinema layout. Route transitions now animate opacity only.

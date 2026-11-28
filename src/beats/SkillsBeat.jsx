@@ -4,7 +4,7 @@ import { projects } from '../data/projects';
 /* ============================================================
    BEAT 04 — TELEMETRY / CAPABILITIES
    Four instrument modules (hairline frame-line panels) reporting
-   skill capacity as segmented bars + mono readouts, plus one
+   active capability channels as uniform segmented indicators + mono readouts, plus one
    oversized Doto hero number. Scoped styles: .beat--telemetry.
    Visibility + .rv reveals are owned by the master GSAP timeline
    (.beat.is-live) — no scroll logic lives here.
@@ -14,14 +14,14 @@ const MODULES = [
   {
     id: 'M·01',
     title: 'FRONTEND ENGINEERING',
-    filled: 15,
+    filled: 12,
     value: 'ACTIVE',
     subs: ['REACT', 'NEXT.JS', 'THREE.JS / R3F', 'GSAP + MOTION', 'TAILWIND'],
   },
   {
     id: 'M·02',
     title: 'AI & AGENTS',
-    filled: 13,
+    filled: 12,
     value: 'ACTIVE',
     subs: ['LLM APIS', 'AGENTIC SYSTEMS', 'COMPUTER VISION', 'AI TOOLING'],
   },
@@ -35,7 +35,7 @@ const MODULES = [
   {
     id: 'M·04',
     title: 'HARDWARE & EMBEDDED',
-    filled: 11,
+    filled: 12,
     value: 'ACTIVE',
     subs: ['KICAD PCB', 'RP2040 / ESP32', 'QMK', '3D CAD + PRINT'],
   },

@@ -132,7 +132,11 @@ export default function Header() {
         .hd-btn.is-active { color: var(--text-primary); }
 
         @media (max-width: 720px) {
-          .hd-nav { flex: 1; }
+          .hd-nav { flex: 1; justify-content: flex-end; gap: 10px; overflow: hidden; }
+          .hd-btn { font-size: 10px; letter-spacing: 0.1em; }
+          .hd-btn:nth-child(1),
+          .hd-btn:nth-child(2),
+          .hd-btn:nth-child(4) { display: none; }
         }
         .hd-status {
           display: inline-flex;

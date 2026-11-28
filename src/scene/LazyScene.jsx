@@ -44,20 +44,34 @@ function ScenePoster() {
 
 export default function LazyScene() {
   const [load, setLoad] = useState(false)
-  const [ok] = useState(() => typeof window !== 'undefined' && webglAvailable())
+  const [reduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
     let cancelled = false
-    const start = () => { if (!cancelled) setLoad(true) }
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(start, { timeout: 900 })
-      return () => { cancelled = true; window.cancelIdleCallback(id) }
+    const start = () => { if (!cancelled && webglAvailable()) setLoad(true) }
+    const constrained = window.innerWidth <= 720
+      || window.matchMedia('(max-width: 720px), (pointer: coarse)').matches
+      || navigator.hardwareConcurrency <= 4
+      || navigator.deviceMemory <= 4
+
+    if (!constrained) {
+      if ('requestIdleCallback' in window) {
+        const id = window.requestIdleCallback(start, { timeout: 900 })
+        return () => { cancelled = true; window.cancelIdleCallback(id) }
+      }
+      const id = window.setTimeout(start, 450)
+      return () => { cancelled = true; window.clearTimeout(id) }
     }
-    const id = window.setTimeout(start, 450)
-    return () => { cancelled = true; window.clearTimeout(id) }
+
+    const events = ['scroll', 'pointerdown', 'touchstart', 'keydown']
+    const onIntent = () => window.setTimeout(start, 120)
+    events.forEach((event) => window.addEventListener(event, onIntent, { once: true, passive: true }))
+    return () => {
+      cancelled = true
+      events.forEach((event) => window.removeEventListener(event, onIntent))
+    }
   }, [])
 
-  if (!ok) return <ScenePoster />
-  if (!load) return <ScenePoster />
+  if (reduced || !load) return <ScenePoster />
   return <SceneBoundary><Suspense fallback={<ScenePoster />}><DeviceScene /></Suspense></SceneBoundary>
 }

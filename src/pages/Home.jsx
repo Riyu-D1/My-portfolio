@@ -40,8 +40,9 @@ const Home = () => {
   const trackRef = useRef(null);
   const location = useLocation();
   const [booted, setBooted] = useState(
-    () => sessionStorage.getItem('unitBooted') === '1' || reducedMotion()
+    () => sessionStorage.getItem('unitBooted') === '1' || reducedMotion() || window.innerWidth <= 720
   );
+  const [motionReady, setMotionReady] = useState(false);
 
   useEffect(() => {
     if (booted) return;
@@ -65,9 +66,31 @@ const Home = () => {
     return () => window.clearTimeout(id);
   }, [booted, location.state]);
 
+
+  useEffect(() => {
+    const activate = () => setMotionReady(true);
+    const constrained = window.innerWidth <= 720
+      || window.matchMedia('(pointer: coarse)').matches
+      || navigator.hardwareConcurrency <= 4
+      || navigator.deviceMemory <= 4;
+
+    if (!constrained) {
+      if ('requestIdleCallback' in window) {
+        const id = window.requestIdleCallback(activate, { timeout: 1200 });
+        return () => window.cancelIdleCallback(id);
+      }
+      const id = window.setTimeout(activate, 500);
+      return () => window.clearTimeout(id);
+    }
+
+    const events = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
+    events.forEach((event) => window.addEventListener(event, activate, { once: true, passive: true }));
+    return () => events.forEach((event) => window.removeEventListener(event, activate));
+  }, []);
+
   useEffect(() => {
     const track = trackRef.current;
-    if (!track || reducedMotion()) {
+    if (!motionReady || !track || reducedMotion()) {
       Object.assign(rig, { px: 0, py: 0.35, pz: 7, rotY: 0.15, matMode: 1, glow: 1, mode: 'UNIT_01', screen: 'RD', progress: 0 });
       return undefined;
     }
@@ -177,7 +200,7 @@ const Home = () => {
     }, trackRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [motionReady]);
 
   return (
     <div ref={trackRef} className="scroll-track" style={{ position: 'relative', height: '1080vh' }}>
