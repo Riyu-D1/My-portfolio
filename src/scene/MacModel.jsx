@@ -43,6 +43,24 @@ function Part({ size, pos, rot = [0, 0, 0], dark, accent, addMat, addEdge, addAc
   )
 }
 
+function FlushDetail({ size, pos, addMat }) {
+  return (
+    <mesh position={pos}>
+      <boxGeometry args={size} />
+      <meshPhysicalMaterial
+        ref={addMat}
+        color="#010101"
+        metalness={0.08}
+        roughness={0.58}
+        clearcoat={0.35}
+        clearcoatRoughness={0.3}
+        transparent
+        opacity={K_WIRE.op}
+      />
+    </mesh>
+  )
+}
+
 function createTerminalResolution() {
   const canvas = document.createElement('canvas')
   canvas.width = 512
@@ -235,8 +253,6 @@ export default function MacModel({ tex }) {
       {/* ===== the machine ===== */}
       {/* main body — taller than wide, classic Mac silhouette */}
       <Part size={[1.62, 2.0, 1.45]} pos={[0, 0.32, 0]} addMat={addMat} addEdge={addEdge} />
-      {/* sloped upper-rear wedge */}
-      <Part size={[1.4, 0.55, 0.5]} pos={[0, 1.3, -0.44]} rot={[-0.22, 0, 0]} addMat={addMat} addEdge={addEdge} />
       {/* foot */}
       <Part size={[1.78, 0.13, 1.62]} pos={[0, -0.74, 0]} addMat={addMat} addEdge={addEdge} />
 
@@ -273,15 +289,11 @@ export default function MacModel({ tex }) {
       <Part size={[0.14, 0.14, 0.06]} pos={[-0.55, -0.34, 0.74]} accent addMat={addMat} addAccent={addAccent} addEdge={addEdge} />
 
       {/* three vents on top */}
-      <Part size={[0.4, 0.025, 0.09]} pos={[-0.48, 1.33, 0.28]} dark addMat={addMat} addEdge={addEdge} />
-      <Part size={[0.4, 0.025, 0.09]} pos={[0,     1.345, 0.28]} dark addMat={addMat} addEdge={addEdge} />
-      <Part size={[0.4, 0.025, 0.09]} pos={[0.48,  1.33, 0.28]} dark addMat={addMat} addEdge={addEdge} />
-
-      {/* recessed carry handle + finer top vent slits */}
-      <Part size={[0.58, 0.045, 0.12]} pos={[0, 1.43, -0.18]} dark addMat={addMat} addEdge={addEdge} />
-      {[-0.45, -0.15, 0.15, 0.45].map((x) => (
-        <Part key={x} size={[0.09, 0.018, 0.34]} pos={[x, 1.38, 0.02]} dark addMat={addMat} addEdge={addEdge} />
+      {[-0.48, -0.24, 0, 0.24, 0.48].map((x) => (
+        <FlushDetail key={x} size={[0.075, 0.012, 0.36]} pos={[x, 1.327, 0.03]} addMat={addMat} />
       ))}
+      {/* recessed carry handle + finer top vent slits */}
+      <FlushDetail size={[0.58, 0.012, 0.15]} pos={[0, 1.327, -0.34]} addMat={addMat} />
 
       {/* inner CRT gasket — creates the deep recessed-glass read */}
       <Part size={[1.28, 0.035, 0.035]} pos={[0, 1.085, 0.775]} dark addMat={addMat} addEdge={addEdge} />
