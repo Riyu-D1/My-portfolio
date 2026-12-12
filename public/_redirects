@@ -1,1 +1,8 @@
-/* /index.html 200
+/about            /#about                 301
+/work/engram      /work/vault             301
+/work/smartcv     /work                   301
+/work/study-flow  /work                   301
+/work/launch-layer /work                  301
+/work/strudel-songs /work                 301
+/work/vitalquant  /work                   301
+/work/quant       /work/quant-research    301

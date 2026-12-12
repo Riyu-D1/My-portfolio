@@ -1,0 +1,134 @@
+---
+import { Picture } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import Links from '../../components/Links.astro'
+import { featured, others, projects, site, type Project } from '../../data/projects'
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }))
+}
+const { project: p } = Astro.props as { project: Project }
+const order = [...featured, ...others]
+const longest = Math.max(...p.name.split(/\s+/).map((w) => w.length))
+const next = order[(order.findIndex((x) => x.slug === p.slug) + 1) % order.length]
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': p.links.repo ? 'SoftwareSourceCode' : 'CreativeWork',
+  name: p.name,
+  description: p.summary,
+  url: `${site.url}/work/${p.slug}`,
+  author: { '@type': 'Person', name: site.name, url: `${site.url}/` },
+  ...(p.links.repo ? { codeRepository: p.links.repo } : {}),
+  ...(p.links.live ? { sameAs: p.links.live } : {}),
+  keywords: p.stack.join(', '),
+}
+---
+<Base title={`${p.name}: ${p.summary.split(/[.:]/)[0]} | Riyansh Diwan`} description={p.summary} path={`/work/${p.slug}`} current="work" jsonLd={[ld]}>
+  <article class="cs">
+    <header class="cs__head wrap">
+      <p><a class="link" href="/work">All work</a></p>
+      <h1 class="cs__title" style={`--chars: ${longest}`}>{p.name}</h1>
+      {p.aka && <p class="cs__aka muted">The product inside the repository is called {p.aka}.</p>}
+      <p class="lede cs__lede">{p.summary}</p>
+      <dl class="cs__meta">
+        <div><dt>Status</dt><dd>{p.status}</dd></div>
+        <div><dt>Year</dt><dd>{p.year}</dd></div>
+        {p.context && <div><dt>Context</dt><dd>{p.context}</dd></div>}
+        {p.team && <div><dt>Team</dt><dd>{p.team}</dd></div>}
+        <div class="cs__stack"><dt>Built with</dt><dd><ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
+      </dl>
+      <Links project={p} caseStudy={false} />
+      {p.liveNote && <p class="source">{p.liveNote}</p>}
+    </header>
+
+    <section class="cs__section wrap" aria-labelledby="proof">
+      <h2 id="proof" class="cs__h2">The evidence</h2>
+      <div>
+        <dl class="proof">{p.proof.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>
+        <p class="source">{p.proofSource}</p>
+      </div>
+    </section>
+
+    {p.figures[0] && (
+      <figure class="cs__lead wrap">
+        <div class="shot">
+          <Picture src={p.figures[0].src} alt={p.figures[0].alt} formats={['avif', 'webp']} widths={[640, 1000, 1400]} sizes="(min-width: 1440px) 1340px, 94vw" loading="eager" fetchpriority="high" />
+        </div>
+        <figcaption>{p.figures[0].caption}</figcaption>
+      </figure>
+    )}
+
+    <section class="cs__section wrap" aria-labelledby="what">
+      <h2 id="what" class="cs__h2">What it is</h2>
+      <div class="prose cs__prose">{p.intro.map((t) => <p>{t}</p>)}</div>
+    </section>
+
+    <section class="cs__section wrap" aria-labelledby="how">
+      <h2 id="how" class="cs__h2">{p.slug === 'backtest-honesty-checker' ? 'The seven checks' : 'How it works'}</h2>
+      <div>
+        <ol class="steps">
+          {p.how.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+        </ol>
+        {p.honest && <p class="honest"><strong>Limits.</strong> {p.honest}</p>}
+      </div>
+    </section>
+
+    {p.figures.length > 1 && (
+      <section class="cs__section cs__section--gallery wrap" aria-labelledby="gallery">
+        <h2 id="gallery" class="cs__h2">More from the build</h2>
+        <div class="gallery">
+          {p.figures.slice(1).map((f) => (
+            <figure class:list={[{ wide: f.wide }]}>
+              <div class="shot">
+                <Picture src={f.src} alt={f.alt} formats={['avif', 'webp']} widths={[560, 900, 1300]} sizes={f.wide ? '94vw' : '(min-width: 900px) 46vw, 94vw'} loading="lazy" />
+              </div>
+              <figcaption>{f.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="cs__next wrap" aria-label="Next project">
+      <a href={`/work/${next.slug}`}>
+        <span class="muted">Next project</span>
+        <span class="cs__next-name">{next.name}</span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .cs__head { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.25rem; }
+  .cs__title { font-size: min(clamp(3rem, 1.4rem + 7vw, 8.5rem), calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.86))); font-weight: 800; font-variation-settings: 'wdth' 125; letter-spacing: -0.035em; line-height: 0.9; margin-left: -0.04em; }
+  .cs__lede { max-width: 40ch; }
+  .cs__meta { display: grid; gap: 0.6rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+  .cs__meta dt { font-size: var(--step--1); color: var(--graphite); }
+  .cs__meta dd { font-weight: 560; }
+  .cs__stack { grid-column: 1 / -1; }
+  .cs__stack dd { margin-top: 0.35rem; }
+
+  .cs__section { display: grid; gap: 1.5rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--rule); }
+  .cs__h2 { font-size: var(--step-2); font-weight: 760; font-variation-settings: 'wdth' 110; letter-spacing: -0.02em; line-height: 1.05; }
+  @media (min-width: 960px) {
+    .cs__section { grid-template-columns: minmax(12rem, 0.42fr) minmax(0, 1fr); column-gap: 4rem; }
+  }
+  .cs__prose { font-size: var(--step-1); line-height: 1.5; }
+  .cs__lead { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+
+  .steps { list-style: none; counter-reset: step; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.25rem 1rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  .steps li::before { content: counter(step); grid-row: span 2; font-weight: 760; font-variant-numeric: tabular-nums; color: var(--cobalt); font-size: var(--step-1); line-height: 1.2; }
+  .steps h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.25; }
+  .steps p { color: var(--graphite); max-width: 62ch; }
+  .honest { margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--paper); border-left: 3px solid var(--cobalt); max-width: 62ch; }
+
+  .gallery { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .gallery .wide { grid-column: 1 / -1; }
+  @media (min-width: 960px) { .cs__section--gallery { grid-template-columns: 1fr; } }
+
+  .cs__next { border-top: 1px solid var(--ink); padding-block: 2.5rem 4rem; }
+  .cs__next a { display: grid; gap: 0.4rem; text-decoration: none; }
+  .cs__next-name { font-size: var(--step-4); font-weight: 800; font-variation-settings: 'wdth' 72; letter-spacing: -0.02em; line-height: 0.95; }
+  .cs__next a:hover .cs__next-name { color: var(--cobalt); }
+</style>

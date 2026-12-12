@@ -1,0 +1,28 @@
+---
+import { site } from '../data/projects'
+interface Props { current?: 'work' | 'about' | 'contact' }
+const { current } = Astro.props
+const items = [
+  { href: '/work', label: 'Work', key: 'work' },
+  { href: '/#about', label: 'About', key: 'about' },
+  { href: '/#contact', label: 'Contact', key: 'contact' },
+]
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="Riyansh Diwan, home">
+      <svg class="wordmark__mark" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="2.5" y="1.5" width="17" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <rect x="5.5" y="4.5" width="11" height="8.5" rx="1" fill="currentColor" />
+        <rect x="11" y="16" width="5" height="1.4" rx="0.7" fill="currentColor" />
+      </svg>
+      <span>Riyansh Diwan</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {items.map((i) => <li><a href={i.href} aria-current={current === i.key ? 'page' : undefined}>{i.label}</a></li>)}
+        <li class="nav__ext"><a href={site.github} rel="me">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

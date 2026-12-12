@@ -1,0 +1,184 @@
+---
+import { Picture } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import MacStage from '../components/MacStage.astro'
+import Links from '../components/Links.astro'
+import ContactForm from '../components/ContactForm.astro'
+import { featured, others, site } from '../data/projects'
+
+const toolbox = [
+  { area: 'Software', items: ['TypeScript', 'Python', 'Swift', 'Next.js', 'Astro', 'three.js', 'SQLite', 'Supabase'] },
+  { area: 'AI systems', items: ['MCP servers', 'ReAct agent loops', 'Hybrid retrieval', 'Local embeddings', 'Quantisation and evaluation'] },
+  { area: 'Hardware', items: ['KiCad', 'build123d CAD', 'ESP32 and RP2040', 'QMK firmware', 'SimpleFOC and CAN', '3D printing'] },
+  { area: 'Quant', items: ['Qlib', 'Walk-forward validation', 'Deflated Sharpe ratio', 'Paper trading'] },
+]
+---
+<Base title="Riyansh Diwan builds software, AI systems and hardware that show their working" path="/">
+  <section class="showcase wrap" aria-labelledby="hero-title">
+    <div class="showcase__copy">
+      <div class="hero">
+        <h1 id="hero-title" class="display">Riyansh<br />Diwan</h1>
+        <p class="lede">I build software, AI systems and hardware that show their working: memory for AI agents, a checker for trading backtests, a 3D-printed robot arm, and PAL, my own assistant.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#work">See the work</a>
+          <a class="btn btn--line" href="#contact">Get in touch</a>
+        </div>
+        <p class="hero__meta muted">Based in the UK. Open to work experience, hackathon teams and collaborations.</p>
+      </div>
+
+      <MacStage class="stage--inline" />
+
+      <div id="work" class="chapters">
+        <h2 class="visually-hidden">Selected work</h2>
+        {featured.map((p) => (
+          <article class="chapter" data-screen={p.featured!.screen} aria-labelledby={`c-${p.slug}`}>
+            <p class="chapter__area muted">{p.areas.join(' and ')}{p.context ? `, ${p.context}` : ''}</p>
+            <h3 id={`c-${p.slug}`} class="title">
+              <a href={`/work/${p.slug}`}>{p.name}</a>
+              {p.aka && <span class="chapter__aka">also called {p.aka}</span>}
+            </h3>
+            <p class="chapter__summary">{p.summary}</p>
+            <dl class="proof">
+              {p.proof.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
+            </dl>
+            <p class="source">{p.proofSource} Status: {p.status.toLowerCase()}.</p>
+            <Links project={p} />
+            {p.figures[0] && (
+              <figure class="chapter__figure">
+                <div class="shot">
+                  <Picture src={p.figures[0].src} alt={p.figures[0].alt} formats={['avif', 'webp']} widths={[480, 760, 1100]} sizes="(min-width: 1024px) 40vw, 92vw" loading="lazy" />
+                </div>
+                <figcaption>{p.figures[0].caption}</figcaption>
+              </figure>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+    <div class="showcase__stage" aria-hidden="true">
+      <div class="sticky"><MacStage class="stage--sticky" /></div>
+    </div>
+  </section>
+
+  <section class="more wrap" aria-labelledby="more-title">
+    <div class="section-head">
+      <h2 id="more-title" class="heading">More work</h2>
+      <p class="muted">Hackathon builds, hardware, research and tools. <a class="link" href="/work">Browse everything by area</a>.</p>
+    </div>
+    <ul class="index">
+      {others.map((p) => (
+        <li>
+          <a href={`/work/${p.slug}`} class="index__row">
+            <span class="index__name">{p.name}</span>
+            <span class="index__summary">{p.summary}</span>
+            <span class="index__status muted">{p.status}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="about" class="about wrap" aria-labelledby="about-title">
+    <h2 id="about-title" class="heading">About</h2>
+    <div class="about__body prose">
+      <p>I'm Riyansh Diwan, and I live in the UK. I write the software, design the circuit boards and model the parts myself, and I like projects that cross all three: an arm whose gearboxes are printed, a macropad that started as a KiCad schematic, an assistant that runs on free-tier infrastructure.</p>
+      <p>The habit that runs through all of it is showing the working. ClauseProof re-runs its decisions and compares hashes. The backtest checker exists to catch flattering results. VAULT publishes its accuracy against a baseline, and SOMA's spec sheet says what the arm cannot do. If a number appears on this site, it links back to the repo or demo it came from.</p>
+      <p>I'm looking for engineering work experience, hackathon teams and people to build with. If you work on hard technical problems, I'd like to hear from you.</p>
+    </div>
+    <div class="toolbox">
+      <h3 class="toolbox__title">What I use</h3>
+      <dl>
+        {toolbox.map((g) => (
+          <div>
+            <dt>{g.area}</dt>
+            <dd><ul class="chips">{g.items.map((i) => <li>{i}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="contact ink" aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div>
+        <h2 id="contact-title" class="heading">Get in touch</h2>
+        <p class="muted contact__lede">Work experience, hackathons, collaborations or questions about a project. The form comes straight to me.</p>
+        <ul class="contact__links">
+          <li><a class="link" href={site.github} rel="me">GitHub: Riyu-D1</a></li>
+          <li><a class="link" href={site.linkedin} rel="me">LinkedIn</a></li>
+        </ul>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .showcase { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: clamp(2.5rem, 7vh, 5rem) 2rem; display: grid; gap: 1.5rem; }
+  .hero .lede { max-width: 31ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero__meta { font-size: var(--step--1); }
+  .display { margin-left: -0.04em; }
+  .showcase__stage { display: none; }
+  :global(.stage--inline) { margin-inline: auto; width: min(100%, 520px); }
+  .showcase__copy > :global(.stage--inline) { aspect-ratio: 1 / 0.86; }
+  .showcase__copy > :global(.stage--inline) :global(.stage__poster) { object-fit: cover; object-position: 50% 88%; }
+
+  .chapters { display: grid; gap: clamp(4rem, 10vh, 7rem); padding-block: 3rem 6rem; }
+  .chapter { display: grid; gap: 1.1rem; align-content: start; }
+  .chapter__area { font-size: var(--step--1); }
+  .chapter h3 a { text-decoration: none; }
+  .chapter h3 a:hover { color: var(--cobalt); }
+  .chapter__aka { display: block; font-size: var(--step-0); font-weight: 500; font-variation-settings: 'wdth' 100; letter-spacing: 0; color: var(--graphite); margin-top: 0.6rem; }
+  .chapter__summary { font-size: var(--step-1); line-height: 1.4; max-width: 38ch; }
+  .chapter__figure { margin-top: 0.75rem; }
+
+  @media (min-width: 1024px) {
+    .showcase { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4.5rem); }
+    .showcase__stage { display: block; }
+    :global(.stage--inline) { display: none; }
+    .sticky { position: sticky; top: var(--header); height: calc(100svh - var(--header)); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+    .sticky :global(.stage--sticky) { width: 100%; height: 100%; aspect-ratio: auto; }
+    .hero { min-height: calc(100svh - var(--header)); align-content: center; padding-block: 2rem 4rem; }
+    .display { font-size: clamp(4.4rem, 8.6vw, 9.4rem); }
+    .chapters { gap: 0; padding-top: 0; }
+    .chapter { min-height: 100svh; align-content: center; padding-block: 12vh; }
+    .chapter__figure { max-width: 560px; }
+  }
+
+  .section-head { display: grid; gap: 0.75rem; margin-bottom: 2.25rem; max-width: 60ch; }
+  .more { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--rule); }
+  .index { list-style: none; border-top: 1px solid var(--ink); }
+  .index li { border-bottom: 1px solid var(--rule); }
+  .index__row { display: grid; gap: 0.35rem 2rem; padding-block: 1.1rem; text-decoration: none; transition: background-color 160ms; }
+  .index__name { font-size: var(--step-2); font-weight: 760; font-variation-settings: 'wdth' 80; letter-spacing: -0.015em; line-height: 1.05; }
+  .index__summary { max-width: 62ch; }
+  .index__status { font-size: var(--step--1); }
+  .index__row:hover .index__name { color: var(--cobalt); }
+  @media (min-width: 860px) {
+    .index__row { grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 2fr) minmax(9rem, 0.9fr); align-items: baseline; }
+    .index__status { text-align: right; }
+  }
+
+  .about { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--rule); display: grid; gap: 2.5rem; }
+  .about__body { font-size: var(--step-1); line-height: 1.5; }
+  .toolbox__title { font-size: var(--step-1); font-weight: 700; margin-bottom: 1rem; }
+  .toolbox dl { display: grid; gap: 1.1rem; }
+  .toolbox dl > div { display: grid; gap: 0.5rem; }
+  .toolbox dt { font-weight: 650; }
+  @media (min-width: 1024px) {
+    .about { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr); grid-template-areas: 'h b' '. t'; column-gap: 4rem; }
+    .about > h2 { grid-area: h; }
+    .about__body { grid-area: b; }
+    .toolbox { grid-area: t; }
+    .toolbox dl > div { grid-template-columns: 9rem 1fr; align-items: start; }
+  }
+
+  .contact { padding-block: clamp(4rem, 10vw, 8rem); }
+  .contact__grid { display: grid; gap: 2.5rem; }
+  .contact__lede { margin-top: 1rem; max-width: 40ch; font-size: var(--step-1); line-height: 1.45; }
+  .contact__links { list-style: none; margin-top: 1.5rem; display: grid; gap: 0.25rem; }
+  .contact__links a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 580; }
+  @media (min-width: 1024px) { .contact__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); column-gap: 4rem; } }
+</style>
