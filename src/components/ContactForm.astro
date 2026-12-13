@@ -33,20 +33,20 @@ const reasons = ['Work experience', 'Hackathon team', 'Collaboration', 'Somethin
   .field { display: grid; gap: 0.45rem; border: 0; padding: 0; margin: 0; min-width: 0; }
   label, legend { font-weight: 600; padding: 0; }
   input[type='text'], input[type='email'], textarea {
-    font: inherit; color: var(--ink); background: var(--paper);
+    font: inherit; color: var(--field-text); background: var(--field-bg);
     border: 1.5px solid transparent; border-radius: var(--radius);
     padding: 0.8rem 0.9rem; min-height: 48px; width: 100%;
   }
   textarea { resize: vertical; }
-  input:focus-visible, textarea:focus-visible { outline: 3px solid #8ea2ff; outline-offset: 2px; }
-  input:user-invalid, textarea:user-invalid { border-color: #ff8f8f; }
-  .hint { font-size: var(--step--1); color: #b4b6bd; }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--band-focus); outline-offset: 2px; }
+  input:user-invalid, textarea:user-invalid { border-color: var(--band-error); }
+  .hint { font-size: var(--step--1); color: var(--band-text-2); }
   .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
   .choice { position: relative; font-weight: 520; }
   .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .choice span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px; border: 1.5px solid #5d6068; transition: background-color 150ms, border-color 150ms, color 150ms; }
-  .choice input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-  .choice input:focus-visible + span { outline: 3px solid #8ea2ff; outline-offset: 2px; }
-  .btn--light { background: var(--paper); color: var(--ink); border-color: var(--paper); justify-self: start; }
-  .btn--light:hover { background: #a9b7ff; border-color: #a9b7ff; }
+  .choice span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px; border: 1.5px solid var(--band-text-2); transition: background-color 150ms, border-color 150ms, color 150ms; }
+  .choice input:checked + span { background: var(--band-text); color: var(--band-bg); border-color: var(--band-text); }
+  .choice input:focus-visible + span { outline: 3px solid var(--band-focus); outline-offset: 2px; }
+  .btn--light { background: var(--band-text); color: var(--band-bg); border-color: var(--band-text); justify-self: start; }
+  .btn--light:hover { background: var(--band-accent); border-color: var(--band-accent); color: var(--band-bg); }
 </style>

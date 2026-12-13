@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro'
 import MacStage from '../components/MacStage.astro'
 import Links from '../components/Links.astro'
 import ContactForm from '../components/ContactForm.astro'
+import ProjectGrid from '../components/ProjectGrid.astro'
 import { featured, others, site } from '../data/projects'
 
 const toolbox = [
@@ -14,8 +15,9 @@ const toolbox = [
 ]
 ---
 <Base title="Riyansh Diwan builds software, AI systems and hardware that show their working" path="/">
-  <section class="showcase wrap" aria-labelledby="hero-title">
-    <div class="showcase__copy">
+  <section class="showcase" aria-labelledby="hero-title">
+    <div class="showcase__layer" aria-hidden="true"><MacStage class="stage--sticky" /></div>
+    <div class="wrap showcase__copy">
       <div class="hero">
         <h1 id="hero-title" class="display">Riyansh<br />Diwan</h1>
         <p class="lede">I build software, AI systems and hardware that show their working: memory for AI agents, a checker for trading backtests, a 3D-printed robot arm, and PAL, my own assistant.</p>
@@ -55,9 +57,6 @@ const toolbox = [
         ))}
       </div>
     </div>
-    <div class="showcase__stage" aria-hidden="true">
-      <div class="sticky"><MacStage class="stage--sticky" /></div>
-    </div>
   </section>
 
   <section class="more wrap" aria-labelledby="more-title">
@@ -65,17 +64,7 @@ const toolbox = [
       <h2 id="more-title" class="heading">More work</h2>
       <p class="muted">Hackathon builds, hardware, research and tools. <a class="link" href="/work">Browse everything by area</a>.</p>
     </div>
-    <ul class="index">
-      {others.map((p) => (
-        <li>
-          <a href={`/work/${p.slug}`} class="index__row">
-            <span class="index__name">{p.name}</span>
-            <span class="index__summary">{p.summary}</span>
-            <span class="index__status muted">{p.status}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <ProjectGrid projects={others} name="home-area" headingLevel={3} />
   </section>
 
   <section id="about" class="about wrap" aria-labelledby="about-title">
@@ -114,32 +103,46 @@ const toolbox = [
 </Base>
 
 <style>
-  .showcase { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .showcase { position: relative; }
+  .showcase__layer { display: none; }
   .hero { padding-block: clamp(2.5rem, 7vh, 5rem) 2rem; display: grid; gap: 1.5rem; }
   .hero .lede { max-width: 31ch; }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .hero__meta { font-size: var(--step--1); }
   .display { margin-left: -0.04em; }
-  .showcase__stage { display: none; }
-  :global(.stage--inline) { margin-inline: auto; width: min(100%, 520px); }
-  .showcase__copy > :global(.stage--inline) { aspect-ratio: 1 / 0.86; }
-  .showcase__copy > :global(.stage--inline) :global(.stage__poster) { object-fit: cover; object-position: 50% 88%; }
+  :global(.stage--inline) { margin-inline: auto; width: min(100%, 520px); aspect-ratio: 1 / 1; }
+  :global(.stage--inline) :global(.stage__poster) { object-fit: contain; }
 
   .chapters { display: grid; gap: clamp(4rem, 10vh, 7rem); padding-block: 3rem 6rem; }
   .chapter { display: grid; gap: 1.1rem; align-content: start; }
   .chapter__area { font-size: var(--step--1); }
   .chapter h3 a { text-decoration: none; }
-  .chapter h3 a:hover { color: var(--cobalt); }
-  .chapter__aka { display: block; font-size: var(--step-0); font-weight: 500; font-variation-settings: 'wdth' 100; letter-spacing: 0; color: var(--graphite); margin-top: 0.6rem; }
+  .chapter h3 a:hover { color: var(--accent); }
+  .chapter__aka { display: block; font-size: var(--step-0); font-weight: 500; font-variation-settings: 'wdth' 100; letter-spacing: 0; color: var(--text-2); margin-top: 0.6rem; }
   .chapter__summary { font-size: var(--step-1); line-height: 1.4; max-width: 38ch; }
   .chapter__figure { margin-top: 0.75rem; }
 
   @media (min-width: 1024px) {
-    .showcase { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4.5rem); }
-    .showcase__stage { display: block; }
+    .showcase__layer {
+      display: block;
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      margin-bottom: 0;
+      z-index: 0;
+      pointer-events: none;
+      width: 100%;
+    }
+    .showcase__layer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 85%, transparent), transparent 55%);
+    }
+    .showcase__copy { position: relative; z-index: 1; margin-top: -100svh; }
     :global(.stage--inline) { display: none; }
-    .sticky { position: sticky; top: var(--header); height: calc(100svh - var(--header)); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
-    .sticky :global(.stage--sticky) { width: 100%; height: 100%; aspect-ratio: auto; }
+    .hero, .chapters { width: 46%; }
     .hero { min-height: calc(100svh - var(--header)); align-content: center; padding-block: 2rem 4rem; }
     .display { font-size: clamp(4.4rem, 8.6vw, 9.4rem); }
     .chapters { gap: 0; padding-top: 0; }
@@ -149,17 +152,6 @@ const toolbox = [
 
   .section-head { display: grid; gap: 0.75rem; margin-bottom: 2.25rem; max-width: 60ch; }
   .more { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--rule); }
-  .index { list-style: none; border-top: 1px solid var(--ink); }
-  .index li { border-bottom: 1px solid var(--rule); }
-  .index__row { display: grid; gap: 0.35rem 2rem; padding-block: 1.1rem; text-decoration: none; transition: background-color 160ms; }
-  .index__name { font-size: var(--step-2); font-weight: 760; font-variation-settings: 'wdth' 80; letter-spacing: -0.015em; line-height: 1.05; }
-  .index__summary { max-width: 62ch; }
-  .index__status { font-size: var(--step--1); }
-  .index__row:hover .index__name { color: var(--cobalt); }
-  @media (min-width: 860px) {
-    .index__row { grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 2fr) minmax(9rem, 0.9fr); align-items: baseline; }
-    .index__status { text-align: right; }
-  }
 
   .about { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--rule); display: grid; gap: 2.5rem; }
   .about__body { font-size: var(--step-1); line-height: 1.5; }

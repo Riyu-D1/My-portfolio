@@ -1,0 +1,262 @@
+[
+  {
+    "page": "/",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0.007259764285408093,
+    "steps": 33,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/home-540-light.jpg"
+  },
+  {
+    "page": "/",
+    "width": 540,
+    "height": 720,
+    "theme": "dark",
+    "issues": [],
+    "maxCls": 0.007259764285408093,
+    "steps": 33,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/home-540-dark.jpg"
+  },
+  {
+    "page": "/work",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0.0004073189943415638,
+    "steps": 22,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-540-light.jpg"
+  },
+  {
+    "page": "/work",
+    "width": 540,
+    "height": 720,
+    "theme": "dark",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 22,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-540-dark.jpg"
+  },
+  {
+    "page": "/work/agenticbar",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 4,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-agenticbar-540-light.jpg"
+  },
+  {
+    "page": "/work/apsis",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 7,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-apsis-540-light.jpg"
+  },
+  {
+    "page": "/work/autowsp",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 6,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-autowsp-540-light.jpg"
+  },
+  {
+    "page": "/work/backtest-honesty-checker",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 7,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-backtest-honesty-checker-540-light.jpg"
+  },
+  {
+    "page": "/work/clauseproof",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 8,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-clauseproof-540-light.jpg"
+  },
+  {
+    "page": "/work/commitguard",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 7,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-commitguard-540-light.jpg"
+  },
+  {
+    "page": "/work/day-five",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 8,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-day-five-540-light.jpg"
+  },
+  {
+    "page": "/work/hackpad",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 8,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-hackpad-540-light.jpg"
+  },
+  {
+    "page": "/work/homeos",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 5,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-homeos-540-light.jpg"
+  },
+  {
+    "page": "/work/mirage",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 4,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-mirage-540-light.jpg"
+  },
+  {
+    "page": "/work/pal",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 6,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-pal-540-light.jpg"
+  },
+  {
+    "page": "/work/pcb-keychain",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 5,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-pcb-keychain-540-light.jpg"
+  },
+  {
+    "page": "/work/pcbai",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 6,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-pcbai-540-light.jpg"
+  },
+  {
+    "page": "/work/quant-research",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 5,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-quant-research-540-light.jpg"
+  },
+  {
+    "page": "/work/santa-protocol",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 5,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-santa-protocol-540-light.jpg"
+  },
+  {
+    "page": "/work/soma",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 9,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-soma-540-light.jpg"
+  },
+  {
+    "page": "/work/studynet",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 4,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-studynet-540-light.jpg"
+  },
+  {
+    "page": "/work/vault",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 8,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-vault-540-light.jpg"
+  },
+  {
+    "page": "/work/vault",
+    "width": 540,
+    "height": 720,
+    "theme": "dark",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 8,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-vault-540-dark.jpg"
+  },
+  {
+    "page": "/work/vitalquant",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 6,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/work-vitalquant-540-light.jpg"
+  },
+  {
+    "page": "/thanks",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 2,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/thanks-540-light.jpg"
+  },
+  {
+    "page": "/this-page-does-not-exist",
+    "width": 540,
+    "height": 720,
+    "theme": "light",
+    "issues": [],
+    "maxCls": 0,
+    "steps": 2,
+    "sheet": "docs/rebuild/shots/fix-1/sweep/404-540-light.jpg"
+  }
+]

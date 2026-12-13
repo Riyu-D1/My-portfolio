@@ -7,7 +7,7 @@ const pic = (file: string) => {
   return mod.default
 }
 
-export type Area = 'AI' | 'Quant' | 'Hardware' | 'Tools'
+export type Area = 'Software' | 'AI' | 'Hardware' | 'Hackathon'
 export type Screen = 'vault' | 'backtest' | 'soma' | 'pal' | 'clauseproof'
 
 export interface Figure { src: ImageMetadata; alt: string; caption: string; wide?: boolean }
@@ -27,12 +27,14 @@ export interface Project {
   links: { live?: string; repo?: string; more?: { label: string; href: string }[] }
   liveNote?: string
   proof: Proof[]
-  proofSource: string
+  proofSource?: string
   intro: string[]
   how: Step[]
   honest?: string
   figures: Figure[]
   featured?: { screen: Screen; order: number }
+  /** Short card only: no case-study page; the card links to `links.repo` or `links.live` (or nowhere). */
+  thin?: boolean
 }
 
 const gh = (repo: string) => `https://github.com/Riyu-D1/${repo}`
@@ -42,7 +44,7 @@ export const projects: Project[] = [
     slug: 'vault',
     name: 'VAULT',
     aka: 'Engram',
-    areas: ['AI'],
+    areas: ['AI', 'Software'],
     summary: 'A local-first memory layer for AI agents. Your notes stay plain Markdown; agents get answers without reading whole files.',
     status: 'Open source, MIT',
     year: '2026',
@@ -76,7 +78,7 @@ export const projects: Project[] = [
   {
     slug: 'backtest-honesty-checker',
     name: 'Backtest Honesty Checker',
-    areas: ['Quant', 'Tools'],
+    areas: ['Software'],
     summary: 'Upload a trading backtest and seven fixed checks give it a 0 to 100 evidence score, with a plain reason for each.',
     status: 'Live beta, invite waitlist',
     year: '2026',
@@ -145,7 +147,7 @@ export const projects: Project[] = [
   {
     slug: 'pal',
     name: 'PAL',
-    areas: ['AI', 'Tools'],
+    areas: ['AI', 'Software'],
     summary: 'My own self-hosted AI assistant. It lives in Discord, runs on free-tier infrastructure and asks before it touches my accounts.',
     status: 'Open source, MIT',
     year: '2026',
@@ -175,7 +177,7 @@ export const projects: Project[] = [
   {
     slug: 'clauseproof',
     name: 'ClauseProof',
-    areas: ['AI', 'Tools'],
+    areas: ['Software', 'Hackathon'],
     summary: 'Transaction-monitoring alert triage that gives the same answer every time, quoting the policy and the evidence it relied on.',
     status: 'Hackathon build, live demo',
     year: '2026',
@@ -298,7 +300,7 @@ export const projects: Project[] = [
   {
     slug: 'quant-research',
     name: 'Quant research',
-    areas: ['Quant'],
+    areas: ['Software', 'AI'],
     summary: 'Trying to beat the public Microsoft Qlib benchmark on risk-adjusted, out-of-sample metrics, under rules written to stop me fooling myself.',
     status: 'Ongoing research, paper trading only',
     year: '2026',
@@ -324,7 +326,7 @@ export const projects: Project[] = [
   {
     slug: 'commitguard',
     name: 'CommitGuard',
-    areas: ['AI', 'Tools'],
+    areas: ['AI', 'Software', 'Hackathon'],
     summary: 'A finance brain in Slack that catches spend, payment and pricing commitments that break policy, citing exactly which rule they break.',
     status: 'Hackathon build',
     year: '2026',
@@ -355,7 +357,7 @@ export const projects: Project[] = [
   {
     slug: 'mirage',
     name: 'MIRAGE',
-    areas: ['AI', 'Tools'],
+    areas: ['Software', 'Hackathon'],
     summary: 'Merchant forensics for payment compliance: does a shop show reviewers a different storefront from real buyers, or try to manipulate the AI checking it?',
     status: 'Hackathon build',
     year: '2026',
@@ -381,7 +383,7 @@ export const projects: Project[] = [
   {
     slug: 'apsis',
     name: 'Apsis',
-    areas: ['Tools'],
+    areas: ['Software'],
     summary: 'A deep-work timer driven by live NASA data, with four mission modes, procedural audio and a three.js flight deck.',
     status: 'Live',
     year: '2026',
@@ -411,7 +413,7 @@ export const projects: Project[] = [
   {
     slug: 'santa-protocol',
     name: 'Santa Protocol',
-    areas: ['AI'],
+    areas: ['AI', 'Hackathon'],
     summary: 'A multi-agent Secret Santa that runs entirely in iMessage, from joining and matching to the reveal.',
     status: 'Hackathon build, live',
     year: '2026',
@@ -439,7 +441,7 @@ export const projects: Project[] = [
   {
     slug: 'agenticbar',
     name: 'AgenticBAR',
-    areas: ['Tools'],
+    areas: ['Software'],
     summary: 'Devin CLI sessions on the MacBook Touch Bar: one tray button that expands into live sessions and Allow, Always or Reject approvals.',
     status: 'Open source, MIT',
     year: '2026',
@@ -489,12 +491,165 @@ export const projects: Project[] = [
       { src: pic('pcbai-3d.png'), alt: 'PCBai 3D preview of a generated board', caption: '3D preview.' },
     ],
   },
+  {
+    slug: 'vitalquant',
+    name: 'VitalQuant',
+    areas: ['Hardware', 'AI'],
+    summary: 'A concept for a wearable that looks for the earliest signs of sepsis using optical sensing and patient-specific baselines. A research concept with a public site, not a medical device.',
+    status: 'Research concept, live site',
+    year: '2026',
+    stack: ['Optical sensing concept', 'PPG signal quality', 'Patient-specific baselines', 'Web'],
+    links: { live: 'https://vitalquant.tech/' },
+    proof: [],
+    intro: [
+      'Sepsis can progress before the clinical picture is clear. VitalQuant explores whether continuous optical telemetry, a signal-quality index and patient-specific baselines could surface its earliest physiological signature.',
+      'The public site explains the sensing model, the signal pipeline, the hardware direction and how alerts would reach clinicians. It is an early research concept: it is not a medical device, has no clinical clearance and makes no diagnostic claims here.',
+    ],
+    how: [
+      { title: 'Sense', text: 'Squeezed-light photonics, multi-wavelength spectroscopy and continuous PPG, as set out on the concept site.' },
+      { title: 'Qualify', text: 'A signal-quality index decides which readings are trustworthy before anything is interpreted.' },
+      { title: 'Compare', text: 'Readings are compared with the patient\'s own baseline rather than a population average, feeding real-time alerts.' },
+    ],
+    honest: 'A concept, not a validated product. Nothing here has been clinically tested.',
+    figures: [
+      { src: pic('vitalquant-hero.webp'), alt: 'VitalQuant site hero reading "Detecting sepsis before symptoms appear"', caption: 'The public concept site.' },
+      { src: pic('vitalquant-middle.webp'), alt: 'VitalQuant product-model section with hardware renders', caption: 'Product model and hardware direction.' },
+      { src: pic('vitalquant-lower.webp'), alt: 'VitalQuant pattern-recognition and hospital integration sections', caption: 'Pattern recognition and where it would sit in a hospital.' },
+    ],
+  },
+  {
+    slug: 'day-five',
+    name: 'Day Five',
+    areas: ['Software', 'Hackathon'],
+    summary: 'An offline planning stress test. Build a check-in plan for one fictional older neighbour, freeze her street 1,000 times, and see who is still unvisited on Day Five.',
+    status: 'Hackathon entry',
+    year: '2026',
+    context: 'Hackstead Winterfest',
+    team: 'Solo',
+    stack: ['HTML, CSS and JavaScript modules', 'Canvas 2D', 'Seeded Monte Carlo', 'Service worker', 'Open-Meteo and postcodes.io'],
+    links: { repo: gh('cold-snap-helper') },
+    proof: [
+      { value: '1,000', label: 'seeded simulations per policy, run in the browser' },
+      { value: '40.4% → 6.7%', label: 'left unvisited when checks stop at the thaw, against continuing to Day Five, across 270 simulated cold snaps where Mrs A needs a visit (modelled)' },
+      { value: '48', label: 'households on the bundled fictional street' },
+    ],
+    proofSource: 'From the cold-snap-helper README and its Devpost screenshots. Every number in the app is labelled sample, modelled, live or official.',
+    intro: [
+      'You choose check-in times and channels, an escalation order and how many visits a day are possible. The app then runs the same freeze under two policies: stop checking when the thaw arrives, or keep checking to Day Five. Both runs share the same street, weather, seed and failure streams, so only the policy changes.',
+      'It says plainly that it is a planning stress test, not a prediction about any person or street. It works offline after the first load and prints a one-page fridge calendar with blanks for real names. The repository is called cold-snap-helper.',
+    ],
+    how: [
+      { title: 'Plan', text: 'Plain-English choices a neighbour or volunteer organiser could actually make.' },
+      { title: 'Simulate', text: 'A deterministic seeded Monte Carlo engine with paired random-number streams, so the A/B comparison is fair.' },
+      { title: 'Explain', text: 'Ranked failure modes and one transparent weakest-link change, applied and re-run so the difference is shown honestly.' },
+      { title: 'Print', text: 'A one-page A4 calendar with check days and an escalation ladder.' },
+    ],
+    honest: 'The December 2022 mode replays reconstructed ERA5 weather with modelled households. It is not scored against real outcomes.',
+    figures: [
+      { src: pic('dayfive-thumbnail.jpg'), alt: 'Day Five app beside a result card reading 33.7% fewer left unvisited', caption: 'The street and the paired result, from the repo\'s Devpost screenshots.' },
+      { src: pic('dayfive-paired-result.jpg'), alt: 'Day Five paired A/B result on a phone-sized screen', caption: 'Paired A/B result on a phone.' },
+    ],
+  },
+  {
+    slug: 'homeos',
+    name: 'HOMEos',
+    areas: ['Software'],
+    summary: 'A native Swift smart-home core that turns an old iPad mini 4 into a controller for Tapo, Hive and Ring, with no server or bridge.',
+    status: 'In development, backend core only',
+    year: '2026',
+    stack: ['Swift', 'Swift Package Manager', 'SQLite (GRDB)', 'Keychain', 'iPadOS 15'],
+    links: { repo: gh('HOMEos') },
+    proof: [
+      { value: '58', label: 'tests in 14 suites passing locally in the latest progress log' },
+      { value: '0', label: 'servers or bridges. Every integration runs inside the iPad app.' },
+      { value: '2 GB', label: 'of RAM on the target iPad mini 4 (A8, iPadOS 15)' },
+    ],
+    proofSource: 'From the HOMEos README, architecture document and progress log.',
+    intro: [
+      'The core is a Swift package that talks to TP-Link Tapo devices over the local network and to the Hive and Ring cloud services. It uses Home Assistant\'s integrations as a behavioural reference, without running or embedding Home Assistant.',
+      'Credentials stay in the Keychain and never reach SQLite, logs or AI prompts. Features an ecosystem cannot offer without a server, such as Ring live view, are shown as unavailable instead of faked.',
+    ],
+    how: [
+      { title: 'Adapt', text: 'Clean-room Swift adapters for Tapo, Hive and Ring, each with honest health states.' },
+      { title: 'Validate', text: 'A homecore-cli harness records live-account traffic through a sanitiser that strips credentials and identifiers before anything is written.' },
+      { title: 'Package', text: 'A minimal diagnostics shell builds as an unsigned IPA for TrollStore.' },
+    ],
+    honest: 'The SwiftUI frontend is not built yet, and installation on a physical iPad is still unverified.',
+    figures: [],
+  },
+  {
+    slug: 'studynet',
+    name: 'StudyNet',
+    aka: 'Cognara',
+    areas: ['Software', 'AI'],
+    summary: 'An AI study assistant that turns notes, uploaded files and YouTube videos into summaries, flashcards and quizzes.',
+    status: 'Live',
+    year: '2025',
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'Google Generative AI SDK', 'Radix UI'],
+    links: { live: 'https://studynet-learn.netlify.app/', repo: gh('cognara') },
+    proof: [],
+    intro: [
+      'StudyNet is the live name; the repository is called cognara. It generates concise summaries, flashcards and study material, with OAuth sign-in through Supabase.',
+      'The repo\'s feature notes list an AI chat assistant, YouTube video analysis, file-upload processing, and generated notes, flashcards and quizzes with explanations.',
+    ],
+    how: [
+      { title: 'Bring material', text: 'Notes, an uploaded document or a YouTube link.' },
+      { title: 'Generate', text: 'Summaries, flashcard sets and quiz questions with explanations.' },
+      { title: 'Keep it', text: 'Supabase handles sign-in and sync across devices, with local storage when Supabase is not configured.' },
+    ],
+    figures: [],
+  },
+  {
+    slug: 'smartcv',
+    name: 'SmartCV',
+    areas: ['Software', 'AI'],
+    summary: 'An ATS-aware résumé tool, listed as a beta on the previous version of this site. No public link yet.',
+    status: 'Beta, no public link',
+    year: '2025',
+    stack: [],
+    links: {},
+    proof: [],
+    intro: [],
+    how: [],
+    figures: [],
+    thin: true,
+  },
+  {
+    slug: 'custom-keyboard',
+    name: 'Custom keyboard',
+    areas: ['Hardware'],
+    summary: 'A public repository set aside for a custom keyboard. Only a placeholder README so far; the Hackpad is the finished keyboard-style build.',
+    status: 'Repository created, nothing published yet',
+    year: '2026',
+    stack: [],
+    links: { repo: gh('custom-keyboard') },
+    proof: [],
+    intro: [],
+    how: [],
+    figures: [],
+    thin: true,
+  },
+  {
+    slug: 'this-site',
+    name: 'This site',
+    areas: ['Software'],
+    summary: 'Static Astro pages, a procedural three.js Macintosh whose 1-bit screen shows each project\'s evidence, and a still image on phones.',
+    status: 'Open source',
+    year: '2026',
+    stack: ['Astro', 'TypeScript', 'three.js'],
+    links: { repo: gh('My-portfolio') },
+    proof: [],
+    intro: [],
+    how: [],
+    figures: [],
+    thin: true,
+  },
 ]
 
 export const featured = projects.filter((p) => p.featured).sort((a, b) => a.featured!.order - b.featured!.order)
 export const others = projects.filter((p) => !p.featured)
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug)
-export const areas: Area[] = ['AI', 'Quant', 'Hardware', 'Tools']
+export const areas: Area[] = ['Software', 'AI', 'Hardware', 'Hackathon']
 
 export const site = {
   name: 'Riyansh Diwan',

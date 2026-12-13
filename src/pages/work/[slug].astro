@@ -5,10 +5,10 @@ import Links from '../../components/Links.astro'
 import { featured, others, projects, site, type Project } from '../../data/projects'
 
 export function getStaticPaths() {
-  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }))
+  return projects.filter((p) => !p.thin).map((p) => ({ params: { slug: p.slug }, props: { project: p } }))
 }
 const { project: p } = Astro.props as { project: Project }
-const order = [...featured, ...others]
+const order = [...featured, ...others].filter((p) => !p.thin)
 const longest = Math.max(...p.name.split(/\s+/).map((w) => w.length))
 const next = order[(order.findIndex((x) => x.slug === p.slug) + 1) % order.length]
 const ld = {
@@ -41,13 +41,15 @@ const ld = {
       {p.liveNote && <p class="source">{p.liveNote}</p>}
     </header>
 
-    <section class="cs__section wrap" aria-labelledby="proof">
-      <h2 id="proof" class="cs__h2">The evidence</h2>
-      <div>
-        <dl class="proof">{p.proof.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>
-        <p class="source">{p.proofSource}</p>
-      </div>
-    </section>
+    {p.proof.length > 0 && (
+      <section class="cs__section wrap" aria-labelledby="proof">
+        <h2 id="proof" class="cs__h2">The evidence</h2>
+        <div>
+          <dl class="proof">{p.proof.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>
+          {p.proofSource && <p class="source">{p.proofSource}</p>}
+        </div>
+      </section>
+    )}
 
     {p.figures[0] && (
       <figure class="cs__lead wrap">
@@ -63,15 +65,17 @@ const ld = {
       <div class="prose cs__prose">{p.intro.map((t) => <p>{t}</p>)}</div>
     </section>
 
-    <section class="cs__section wrap" aria-labelledby="how">
-      <h2 id="how" class="cs__h2">{p.slug === 'backtest-honesty-checker' ? 'The seven checks' : 'How it works'}</h2>
-      <div>
-        <ol class="steps">
-          {p.how.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
-        </ol>
-        {p.honest && <p class="honest"><strong>Limits.</strong> {p.honest}</p>}
-      </div>
-    </section>
+    {p.how.length > 0 && (
+      <section class="cs__section wrap" aria-labelledby="how">
+        <h2 id="how" class="cs__h2">{p.slug === 'backtest-honesty-checker' ? 'The seven checks' : 'How it works'}</h2>
+        <div>
+          <ol class="steps">
+            {p.how.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+          </ol>
+          {p.honest && <p class="honest"><strong>Limits.</strong> {p.honest}</p>}
+        </div>
+      </section>
+    )}
 
     {p.figures.length > 1 && (
       <section class="cs__section cs__section--gallery wrap" aria-labelledby="gallery">
@@ -103,7 +107,7 @@ const ld = {
   .cs__title { font-size: min(clamp(3rem, 1.4rem + 7vw, 8.5rem), calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.86))); font-weight: 800; font-variation-settings: 'wdth' 125; letter-spacing: -0.035em; line-height: 0.9; margin-left: -0.04em; }
   .cs__lede { max-width: 40ch; }
   .cs__meta { display: grid; gap: 0.6rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); border-top: 1px solid var(--rule); padding-top: 1.25rem; }
-  .cs__meta dt { font-size: var(--step--1); color: var(--graphite); }
+  .cs__meta dt { font-size: var(--step--1); color: var(--text-2); }
   .cs__meta dd { font-weight: 560; }
   .cs__stack { grid-column: 1 / -1; }
   .cs__stack dd { margin-top: 0.35rem; }
@@ -118,17 +122,17 @@ const ld = {
 
   .steps { list-style: none; counter-reset: step; display: grid; gap: 0; border-top: 1px solid var(--rule); }
   .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.25rem 1rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
-  .steps li::before { content: counter(step); grid-row: span 2; font-weight: 760; font-variant-numeric: tabular-nums; color: var(--cobalt); font-size: var(--step-1); line-height: 1.2; }
+  .steps li::before { content: counter(step); grid-row: span 2; font-weight: 760; font-variant-numeric: tabular-nums; color: var(--accent); font-size: var(--step-1); line-height: 1.2; }
   .steps h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.25; }
-  .steps p { color: var(--graphite); max-width: 62ch; }
-  .honest { margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--paper); border-left: 3px solid var(--cobalt); max-width: 62ch; }
+  .steps p { color: var(--text-2); max-width: 62ch; }
+  .honest { margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--surface); border-left: 3px solid var(--accent); max-width: 62ch; }
 
   .gallery { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
   .gallery .wide { grid-column: 1 / -1; }
   @media (min-width: 960px) { .cs__section--gallery { grid-template-columns: 1fr; } }
 
-  .cs__next { border-top: 1px solid var(--ink); padding-block: 2.5rem 4rem; }
+  .cs__next { border-top: 1px solid var(--text); padding-block: 2.5rem 4rem; }
   .cs__next a { display: grid; gap: 0.4rem; text-decoration: none; }
   .cs__next-name { font-size: var(--step-4); font-weight: 800; font-variation-settings: 'wdth' 72; letter-spacing: -0.02em; line-height: 0.95; }
-  .cs__next a:hover .cs__next-name { color: var(--cobalt); }
+  .cs__next a:hover .cs__next-name { color: var(--accent); }
 </style>

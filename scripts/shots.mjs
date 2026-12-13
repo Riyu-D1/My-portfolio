@@ -7,6 +7,7 @@ import { pages, slugOf } from './pages.mjs'
 const base = process.env.BASE || 'http://localhost:4322'
 const out = 'docs/rebuild/shots'
 fs.mkdirSync(out, { recursive: true })
+for (const f of fs.readdirSync(out)) if (/^(desktop|mobile)-.*\.jpg$/.test(f)) fs.rmSync(`${out}/${f}`)
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'] })
 
 const settle = async (page) => {

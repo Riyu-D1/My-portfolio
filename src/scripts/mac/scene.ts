@@ -3,15 +3,21 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { buildCord, buildKeyboard, buildMac, buildMouse, contactShadow, createMaterials, MAC, SCREEN } from './model'
 import { animated, paint, SCREEN_H, SCREEN_W, type ScreenId } from './screen'
 
-interface Pose { az: number; el: number; dist: number; ty: number; tx: number }
+interface Pose { az: number; el: number }
+interface CameraFit { dist: number; sx: number; sy: number }
+type CameraState = Pose & CameraFit
+interface Region { x: [number, number]; y: [number, number] }
 const POSES: Record<ScreenId, Pose> = {
-  hello: { az: -24, el: 9, dist: 16.5, ty: 1.55, tx: 0.55 },
-  vault: { az: -14, el: 4, dist: 8.8, ty: 2.22, tx: 0 },
-  backtest: { az: 13, el: 5, dist: 8.8, ty: 2.22, tx: 0 },
-  soma: { az: 30, el: 13, dist: 15, ty: 1.55, tx: 0.45 },
-  pal: { az: -21, el: 7, dist: 9.4, ty: 2.15, tx: 0 },
-  clauseproof: { az: 3, el: 3, dist: 8.3, ty: 2.24, tx: 0 },
+  hello: { az: -24, el: 9 },
+  vault: { az: -14, el: 4 },
+  backtest: { az: 13, el: 5 },
+  soma: { az: 30, el: 13 },
+  pal: { az: -21, el: 7 },
+  clauseproof: { az: 3, el: 3 },
 }
+const HERO_REGION: Region = { x: [0.02, 0.94], y: [-0.86, 0.72] }
+const CLOSE_REGION: Region = { x: [-0.12, 0.95], y: [-0.9, 0.74] }
+const POSTER_REGION: Region = { x: [-0.9, 0.9], y: [-0.9, 0.9] }
 
 const vert = /* glsl */ `
 varying vec2 vUv;
@@ -112,8 +118,8 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
   key.position.set(-7, 9.5, 6)
   key.castShadow = true
   key.shadow.mapSize.set(2048, 2048)
-  key.shadow.camera.left = -5; key.shadow.camera.right = 5
-  key.shadow.camera.top = 5; key.shadow.camera.bottom = -5
+  key.shadow.camera.left = -4.8; key.shadow.camera.right = 4.8
+  key.shadow.camera.top = 4.8; key.shadow.camera.bottom = -4.8
   key.shadow.camera.near = 2; key.shadow.camera.far = 25
   key.shadow.radius = 9
   key.shadow.blurSamples = 16
@@ -122,45 +128,68 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
   const rim = new THREE.DirectionalLight('#dfe6ff', 0.55)
   rim.position.set(7, 5, -6)
   scene.add(rim)
-  scene.add(new THREE.HemisphereLight('#f4f3ee', '#9d978a', 0.22))
+  const hemi = new THREE.HemisphereLight('#f4f3ee', '#9d978a', 0.22)
+  scene.add(hemi)
 
   const mats = createMaterials()
+  const fitObjects: THREE.Object3D[] = []
   const mac = buildMac(mats)
   scene.add(mac)
+  fitObjects.push(mac)
   await pause()
   const kb = buildKeyboard(mats)
   kb.position.set(0.15, 0, MAC.D / 2 + 1.35)
   kb.rotation.y = -0.05
   scene.add(kb)
+  fitObjects.push(kb)
   const mouse = buildMouse(mats)
   mouse.position.set(2.2, 0, MAC.D / 2 + 1.2)
   mouse.rotation.y = -0.16
   scene.add(mouse)
-  scene.add(buildCord([
+  fitObjects.push(mouse)
+  const mouseCord = buildCord([
     new THREE.Vector3(2.15, 0.06, MAC.D / 2 + 0.7),
     new THREE.Vector3(1.95, 0.03, MAC.D / 2 + 0.2),
     new THREE.Vector3(1.75, 0.03, -0.4),
     new THREE.Vector3(1.05, 0.03, -MAC.D / 2 - 0.25),
     new THREE.Vector3(0.7, 0.35, -MAC.D / 2 - 0.05),
-  ], mats))
-  scene.add(buildCord([
+  ], mats)
+  scene.add(mouseCord)
+  fitObjects.push(mouseCord)
+  const keyboardCord = buildCord([
     new THREE.Vector3(-0.9, 0.14, MAC.D / 2 + 0.64),
     new THREE.Vector3(-1.05, 0.025, MAC.D / 2 + 0.42),
     new THREE.Vector3(-1.4, 0.025, MAC.D / 2 + 0.28),
     new THREE.Vector3(-1.35, 0.025, MAC.D / 2 + 0.08),
     new THREE.Vector3(-0.95, 0.03, MAC.D / 2 + 0.06),
     new THREE.Vector3(-0.85, 0.24, MAC.D / 2 + 0.01),
-  ], mats, 30))
+  ], mats, 30)
+  scene.add(keyboardCord)
+  fitObjects.push(keyboardCord)
   await pause()
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(11, 11), new THREE.ShadowMaterial({ opacity: 0.16, color: '#2a261c' }))
+  const floorMat = new THREE.ShadowMaterial({ opacity: 0.16, color: '#2a261c' })
+  floorMat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vFloorUv;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvFloorUv = uv;')
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vFloorUv;')
+      .replace('gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );', 'float floorFade = 1.0 - smoothstep(0.12, 0.29, length(vFloorUv - 0.5));\n\tgl_FragColor = vec4( color, opacity * floorFade * ( 1.0 - getShadowMask() ) );')
+  }
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), floorMat)
   floor.position.z = 0.8
   floor.rotation.x = -Math.PI / 2
   floor.receiveShadow = true
   scene.add(floor)
-  scene.add(contactShadow(MAC.W + 1.1, MAC.D + 1.1, 0.55))
+  const contactShadows: THREE.Mesh[] = []
+  const macShadow = contactShadow(MAC.W + 1.1, MAC.D + 1.1, 0.55)
+  scene.add(macShadow)
+  contactShadows.push(macShadow)
   const kbShadow = contactShadow(3.7, 1.9, 0.3); kbShadow.position.set(0.15, 0.003, MAC.D / 2 + 1.35); scene.add(kbShadow)
   const mouseShadow = contactShadow(0.95, 1.35, 0.4); mouseShadow.position.set(2.2, 0.003, MAC.D / 2 + 1.2); scene.add(mouseShadow)
+  contactShadows.push(kbShadow, mouseShadow)
+  fitObjects.push(...contactShadows)
 
   // CRT: bulged glass carrying the 1-bit screen.
   const makeCanvas = () => {
@@ -189,6 +218,107 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
   glass.rotation.x = -0.035
   mac.add(glass)
 
+
+  scene.updateMatrixWorld(true)
+  const setBox = new THREE.Box3()
+  setBox.makeEmpty()
+  for (const object of fitObjects) setBox.expandByObject(object)
+  const boxCenter = setBox.getCenter(new THREE.Vector3())
+  const boxCorners: THREE.Vector3[] = []
+  for (const x of [setBox.min.x, setBox.max.x]) for (const y of [setBox.min.y, setBox.max.y]) for (const z of [setBox.min.z, setBox.max.z]) boxCorners.push(new THREE.Vector3(x, y, z))
+
+  let viewW = Math.max(1, stage.clientWidth)
+  let viewH = Math.max(1, stage.clientHeight)
+  const regionFor = (id: ScreenId): Region => {
+    if (opts.poster) return POSTER_REGION
+    return id === 'hello' || id === 'soma' ? HERO_REGION : CLOSE_REGION
+  }
+  const orientCamera = (id: ScreenId, dist: number, azAdd = 0, elAdd = 0) => {
+    const az = THREE.MathUtils.degToRad(POSES[id].az + azAdd)
+    const el = THREE.MathUtils.degToRad(POSES[id].el + elAdd)
+    camera.position.set(
+      boxCenter.x + Math.sin(az) * Math.cos(el) * dist,
+      boxCenter.y + Math.sin(el) * dist,
+      boxCenter.z + Math.cos(az) * Math.cos(el) * dist,
+    )
+    camera.lookAt(boxCenter)
+    camera.updateMatrixWorld(true)
+  }
+  const unshiftedMeasure = (id: ScreenId, dist: number, azAdd = 0, elAdd = 0) => {
+    orientCamera(id, dist, azAdd, elAdd)
+    camera.clearViewOffset()
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+    for (const corner of boxCorners) {
+      const p = corner.clone().project(camera)
+      minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x)
+      minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y)
+    }
+    return { width: maxX - minX, height: maxY - minY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 }
+  }
+  const parallaxCorners: [number, number][] = [[-3.5, -2.5], [-3.5, 2.5], [3.5, -2.5], [3.5, 2.5]]
+  const fitCache = new Map<ScreenId, CameraFit>()
+  const fitPose = (id: ScreenId): CameraFit => {
+    const cached = fitCache.get(id)
+    if (cached) return cached
+    const region = regionFor(id)
+    const margin = 0.96
+    const targetW = (region.x[1] - region.x[0]) * margin
+    const targetH = (region.y[1] - region.y[0]) * margin
+    const fits = (dist: number) => {
+      const measurements = opts.poster ? [unshiftedMeasure(id, dist)] : [unshiftedMeasure(id, dist), ...parallaxCorners.map(([az, el]) => unshiftedMeasure(id, dist, az, el))]
+      return measurements.every((m) => m.width <= targetW && m.height <= targetH)
+    }
+    let lo = 2.5, hi = 32
+    while (!fits(hi) && hi < 96) hi *= 1.5
+    for (let i = 0; i < 26; i++) {
+      const mid = (lo + hi) / 2
+      if (fits(mid)) hi = mid
+      else lo = mid
+    }
+    const dist = hi
+    orientCamera(id, dist)
+    const centerAt = (ox: number, oy: number) => {
+      camera.setViewOffset(viewW, viewH, ox, oy, viewW, viewH)
+      return boxCenter.clone().project(camera)
+    }
+    const base = centerAt(0, 0)
+    const xProbe = centerAt(viewW, 0)
+    const yProbe = centerAt(0, viewH)
+    const xSlope = (xProbe.x - base.x) / viewW
+    const ySlope = (yProbe.y - base.y) / viewH
+    const projected = unshiftedMeasure(id, dist)
+    const cx = (region.x[0] + region.x[1]) / 2
+    const cy = (region.y[0] + region.y[1]) / 2
+    const sx = Math.abs(xSlope) > 1e-8 ? (cx - projected.cx - base.x) / xSlope : 0
+    const sy = Math.abs(ySlope) > 1e-8 ? (cy - projected.cy - base.y) / ySlope : 0
+    camera.clearViewOffset()
+    const fit = { dist, sx, sy }
+    fitCache.set(id, fit)
+    return fit
+  }
+  const cameraIds = Object.keys(POSES) as ScreenId[]
+
+  const themeIsDark = () => document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches)
+  const applyTheme = () => {
+    const dark = themeIsDark()
+    scene.environmentIntensity = dark ? 0.22 : 0.42
+    key.color.set(dark ? '#ffe9cc' : '#fff1da')
+    key.intensity = dark ? 2.6 : 3.4
+    rim.color.set(dark ? '#9fb2ff' : '#dfe6ff')
+    rim.intensity = dark ? 1.1 : 0.55
+    hemi.color.set(dark ? '#3a3d46' : '#f4f3ee')
+    hemi.groundColor.set(dark ? '#111111' : '#9d978a')
+    hemi.intensity = dark ? 0.1 : 0.22
+    renderer.toneMappingExposure = dark ? 0.95 : 1.04
+    floorMat.color.set(dark ? '#000000' : '#2a261c')
+    floorMat.opacity = dark ? 0.32 : 0.16
+    for (const shadow of contactShadows) (shadow.material as THREE.MeshBasicMaterial).opacity = dark ? 1.25 : 1
+    renderer.shadowMap.needsUpdate = true
+    kick()
+  }
+  const themeObserver = new MutationObserver(applyTheme)
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
   // State
   const chapters = [...document.querySelectorAll<HTMLElement>('[data-screen]')]
   let screen: ScreenId = 'hello'
@@ -196,8 +326,9 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
   let lastPaint = -1
   let wipeStart = -1
   const powerStart = performance.now() + 250
-  const pose = { ...POSES.hello }
-  const target = { ...POSES.hello }
+  const pose: CameraState = { ...POSES.hello, dist: 12, sx: 0, sy: 0 }
+  const target: CameraState = { ...pose }
+  let fitReady = false
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
 
   const repaint = () => { paint(cur.ctx, screen, screenT); cur.t.needsUpdate = true }
@@ -211,7 +342,7 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
     repaint()
     wipeStart = still ? -1 : performance.now()
     uniforms.uWipe.value = still ? 1 : 0
-    Object.assign(target, POSES[id])
+    Object.assign(target, POSES[id], fitPose(id))
     kick()
   }
 
@@ -229,20 +360,43 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
   const resize = () => {
     const w = stage.clientWidth, h = stage.clientHeight
     if (!w || !h) return
+    viewW = w; viewH = h
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    fitCache.clear()
+    for (const id of cameraIds) fitPose(id)
+    Object.assign(target, POSES[screen], fitPose(screen))
+    if (!fitReady) {
+      Object.assign(pose, target)
+      fitReady = true
+    }
+    placeCamera()
     kick()
   }
 
   const placeCamera = () => {
     const az = THREE.MathUtils.degToRad(pose.az + pointer.x * 3.5)
     const el = THREE.MathUtils.degToRad(pose.el + pointer.y * 2.5)
-    const fit = Math.max(1, 0.82 / camera.aspect)
-    const d = pose.dist * fit
-    const t = new THREE.Vector3(pose.tx, pose.ty, 0.2 + (pose.tx > 0.3 ? 0.6 : 0))
-    camera.position.set(t.x + Math.sin(az) * Math.cos(el) * d, t.y + Math.sin(el) * d, t.z + Math.cos(az) * Math.cos(el) * d)
-    camera.lookAt(t)
+    const d = pose.dist
+    camera.position.set(
+      boxCenter.x + Math.sin(az) * Math.cos(el) * d,
+      boxCenter.y + Math.sin(el) * d,
+      boxCenter.z + Math.cos(az) * Math.cos(el) * d,
+    )
+    camera.lookAt(boxCenter)
+    camera.setViewOffset(viewW, viewH, pose.sx, pose.sy, viewW, viewH)
+    camera.updateMatrixWorld(true)
+  }
+
+  ;(window as unknown as { __macBounds?: () => { minX: number; maxX: number; minY: number; maxY: number } }).__macBounds = () => {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+    for (const corner of boxCorners) {
+      const p = corner.clone().project(camera)
+      minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x)
+      minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y)
+    }
+    return { minX, maxX, minY, maxY }
   }
 
   let raf = 0
@@ -254,7 +408,7 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
     last = now
     let busy = false
     const k = still ? 1 : 1 - Math.exp(-dt * 3.2)
-    for (const key of Object.keys(target) as (keyof Pose)[]) {
+    for (const key of Object.keys(target) as (keyof CameraState)[]) {
       pose[key] += (target[key] - pose[key]) * k
       if (Math.abs(target[key] - pose[key]) > 0.002) busy = true
     }
@@ -301,6 +455,7 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
   const onVis = () => { visible = document.visibilityState === 'visible'; if (visible) kick() }
   document.addEventListener('visibilitychange', onVis)
 
+  applyTheme()
   repaint()
   resize()
   pickChapter()
@@ -325,6 +480,7 @@ export async function mount(stage: HTMLElement, opts: { poster?: boolean } = {})
       removeEventListener('scroll', onScroll)
       document.removeEventListener('visibilitychange', onVis)
       reduce.removeEventListener('change', onReduce)
+      themeObserver.disconnect()
       renderer.dispose()
       pmrem.dispose()
     },

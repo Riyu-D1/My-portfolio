@@ -1,66 +1,21 @@
 ---
-import { Picture } from 'astro:assets'
 import Base from '../../layouts/Base.astro'
-import { areas, featured, others } from '../../data/projects'
+import { featured, others } from '../../data/projects'
+import ProjectGrid from '../../components/ProjectGrid.astro'
 const all = [...featured, ...others]
 ---
 <Base title="Work: Riyansh Diwan" description="Every project by Riyansh Diwan: AI memory, quant tools, robotics, PCBs and hackathon builds, each with links to the source and the evidence." path="/work" current="work">
   <div class="work wrap">
     <header class="work__head">
       <h1 class="display work__title">Work</h1>
-      <p class="lede">{all.length} projects across AI, quant and hardware. Each one links to its source or live demo.</p>
+      <p class="lede">{all.length} projects across software, AI and hardware. Each one links to its source or live demo.</p>
     </header>
 
-    <fieldset class="filters">
-      <legend class="visually-hidden">Filter by area</legend>
-      <label><input type="radio" name="area" value="all" checked /><span>Everything</span></label>
-      {areas.map((a) => <label><input type="radio" name="area" value={a} id={`area-${a}`} /><span>{a}</span></label>)}
-    </fieldset>
-
-    <ul class="grid">
-      {all.map((p) => (
-        <li class="card" data-areas={p.areas.join(' ')}>
-          <a href={`/work/${p.slug}`} class="card__link">
-            <div class={`card__media ${p.figures[0] ? '' : 'card__media--type'}`}>
-              {p.figures[0]
-                ? <Picture src={p.figures[0].src} alt="" formats={['avif', 'webp']} widths={[420, 680]} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw" loading="lazy" />
-                : <span aria-hidden="true">{p.name}</span>}
-            </div>
-            <h2 class="card__name">{p.name}{p.aka && <span class="muted"> ({p.aka})</span>}</h2>
-            <p class="card__summary">{p.summary}</p>
-            <p class="card__meta muted">{p.areas.join(' and ')}. {p.status}.</p>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <ProjectGrid projects={all} name="work-area" headingLevel={2} />
   </div>
 </Base>
 
 <style>
   .work { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(4rem, 10vw, 8rem); }
   .work__head { display: grid; gap: 1.25rem; margin-bottom: 2.5rem; }
-  .filters { border: 0; padding: 0; margin: 0 0 2.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .filters label { position: relative; }
-  .filters input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  .filters span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--ink); font-weight: 560; transition: background-color 150ms, color 150ms; }
-  .filters input:checked + span { background: var(--ink); color: var(--paper); }
-  .filters input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 3px; }
-
-  .grid { list-style: none; display: grid; gap: 2.75rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-  .card__link { display: grid; gap: 0.7rem; text-decoration: none; }
-  .card__media { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: var(--paper); box-shadow: 0 18px 40px -26px rgb(21 22 26 / 0.4); }
-  .card__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); }
-  .card__link:hover .card__media :global(img) { transform: scale(1.03); }
-  .card__media--type { display: grid; place-items: end start; padding: 1.25rem; background: var(--ink); color: var(--phosphor); }
-  .card__media--type span { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; font-variation-settings: 'wdth' 72; line-height: 0.9; letter-spacing: -0.02em; }
-  .card__name { font-size: var(--step-2); font-weight: 760; font-variation-settings: 'wdth' 82; letter-spacing: -0.015em; line-height: 1.05; }
-  .card__name .muted { font-weight: 500; font-size: 0.7em; }
-  .card__link:hover .card__name { color: var(--cobalt); }
-  .card__summary { max-width: 48ch; }
-  .card__meta { font-size: var(--step--1); }
-
-  .work:has(input[value='AI']:checked) .card:not([data-areas~='AI']),
-  .work:has(input[value='Quant']:checked) .card:not([data-areas~='Quant']),
-  .work:has(input[value='Hardware']:checked) .card:not([data-areas~='Hardware']),
-  .work:has(input[value='Tools']:checked) .card:not([data-areas~='Tools']) { display: none; }
 </style>

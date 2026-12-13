@@ -7,7 +7,7 @@
     "bestPractices": 100,
     "seo": 100,
     "lcp": "1.4 s",
-    "tbt": "10 ms",
+    "tbt": "50 ms",
     "cls": "0"
   },
   {
@@ -18,7 +18,7 @@
     "bestPractices": 100,
     "seo": 100,
     "lcp": "1.5 s",
-    "tbt": "20 ms",
+    "tbt": "0 ms",
     "cls": "0"
   },
   {
@@ -62,7 +62,7 @@
     "bestPractices": 100,
     "seo": 100,
     "lcp": "0.6 s",
-    "tbt": "30 ms",
+    "tbt": "0 ms",
     "cls": "0"
   },
   {
@@ -84,12 +84,34 @@
     "bestPractices": 100,
     "seo": 100,
     "lcp": "0.6 s",
+    "tbt": "10 ms",
+    "cls": "0"
+  },
+  {
+    "form": "mobile",
+    "page": "/work/day-five",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.6 s",
     "tbt": "0 ms",
     "cls": "0"
   },
   {
     "form": "mobile",
     "page": "/work/hackpad",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.6 s",
+    "tbt": "20 ms",
+    "cls": "0"
+  },
+  {
+    "form": "mobile",
+    "page": "/work/homeos",
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 100,
@@ -117,7 +139,7 @@
     "bestPractices": 100,
     "seo": 100,
     "lcp": "0.6 s",
-    "tbt": "0 ms",
+    "tbt": "10 ms",
     "cls": "0"
   },
   {
@@ -128,7 +150,7 @@
     "bestPractices": 100,
     "seo": 100,
     "lcp": "0.6 s",
-    "tbt": "10 ms",
+    "tbt": "0 ms",
     "cls": "0"
   },
   {
@@ -150,7 +172,7 @@
     "bestPractices": 100,
     "seo": 100,
     "lcp": "0.6 s",
-    "tbt": "10 ms",
+    "tbt": "50 ms",
     "cls": "0"
   },
   {
@@ -172,6 +194,17 @@
     "bestPractices": 100,
     "seo": 100,
     "lcp": "0.6 s",
+    "tbt": "70 ms",
+    "cls": "0"
+  },
+  {
+    "form": "mobile",
+    "page": "/work/studynet",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.6 s",
     "tbt": "0 ms",
     "cls": "0"
   },
@@ -188,11 +221,22 @@
   },
   {
     "form": "mobile",
+    "page": "/work/vitalquant",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "1.4 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  {
+    "form": "mobile",
     "page": "/thanks",
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 100,
-    "seo": 66,
+    "seo": 100,
     "lcp": "0.6 s",
     "tbt": "0 ms",
     "cls": "0"
@@ -204,7 +248,7 @@
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
-    "lcp": "0.4 s",
+    "lcp": "0.3 s",
     "tbt": "0 ms",
     "cls": "0"
   },
@@ -287,7 +331,29 @@
   },
   {
     "form": "desktop",
+    "page": "/work/day-five",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.2 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  {
+    "form": "desktop",
     "page": "/work/hackpad",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.2 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  {
+    "form": "desktop",
+    "page": "/work/homeos",
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 100,
@@ -375,6 +441,17 @@
   },
   {
     "form": "desktop",
+    "page": "/work/studynet",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.2 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  {
+    "form": "desktop",
     "page": "/work/vault",
     "performance": 100,
     "accessibility": 100,
@@ -386,11 +463,22 @@
   },
   {
     "form": "desktop",
+    "page": "/work/vitalquant",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.4 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  {
+    "form": "desktop",
     "page": "/thanks",
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 100,
-    "seo": 66,
+    "seo": 100,
     "lcp": "0.2 s",
     "tbt": "0 ms",
     "cls": "0"
