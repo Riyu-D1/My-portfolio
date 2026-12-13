@@ -1,0 +1,15 @@
+---
+import type { Project } from '../data/projects'
+interface Props { project: Project; caseStudy?: boolean }
+const { project: p, caseStudy = true } = Astro.props
+---
+<ul class="plinks">
+  {caseStudy && <li><a class="link" href={`/work/${p.slug}`}>Read the case study<span class="visually-hidden">: {p.name}</span></a></li>}
+  {p.links.live && <li><a class="link" href={p.links.live}>Live site<span class="visually-hidden">: {p.name}</span></a></li>}
+  {p.links.repo && <li><a class="link" href={p.links.repo}>Source on GitHub<span class="visually-hidden">: {p.name}</span></a></li>}
+  {p.links.more?.map((m) => <li><a class="link" href={m.href}>{m.label}<span class="visually-hidden">: {p.name}</span></a></li>)}
+</ul>
+<style>
+  .plinks { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+  .plinks a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 580; }
+</style>

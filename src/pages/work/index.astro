@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro'
+import { featured, others } from '../../data/projects'
+import ProjectGrid from '../../components/ProjectGrid.astro'
+const all = [...featured, ...others]
+---
+<Base title="Work: Riyansh Diwan" description="Every project by Riyansh Diwan: AI memory, quant tools, robotics, PCBs and hackathon builds, each with links to the source and the evidence." path="/work" current="work">
+  <div class="work wrap">
+    <header class="work__head">
+      <h1 class="display work__title">Work</h1>
+      <p class="lede">{all.length} projects across software, AI and hardware. Each one links to its source or live demo.</p>
+    </header>
+
+    <ProjectGrid projects={all} name="work-area" headingLevel={2} />
+  </div>
+</Base>
+
+<style>
+  .work { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(4rem, 10vw, 8rem); }
+  .work__head { display: grid; gap: 1.25rem; margin-bottom: 2.5rem; }
+</style>

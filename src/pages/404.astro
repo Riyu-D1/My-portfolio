@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'
+import { featured } from '../data/projects'
+---
+<Base title="Page not found | Riyansh Diwan" description="This page does not exist." path="/404" noindex>
+  <section class="wrap simple">
+    <h1 class="display">404</h1>
+    <p class="lede">There is nothing at this address. It may have moved when the site was rebuilt.</p>
+    <ul class="list">
+      <li><a class="link" href="/">Home</a></li>
+      <li><a class="link" href="/work">All work</a></li>
+      {featured.map((p) => <li><a class="link" href={`/work/${p.slug}`}>{p.name}</a></li>)}
+    </ul>
+  </section>
+</Base>
+<style>
+  .simple { min-height: calc(100svh - var(--header) - 8rem); display: grid; align-content: center; gap: 1.5rem; padding-block: 4rem; }
+  .list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  .list a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 580; }
+</style>

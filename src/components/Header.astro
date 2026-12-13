@@ -1,0 +1,70 @@
+---
+import { site } from '../data/projects'
+interface Props { current?: 'work' | 'about' | 'contact' }
+const { current } = Astro.props
+const items = [
+  { href: '/work', label: 'Work', key: 'work' },
+  { href: '/#about', label: 'About', key: 'about' },
+  { href: '/#contact', label: 'Contact', key: 'contact' },
+]
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="Riyansh Diwan, home">
+      <svg class="wordmark__mark" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="2.5" y="1.5" width="17" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <rect x="5.5" y="4.5" width="11" height="8.5" rx="1" fill="currentColor" />
+        <rect x="11" y="16" width="5" height="1.4" rx="0.7" fill="currentColor" />
+      </svg>
+      <span>Riyansh Diwan</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {items.map((i) => <li><a href={i.href} aria-current={current === i.key ? 'page' : undefined}>{i.label}</a></li>)}
+        <li class="nav__ext"><a href={site.github} rel="me">GitHub</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.4 14.4A8.4 8.4 0 0 1 9.6 3.6a8.4 8.4 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')
+  const system = matchMedia('(prefers-color-scheme: dark)')
+  const themeMetas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')]
+
+  const stored = () => {
+    try {
+      const v = localStorage.getItem('theme')
+      return v === 'light' || v === 'dark' ? v : null
+    } catch { return null }
+  }
+  const active = () => (root.dataset.theme === 'dark' ? 'dark' : 'light')
+  const paint = () => {
+    const theme = active()
+    toggle?.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim()
+    themeMetas.forEach((m) => m.content = bg)
+  }
+  const apply = (theme: 'light' | 'dark') => {
+    root.dataset.theme = theme
+    paint()
+  }
+
+  toggle?.addEventListener('click', () => {
+    const next = active() === 'dark' ? 'light' : 'dark'
+    try { localStorage.setItem('theme', next) } catch {}
+    apply(next)
+  })
+  system.addEventListener('change', (e) => { if (!stored()) apply(e.matches ? 'dark' : 'light') })
+  paint()
+</script>

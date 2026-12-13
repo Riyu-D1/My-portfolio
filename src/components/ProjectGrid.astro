@@ -1,0 +1,98 @@
+---
+import { Picture } from 'astro:assets'
+import { areas, type Project } from '../data/projects'
+
+interface Props {
+  projects: Project[]
+  name: string
+  headingLevel?: 2 | 3
+}
+const { projects, name, headingLevel = 2 } = Astro.props
+const counts = new Map(areas.map((a) => [a, projects.filter((p) => p.areas.includes(a)).length]))
+const shownAreas = areas.filter((a) => (counts.get(a) ?? 0) > 0)
+const cards = projects.map((p) => {
+  const external = p.thin ? p.links.repo ?? p.links.live : undefined
+  const fig = p.figures[0]
+  const contain = fig ? 1 - Math.min((fig.src.width / fig.src.height) / 1.6, 1.6 / (fig.src.width / fig.src.height)) > 0.15 : false
+  return {
+    p,
+    contain,
+    href: p.thin ? external : `/work/${p.slug}`,
+    external,
+    destination: external ? (p.links.repo ? 'On GitHub' : 'On the live site') : undefined,
+  }
+})
+---
+<div class="project-grid">
+  <fieldset class="filters">
+    <legend class="visually-hidden">Filter by area</legend>
+    <label><input type="radio" name={name} value="all" checked /><span>Everything ({projects.length})</span></label>
+    {shownAreas.map((a) => <label><input type="radio" name={name} value={a} /><span>{a} ({counts.get(a)})</span></label>)}
+  </fieldset>
+
+  <ul class="grid">
+    {cards.map(({ p, href, external, destination, contain }) => (
+      <li class="card" data-areas={p.areas.join(' ')}>
+        {href ? (
+          <a class="card__link" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+            <span class="card__media" class:list={[{ 'card__media--type': !p.figures[0], 'card__media--contain': contain }]}>
+              {p.figures[0]
+                ? <Picture src={p.figures[0].src} alt="" formats={['avif', 'webp']} widths={[420, 680]} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw" loading="lazy" />
+                : <span class="card__type" aria-hidden="true">{p.name}</span>}
+            </span>
+            {headingLevel === 2
+              ? <h2 class="card__name">{p.name}{p.aka && <span class="muted"> ({p.aka})</span>}</h2>
+              : <h3 class="card__name">{p.name}{p.aka && <span class="muted"> ({p.aka})</span>}</h3>}
+            <span class="card__summary">{p.summary}</span>
+            <span class="card__meta muted">{p.areas.join(' and ')}. {p.status}{p.context ? `, ${p.context}` : ''}.</span>
+            {destination && <span class="card__destination">{destination} <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></span>}
+          </a>
+        ) : (
+          <div class="card__link card__link--static">
+            <span class="card__media" class:list={[{ 'card__media--type': !p.figures[0], 'card__media--contain': contain }]}>
+              {p.figures[0]
+                ? <Picture src={p.figures[0].src} alt="" formats={['avif', 'webp']} widths={[420, 680]} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw" loading="lazy" />
+                : <span class="card__type" aria-hidden="true">{p.name}</span>}
+            </span>
+            {headingLevel === 2
+              ? <h2 class="card__name">{p.name}{p.aka && <span class="muted"> ({p.aka})</span>}</h2>
+              : <h3 class="card__name">{p.name}{p.aka && <span class="muted"> ({p.aka})</span>}</h3>}
+            <span class="card__summary">{p.summary}</span>
+            <span class="card__meta muted">{p.areas.join(' and ')}. {p.status}{p.context ? `, ${p.context}` : ''}.</span>
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .filters { border: 0; padding: 0; margin: 0 0 2.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filters label { position: relative; }
+  .filters input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .filters label > span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--rule-strong); font-weight: 560; transition: background-color 150ms, color 150ms, border-color 150ms; }
+  .filters input:checked + span { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .filters input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .filters input:hover + span { border-color: var(--accent); }
+
+  .grid { list-style: none; display: grid; gap: 2.75rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .card__link { display: grid; gap: 0.7rem; text-decoration: none; height: 100%; align-content: start; }
+  .card__media { display: block; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: 0 18px 40px -26px var(--shadow); }
+  .card__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); }
+  a.card__link:hover .card__media :global(img) { transform: scale(1.03); }
+  .card__media--contain :global(img) { object-fit: contain; }
+  .card__media--type { display: grid; place-items: end start; padding: 1.25rem; background: var(--screen-bg); color: var(--phosphor); }
+  .card__type { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; font-variation-settings: 'wdth' 72; line-height: 0.9; letter-spacing: -0.02em; }
+  .card__name { display: block; font-size: var(--step-2); font-weight: 760; font-variation-settings: 'wdth' 82; letter-spacing: -0.015em; line-height: 1.05; }
+  .card__name .muted { font-weight: 500; font-size: 0.7em; }
+  a.card__link:hover .card__name { color: var(--accent); }
+  .card__summary { display: block; max-width: 48ch; }
+  .card__meta { display: block; font-size: var(--step--1); }
+  .card__destination { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--step--1); font-weight: 650; color: var(--accent); }
+  .card__destination svg { width: 0.85em; height: 0.85em; display: inline-block; }
+
+  .project-grid:has(input[value='Software']:checked) .card:not([data-areas~='Software']),
+  .project-grid:has(input[value='AI']:checked) .card:not([data-areas~='AI']),
+  .project-grid:has(input[value='Hardware']:checked) .card:not([data-areas~='Hardware']),
+  .project-grid:has(input[value='Hackathon']:checked) .card:not([data-areas~='Hackathon']) { display: none; }
+</style>
